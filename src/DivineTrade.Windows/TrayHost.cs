@@ -27,6 +27,7 @@ internal sealed class TrayHost : IDisposable
         };
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Exit", null, (_, _) => exit());
+        _menu.Items.Add(MainWindow.VersionLabel).Enabled = false;
         _iconStream = System.Windows.Application.GetResourceStream(
             new Uri("pack://application:,,,/Assets/DivineTrade.ico", UriKind.Absolute))?.Stream
             ?? throw new InvalidOperationException("DivineTrade icon resource missing.");

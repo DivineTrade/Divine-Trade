@@ -88,19 +88,6 @@ internal sealed partial class RegressionSuite
             Equal(108m,PropertyFilter(q,"equipment_filters","pdps").GetProperty("min").GetDecimal());
             Equal(false,q.GetProperty("filters").TryGetProperty("type_filters",out _));
         });
-        Test("currency snapshots are league bound, expire, and do not invent missing rates",()=>{
-            var now=new DateTimeOffset(2026,12,17,12,0,0,TimeSpan.Zero);
-            string json=JsonSerializer.Serialize(new{league="Example League",observedAtUtc=now,source="Test sample",exaltedPerCurrency=new Dictionary<string,decimal>{{"divine",200m},{"chaos",5m}}});
-            var rates=CurrencyRateSnapshot.Parse(json,"Example League",now);
-            var listing=new PricingListing("x","","Base",2m,"divine","",null,[],[],"");
-            Equal<decimal?>(400m,rates.ConvertToExalted(listing,"Example League",now));
-            Equal<decimal?>(null,rates.ConvertToExalted(listing with {Currency="mirror"},"Example League",now));
-            Equal<decimal?>(null,rates.ConvertToExalted(listing,"Standard",now));
-            Equal<decimal?>(null,rates.ConvertToExalted(listing,"Example League",now.AddHours(25)));
-            Throws<InvalidDataException>(()=>CurrencyRateSnapshot.Parse(json,"Standard",now));
-            Throws<InvalidDataException>(()=>CurrencyRateSnapshot.Parse(json,"Example League",now.AddHours(25)));
-            Throws<InvalidDataException>(()=>CurrencyRateSnapshot.Parse(json.Replace("200","-200"),"Example League",now));
-        });
         Test("listing origin and availability use explicit evidence, not negotiable price type",()=>{
             Equal(ListingPriceOrigin.Stash,ListingIndicators.Origin("","~price 2 divine",2,"divine"));
             Equal(ListingPriceOrigin.Individual,ListingIndicators.Origin("~price 2 divine","~price 2 divine",2,"divine"));

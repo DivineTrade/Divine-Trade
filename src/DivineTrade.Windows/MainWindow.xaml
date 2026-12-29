@@ -17,7 +17,7 @@
         </StackPanel>
         <TextBlock x:Name="InspectorLeague" Grid.Column="1" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"
                    Margin="8,0" TextAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
-        <Button Style="{StaticResource InspectorButton}" Grid.Column="2" Content="⋯" Click="ViewMenuClick" Padding="6,1" Margin="0,0,3,0" Background="Transparent" BorderBrush="Transparent" ToolTip="Actions" AutomationProperties.Name="Actions"/>
+        <Button Style="{StaticResource InspectorButton}" Grid.Column="2" x:Name="RulesButton" Content="Rules" Click="RulesClick" Padding="6,1" Margin="0,0,3,0" Background="Transparent" BorderBrush="Transparent" ToolTip="Community rules (Ctrl+Alt+R)" AutomationProperties.Name="Community rules (Ctrl+Alt+R)"/>
         <Button Style="{StaticResource InspectorButton}" Grid.Column="3" Content="⚙" FontFamily="Segoe UI Symbol" Click="SettingsClick" Padding="6,1" Margin="0,0,3,0" Background="Transparent" BorderBrush="Transparent" ToolTip="Settings" AutomationProperties.Name="Settings"/>
         <Button Style="{StaticResource InspectorButton}" Grid.Column="4" Content="×" FontSize="15" Click="MinimizeClick" Padding="6,0" Margin="0" Background="Transparent" BorderBrush="Transparent" ToolTip="Hide (Esc)"/>
       </Grid>

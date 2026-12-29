@@ -17,10 +17,19 @@ internal static class Program
         {
             var app=new App();
             app.InitializeComponent();
-            var dialog=new CurrencyRatesWindow("Standard");
-            dialog.Show();
-            Check(dialog.ShowActivated && !dialog.Topmost,"Currency comparison must activate without staying on top.");
-            dialog.Close();
+            var feedback = new UpdateWindow();
+            feedback.Render("Checking for updates…", "Hide");
+            feedback.Show();
+            Check(feedback.ShowActivated && !feedback.Topmost, "Update feedback must allow focus changes.");
+            Check(feedback.Title == $"DivineTrade v{typeof(MainWindow).Assembly.GetName().Version!.ToString(3)}", "Incorrect running version.");
+            var buttons = (StackPanel)((StackPanel)feedback.Content).Children[1];
+            var primary = (Button)buttons.Children[0];
+            Check(primary.Visibility == Visibility.Collapsed, "Checking must not offer a restart.");
+            bool clicked = false;
+            feedback.Render("Ready", "Later", "Restart now", () => clicked = true);
+            primary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check(clicked && primary.IsVisible, "Ready action unavailable.");
+            feedback.Close();
             var window=new MainWindow {Width=465,MaxHeight=900,ShowActivated=false};
             try
             {
@@ -28,6 +37,7 @@ internal static class Program
                 Check(window.TryInspect(raw,"UI smoke test"),"Clipboard inspection failed.");
                 InspectorViewport.Fit(window);
                 window.Show();
+                Check(window.FindName("RulesButton") is Button { Content: "Rules", ContextMenu: null }, "Expected direct Rules button.");
                 Check(!window.Topmost,"Manual inspector must allow other windows to come forward.");
                 window.UpdateLayout();
                 var scroll=(ScrollViewer)window.FindName("InspectorScroll");

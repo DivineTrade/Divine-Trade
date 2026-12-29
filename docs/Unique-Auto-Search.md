@@ -4,7 +4,7 @@ This feature is optional. See the [README](../README.md) for build instructions.
 
 ## Behavior
 
-- After a fresh explicit item inspection (Ctrl+D, pinned inspection or manual clipboard paste), an identified Unique with a real name and base automatically starts its existing Search flow after **700 ms**, provided its original draft still contains exactly the three identity filters (name, base, rarity `unique`). Configured league, listing availability and corruption preference are preserved. No individual roll or pseudo minimums are selected for the initial query.
+- After a fresh explicit item inspection (Ctrl+D, or pinned inspection), an identified Unique with a real name and base automatically starts its existing Search flow after **700 ms**, provided its original draft still contains exactly the three identity filters (name, base, rarity `unique`). Configured league, listing availability and corruption preference are preserved. No individual roll or pseudo minimums are selected for the initial query.
 - Results appear in the same compact pricing table as a manual Search. No browser is opened automatically. The normal Search and Trade actions stay available.
 - All other rarities, unidentified uniques and additional stat/filter comparisons require manual Search. Changing the draft, clicking Search/Trade, opening settings, hiding or replacing the current inspection cancels a pending initial attempt. A stale overlay or repeated timer tick cannot dispatch a second attempt. Reset and opening an existing overlay never arm a new timer.
 - Settings → **Auto-search uniques after inspection** is off by default. Existing profiles keep their saved choice.

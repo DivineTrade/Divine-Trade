@@ -125,7 +125,7 @@ public partial class MainWindow : Window
         { Notification?.Invoke(Status.Text); OpenInspector(); return; }
         var hwnd = new WindowInteropHelper(this).EnsureHandle();
         var source = HwndSource.FromHwnd(hwnd);
-        if (source is null) { ReportFailure("Could not initialize the hotkey window. Use Paste item."); OpenInspector(); return; }
+        if (source is null) { ReportFailure("Could not initialize the hotkey window."); OpenInspector(); return; }
         WarmInspectorLayout();
         _highlightBurst.Warm();
         _log.Write(InspectionEvent.Startup);
@@ -338,31 +338,7 @@ public partial class MainWindow : Window
         if (!_exiting) { e.Cancel = true; Dispatcher.BeginInvoke(new Action(DismissInspector)); }
     }
     protected override void OnClosed(EventArgs e) { PrepareExit(); base.OnClosed(e); }
-    private void ViewMenuClick(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button button) return;
-        var menu = new ContextMenu { PlacementTarget = button, Style = (Style)Application.Current.FindResource("PopupMenu") };
-        void Add(string label, Action action)
-        {
-            var entry = new MenuItem { Header = label };
-            entry.Click += (_, _) => action(); menu.Items.Add(entry);
-        }
-        Add("Startup animation…",()=>{CancelPendingAutoSearch();DismissInspector();StartupBadge.Preview();});
-        Add("Paste item from clipboard", () => PasteClick(button, new RoutedEventArgs()));
-        if (UpdateLabel is {} label) Add(label, RunUpdateAction);
-        Add("Quick setup…", QuickSetup);
-        Add("Chat hotkeys…", OpenChatHotkeys);
-        Add("Community rules…   Ctrl+Alt+R", OpenHighlightRules);
-        Add("Currency comparison…", () =>
-        {
-            var league=_priceSettings.League;
-            CancelPendingAutoSearch();
-            DismissInspector();
-            var dialog=new CurrencyRatesWindow(league);
-            dialog.ShowDialog();
-        });
-        button.ContextMenu = menu; menu.IsOpen = true;
-    }
+    private void RulesClick(object sender, RoutedEventArgs e) => OpenHighlightRules();
     private void SettingsClick(object sender, RoutedEventArgs e) => OpenSettings();
     private void MinimizeClick(object sender, RoutedEventArgs e) { DismissInspector(); }
     private void OnKeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Escape) { DismissInspector(); e.Handled = true; } }

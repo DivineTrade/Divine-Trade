@@ -52,7 +52,7 @@ public partial class MainWindow
             var updates = MainWindow.SupportsUpdates ? Option("Update DivineTrade automatically on exit",current.AutoUpdateApp) : null;
             var rules = Option("Automatically update the Default Rule Set",current.AutoUpdateRules);
             Note("Update checks contact GitHub. Personal rules stay on this PC.");
-            var status = new TextBlock { Text=warning ?? "Change these later under … → Quick setup.", TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,10,0,8) };
+            var status = new TextBlock { Text=warning ?? "Change search and update preferences in Settings.", TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,10,0,8) };
             panel.Children.Add(status);
             var buttons = new WrapPanel();
             panel.Children.Add(buttons);

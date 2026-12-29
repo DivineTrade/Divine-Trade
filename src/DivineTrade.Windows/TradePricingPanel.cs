@@ -104,7 +104,7 @@ internal sealed class TradePricingPanel : StackPanel
 
     private void Display(PricingResult result, TradeDraft draft)
     {
-        string listingStatus = draft.Status, league = draft.League;
+        string listingStatus = draft.Status;
         _list.Children.Clear(); _browserUrl = result.BrowserUrl;
         bool success = result.Status is PricingStatus.Success or PricingStatus.NoResults;
         bool hasSearch = success || result.Status == PricingStatus.Partial || result.BrowserUrl is not null;
@@ -138,22 +138,18 @@ internal sealed class TradePricingPanel : StackPanel
         {
             _list.Children.Add(TableRow(_layout.Columns, true, false));
             int index = 0;
-            var rates=CurrencyRateStore.Load(league);
             foreach (var listing in result.Listings)
             {
                 string price = listing.Amount.ToString("0.############################", CultureInfo.InvariantCulture) + " " + Currency(listing.Currency);
                 if(listing.PriceOrigin==ListingPriceOrigin.Stash)price+=" ?";
-                decimal? converted=listing.Currency!="exalted"?rates?.ConvertToExalted(listing,league,DateTimeOffset.UtcNow):null;
-                string equivalent=converted is decimal n?"≈ "+n.ToString(n<0.01m?"0.########":"0.##",CultureInfo.InvariantCulture)+" Ex":"";
                 var values = new[] { price }.Concat(InspectionLayout.ListingDetails(_kind, listing))
                     .Append(ListedAge(listing.ListedAt, DateTimeOffset.UtcNow)).ToArray();
-                var row = TableRow(values, false, index++ % 2 != 0,listing,equivalent);
+                var row = TableRow(values, false, index++ % 2 != 0,listing);
                 row.ToolTip = string.Join("\n", new[] {
                     string.Join(" · ", new[] { listing.Name, listing.BaseType }.Where(t => t.Length > 0).Distinct()),
                     listing.ListedAt?.ToLocalTime().ToString("g", CultureInfo.CurrentCulture) ?? "Listing time unavailable",
                     listing.PriceOrigin==ListingPriceOrigin.Stash?"? Price matches stash tab pricing, not an individual item note.": "",
                     listing.Availability!=ListingAvailability.Unknown?"Seller: "+listing.Availability:"",
-                    equivalent.Length>0?"Local comparison only: "+equivalent+" · "+rates!.Description:"",
                     _kind == InspectionKind.Currency ? "Price as listed (not a converted unit price)." : "",
                     string.Join(" · ", listing.Properties), string.Join("\n", listing.Mods)
                 }.Where(t => t.Length > 0));
@@ -188,7 +184,7 @@ internal sealed class TradePricingPanel : StackPanel
     }
 
     private Border TableRow(System.Collections.Generic.IReadOnlyList<string> values, bool header, bool alternate,
-        PricingListing? listing=null,string equivalent="")
+        PricingListing? listing = null)
     {
         var grid = new Grid();
         // Responsive widths: price gets the largest share. Gem columns
@@ -203,14 +199,6 @@ internal sealed class TradePricingPanel : StackPanel
                 Foreground = Ink(header ? "Muted" : i == 0 ? "Gold" : "Text"),
                 TextWrapping = TextWrapping.NoWrap, TextTrimming = TextTrimming.CharacterEllipsis,
                 VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(4, 1, 4, 1) };
-            FrameworkElement content=cell;
-            if(!header && i==0 && equivalent.Length>0)
-            {
-                var priceCell=new StackPanel();
-                priceCell.Children.Add(cell);
-                priceCell.Children.Add(new TextBlock{Text=equivalent,FontSize=10,Foreground=Ink("Muted"),Margin=new Thickness(4,0,4,0)});
-                content=priceCell;
-            }
             if(!header && i==values.Count-1 && listing is not null &&
                 listing.Availability is ListingAvailability.Afk or ListingAvailability.Offline)
             {
@@ -218,7 +206,7 @@ internal sealed class TradePricingPanel : StackPanel
                 cell.Inlines.Add(new Run("● "){Foreground=Ink(listing.Availability==ListingAvailability.Afk?"Warning":"Corrupted")});
                 cell.Inlines.Add(new Run(values[i]));
             }
-            Grid.SetColumn(content, i); grid.Children.Add(content);
+            Grid.SetColumn(cell, i); grid.Children.Add(cell);
         }
         return new Border { Background = header ? Brushes.Transparent : InspectorStripe.BrushFor(alternate ? 1 : 0),
             BorderBrush = Ink("Rule"), BorderThickness = header ? new Thickness(0, 0, 0, 1) : new Thickness(0),

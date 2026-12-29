@@ -66,7 +66,7 @@ internal sealed class GamePresenceIndicator : IDisposable
         {
             _normalIcon=_window.Content;
             _window.Width=300; _window.Height=80;
-            _window.Content=new StartupBadge(StartupBadge.Read());
+            _window.Content=new StartupBadge();
             _announced=true;
             _until=Environment.TickCount64+2750;
         }

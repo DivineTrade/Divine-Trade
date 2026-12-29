@@ -28,7 +28,7 @@ High-roll uniques | Mod combinations | Sniping items
 
 **Prefer a portable copy?** Extract **DivineTrade-Windows-x64.zip** and double-click **DivineTrade.exe**. Keep the extracted folder together. Portable app updates are manual. Both downloads include .NET and run without a console.
 
-**Updates** — During first launch you can turn off app updates and Default Rule Set updates separately. Both start checked in the installer edition. Change them later under **… → Quick setup**. Checks contact GitHub at startup and every 16 hours. The installed app downloads a verified update in the background and applies it on exit. Use **… → Restart and update** to apply it sooner. New default rules load on the next launch.
+**Updates** — During first launch you can turn off app updates and Default Rule Set updates separately. Both start checked in the installer edition. Change them later under **Settings → Updates via GitHub**. Checks contact GitHub at startup and every 16 hours. The installed app downloads a verified update in the background and applies it on exit. Use **tray icon → Restart and update** to apply it sooner. New default rules load on the next launch.
 
 Windows may show a publisher warning for unsigned alpha builds. Check the source before running. Only use downloads from this repository.
 
@@ -47,7 +47,7 @@ dotnet run --project src/DivineTrade.Windows/DivineTrade.Windows.csproj -c Relea
 
 [Browse the categories](docs/images/community-rules.webp) in the bundled **Default Rule Set**. These starter rules reflect personal picks and community strategies. You can enable or disable individual rules.
 
-Create a rule after a trade search or manage your rules with **Ctrl+Alt+R**. To contribute, open a rule and choose **Share rule → Suggest on GitHub** — no JSON editing required. You can also save a rule and share the file on [Discord](https://discord.gg/fNJjKJfmEs).
+Create a rule after a trade search or manage your rules with **Rules** or **Ctrl+Alt+R**. To contribute, open a rule and choose **Share rule → Suggest on GitHub** — no JSON editing required. You can also save a rule and share the file on [Discord](https://discord.gg/fNJjKJfmEs).
 
 [**Suggest a rule**](https://github.com/DivineTrade/Divine-Trade/issues/new?template=community-rule.yml) · [Report a bug](https://github.com/DivineTrade/Divine-Trade/issues/new?template=bug.yml)
 

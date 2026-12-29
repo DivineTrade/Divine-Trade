@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System;
 using System.IO;
 using System.Globalization;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Controls;
@@ -65,20 +64,6 @@ public partial class MainWindow : Window
         CompactStates.Visibility=caption.Length==0?Visibility.Collapsed:Visibility.Visible;
     }
 
-    private void PasteClick(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            if (!TryInspect(Clipboard.ContainsText() ? Clipboard.GetText() : null, "Manual clipboard paste"))
-                ReportFailure("Clipboard does not contain a supported English PoE item.");
-            else if (IsVisible)
-            {
-                PlayHighlightFeedback();
-                if (TradePanelHost.Content is TradeFilterPanel panel) panel.ScheduleInspectionAutoSearch();
-            }
-        }
-        catch (ExternalException) { ReportFailure("Clipboard busy. Try again."); }
-    }
     private bool _resizeQueued;
     private void QueueInspectorResize()
     {

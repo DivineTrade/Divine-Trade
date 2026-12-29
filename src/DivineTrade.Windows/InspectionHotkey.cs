@@ -87,7 +87,7 @@ internal sealed class InspectionHotkey : IDisposable
         if (_hook != IntPtr.Zero) return;
         _hook = InstallHook(13, _keyboard, GetModuleHandle(IntPtr.Zero), 0); // WH_KEYBOARD_LL
         _log.Write(_hook != IntPtr.Zero ? InspectionEvent.HotkeyRegistered : InspectionEvent.HotkeyUnavailable);
-        if (_hook == IntPtr.Zero) Failed?.Invoke("Inspection shortcuts unavailable. Use Paste item.");
+        if (_hook == IntPtr.Zero) Failed?.Invoke("Inspection shortcuts unavailable.");
     }
     public void UpdateChatHotkeys(ChatHotkeySettings settings)
     {
@@ -199,12 +199,12 @@ internal sealed class InspectionHotkey : IDisposable
         // Recheck target and actual modifiers immediately before the single copy.
         if (NativeMethods.GetForegroundWindow() != _target) { CancelCapture(); return; }
         _baseline = NativeMethods.GetClipboardSequenceNumber();
-        if (_baseline == 0) { Fail(InspectionEvent.ClipboardBaselineUnavailable, "Clipboard sequence unavailable. Use manual Paste item."); return; }
+        if (_baseline == 0) { Fail(InspectionEvent.ClipboardBaselineUnavailable, "Clipboard sequence unavailable. Try again."); return; }
         if (NativeMethods.GetForegroundWindow() != _target) { CancelCapture(); return; }
         var chord = NativeMethods.CurrentCopyChord(pinned);
         if (chord == CopyChord.Blocked) { Fail(InspectionEvent.CopyBlocked, $"Release Shift, Alt, Win or C and try {_settings.Shortcut} again."); return; }
         _copyAt = Stopwatch.GetTimestamp();
-        if (!NativeMethods.SendCopyShortcut(chord, _settings.VirtualKey, _key.Captured)) { Fail(InspectionEvent.CopyFailed, "Could not send the copy shortcut. Check elevation or use Paste item."); return; }
+        if (!NativeMethods.SendCopyShortcut(chord, _settings.VirtualKey, _key.Captured)) { Fail(InspectionEvent.CopyFailed, "Could not send the copy shortcut. Check elevation."); return; }
         _deadline = Environment.TickCount64 + Math.Clamp(_game.ClipboardTimeoutMs, 100, 5000);
         _captureTimer.Start();
         CaptureTick(null, EventArgs.Empty);
