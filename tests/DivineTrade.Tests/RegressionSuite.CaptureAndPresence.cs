@@ -62,6 +62,25 @@ internal sealed partial class RegressionSuite
         Test("presence clips offscreen client to its monitor", () => Equal<PresencePlacement?>(new PresencePlacement(756,12,32), PresenceLayout.Place(new(-200,-100,800,600), new(0,0,1920,1080), 96)));
         Test("presence clips right edge to selected monitor", () => Equal<PresencePlacement?>(new PresencePlacement(1876,112,32), PresenceLayout.Place(new(1600,100,2300,700), new(0,0,1920,1080), 96)));
         Test("presence hides if bounds cannot fit icon and padding", () => { Equal<PresencePlacement?>(null, PresenceLayout.Place(new(0,0,55,100), new(0,0,1920,1080),96)); Equal<PresencePlacement?>(null, PresenceLayout.Place(new(-800,0,-100,600), new(0,0,1920,1080),96)); Equal<PresencePlacement?>(null, PresenceLayout.Place(new(0,0,800,600), new(0,0,1920,1080),0)); });
+        Test("In-game icon toggle persists without replacing unrelated settings",()=>{
+            var path=Path.GetTempFileName();
+            try
+            {
+                File.WriteAllText(path,"{\"showRunningIndicator\":true,\"InspectKey\":\"E\",\"other\":42}");
+                var settings=new InspectorSettings();
+                settings.SaveIndicator(false,path);
+                using var doc=JsonDocument.Parse(File.ReadAllText(path));
+                Equal(false,settings.ShowRunningIndicator);
+                Equal(42,doc.RootElement.GetProperty("other").GetInt32());
+                Equal("E",doc.RootElement.GetProperty("InspectKey").GetString());
+                settings.SaveIndicator(true,path);
+                Equal(true,settings.ShowRunningIndicator);
+                File.WriteAllText(path,"broken");
+                Throws<JsonException>(()=>settings.SaveIndicator(false,path));
+                Equal("broken",File.ReadAllText(path));
+            }
+            finally { File.Delete(path); }
+        });
         Test("legacy settings enable running indicator by default", () => Equal(true, JsonSerializer.Deserialize<InspectorSettings>("{}")!.ShowRunningIndicator));
         Test("running indicator preference supports opt out", () => { var settings = JsonSerializer.Deserialize<InspectorSettings>("{\"ShowRunningIndicator\":false}")!; Equal(false,settings.ShowRunningIndicator); Equal(true,settings.IsValid()); Equal(false,JsonSerializer.Deserialize<InspectorSettings>(JsonSerializer.Serialize(settings))!.ShowRunningIndicator); });
         Test("chat commands require opt-in", () => { var c = new ChatHotkeySettings(); Equal(true,c.IsValid()); Equal(0,c.HideoutKey); Equal(0,c.CharacterSelectionKey); });

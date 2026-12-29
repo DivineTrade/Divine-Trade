@@ -107,7 +107,7 @@ public partial class MainWindow : Window
         if (TradePanelHost.Content is null)
         {
             var panel = new TradeFilterPanel(_analysis!, _gameCatalogs.TradeStatus,
-                () => _priceSettings, (label, hint) => { AdvancedSearch.Content = label; AdvancedSearch.ToolTip = hint + "\nToggle compact / all mods."; }, HideInspector, _pricing, _highlights, _calculator?.EstimateAtTwentyQuality(item, dps), _economy);
+                () => _priceSettings, (label, hint) => { AdvancedSearch.Content = label; AdvancedSearch.ToolTip = hint + "\nToggle compact / all mods."; }, DismissInspector, _pricing, _highlights, _calculator?.EstimateAtTwentyQuality(item, dps), _economy);
             panel.LiveSearchStarting += () =>
             {
                 if (TradePanelHost.Content != panel) return;

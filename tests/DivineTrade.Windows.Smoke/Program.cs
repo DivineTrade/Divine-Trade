@@ -17,6 +17,10 @@ internal static class Program
         {
             var app=new App();
             app.InitializeComponent();
+            var dialog=new CurrencyRatesWindow("Standard");
+            dialog.Show();
+            Check(dialog.ShowActivated && !dialog.Topmost,"Currency comparison must activate without staying on top.");
+            dialog.Close();
             var window=new MainWindow {Width=465,MaxHeight=900,ShowActivated=false};
             try
             {
@@ -24,6 +28,7 @@ internal static class Program
                 Check(window.TryInspect(raw,"UI smoke test"),"Clipboard inspection failed.");
                 InspectorViewport.Fit(window);
                 window.Show();
+                Check(!window.Topmost,"Manual inspector must allow other windows to come forward.");
                 window.UpdateLayout();
                 var scroll=(ScrollViewer)window.FindName("InspectorScroll");
                 var panel=(ContentControl)window.FindName("TradePanelHost");

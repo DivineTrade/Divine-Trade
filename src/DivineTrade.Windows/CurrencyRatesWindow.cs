@@ -19,7 +19,6 @@ internal sealed class CurrencyRatesWindow : Window
         Title="DivineTrade · Currency comparison"; Width=430; SizeToContent=SizeToContent.Height;
         DialogLayout.Apply(this);
         ResizeMode=ResizeMode.NoResize;
-        Topmost=true; ShowActivated=true;
         var panel=new StackPanel {Margin=DialogLayout.Inset};
         Content=panel;
         panel.Children.Add(DialogLayout.Heading(league));

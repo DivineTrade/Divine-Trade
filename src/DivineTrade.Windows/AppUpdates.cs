@@ -64,6 +64,30 @@ public partial class MainWindow
     private bool _restart;
     private bool _updatesStarted;
 
+    internal string? UpdateLabel => !SupportsUpdates ? null :
+        _ready != null ? $"Restart and update to {_ready.Version}" :
+        _checking != null ? "Checking for updates…" : "Check for updates";
+
+    internal void RunUpdateAction()
+    {
+        if (_exiting || !SupportsUpdates) return;
+        if (_ready == null)
+        {
+            if (_checking != null) Notification?.Invoke("An update check is already running.");
+            else CheckUpdates(true);
+            return;
+        }
+        foreach (Window dialog in Application.Current.Windows)
+        {
+            if (dialog == this || !dialog.IsVisible || !dialog.ShowActivated) continue;
+            DialogLayout.ActivateOnce(dialog);
+            Notification?.Invoke("Close open dialogs before restarting DivineTrade.");
+            return;
+        }
+        _restart=true;
+        Application.Current.Shutdown();
+    }
+
     private void StartUpdates()
     {
         _updatesStarted=true;
@@ -107,7 +131,7 @@ public partial class MainWindow
             await manager.DownloadUpdatesAsync(update,null,check.Token);
             if (check.IsCancellationRequested || _exiting) return;
             _ready=asset;
-            Notification?.Invoke($"DivineTrade {asset.Version} ready. Exit to install or choose Restart and update in …");
+            Notification?.Invoke($"DivineTrade {asset.Version} ready. Exit to install or choose Restart and update in the tray");
         }
         catch(Exception ex)
         {

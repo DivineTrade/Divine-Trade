@@ -114,7 +114,6 @@ internal sealed class StartupBadge : Border
             { MessageBox.Show(dialog,ex.Message,"Cannot save animation"); }
         };
         dialog.Loaded+=(_,_)=>Play(choice);
-        dialog.ContentRendered+=(_,_)=>dialog.Activate();
         dialog.ShowDialog();
     }
 }

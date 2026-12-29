@@ -12,20 +12,26 @@ internal sealed class TrayHost : IDisposable
     private readonly Forms.ContextMenuStrip _menu;
     private readonly Stream _iconStream;
     private readonly Icon _brandIcon;
-    public TrayHost(Action open, Action hide, Action settings, Action chatHotkeys, Action exit)
+    public TrayHost(Action open, Func<string?> updateLabel, Action update, Action settings, Action chatHotkeys, Action exit)
     {
         _menu = new Forms.ContextMenuStrip();
         _menu.Items.Add("Open DivineTrade", null, (_, _) => open());
-        _menu.Items.Add("Hide inspector", null, (_, _) => hide());
         _menu.Items.Add("Chat hotkeys...", null, (_, _) => chatHotkeys());
         _menu.Items.Add("Settings…", null, (_, _) => settings());
+        var updates = _menu.Items.Add("Check for updates", null, (_, _) => update());
+        _menu.Opening += (_, _) =>
+        {
+            var label = updateLabel();
+            updates.Visible = label != null;
+            updates.Text = label ?? "";
+        };
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Exit", null, (_, _) => exit());
         _iconStream = System.Windows.Application.GetResourceStream(
             new Uri("pack://application:,,,/Assets/DivineTrade.ico", UriKind.Absolute))?.Stream
             ?? throw new InvalidOperationException("DivineTrade icon resource missing.");
         _brandIcon = new Icon(_iconStream, Forms.SystemInformation.SmallIconSize);
-        _icon = new Forms.NotifyIcon { Icon = _brandIcon, Text = "DivineTrade · PoE 2 inspector", ContextMenuStrip = _menu };
+        _icon = new Forms.NotifyIcon { Icon = _brandIcon, Text = $"DivineTrade {typeof(TrayHost).Assembly.GetName().Version?.ToString(3)} · PoE 2 inspector", ContextMenuStrip = _menu };
         _icon.DoubleClick += (_, _) => open();
         _icon.Visible = true;
     }

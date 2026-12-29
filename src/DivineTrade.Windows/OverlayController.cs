@@ -82,6 +82,8 @@ internal sealed class OverlayController(Window window, GameWindowSettings game, 
         { Hide(false); return; }
         if (!pinned && (cursor is not { } initial || Moved(initial))) { Hide(false); return; }
         window.WindowState = WindowState.Normal;
+        // Only the in-game overlay needs to sit above PoE while capturing an item.
+        window.Topmost = true;
         window.ShowActivated = false;
         NativeMethods.FitInspectorToWorkArea(window, cursor);
         // The hover inspector reuses the same HWND as the pinned one.
@@ -155,15 +157,18 @@ internal sealed class OverlayController(Window window, GameWindowSettings game, 
         _session.Hide();
         if (returnFocus) NativeMethods.SetForegroundWindow(target);
         if (window.IsVisible) { window.Hide(); log.Write(InspectionEvent.InspectorHidden); }
+        window.Topmost=false;
         window.MinHeight=0;
         Hidden?.Invoke();
     }
     public void OpenManual()
     {
         StopWatching(); RemoveLight();
+        window.Topmost=false;
         _session.OpenManual(); window.ShowActivated = true; window.WindowState = WindowState.Normal;
         NativeMethods.FitInspectorToWorkArea(window,null);
         InspectorViewport.Fit(window);
-        if (!window.IsVisible) window.Show(); window.Activate();
+        if (!window.IsVisible) window.Show();
+        DialogLayout.ActivateOnce(window);
     }
 }

@@ -151,14 +151,22 @@ public partial class MainWindow : Window
         _hotkey.Failed += ReportFailure;
         _hotkey.TimingMeasured += RecordTiming;
         _hotkey.ForegroundChanged += _overlay.ForegroundChanged;
-        if (_settings.ShowRunningIndicator)
-        {
-            _presence = new GamePresenceIndicator(message => Notification?.Invoke(message));
-            _hotkey.ForegroundChanged += RefreshPresence;
-        }
+        _hotkey.ForegroundChanged += RefreshPresence;
         _hotkey.Start();
-        RefreshPresence(); // PoE may already be foreground at app startup.
+        ApplyIndicatorPreference(); // PoE may already be foreground at app startup.
 
+    }
+    private void ApplyIndicatorPreference()
+    {
+        if (_hotkey==null || _exiting) return;
+        if (!_settings.ShowRunningIndicator)
+        {
+            _presence?.Dispose();
+            _presence=null;
+            return;
+        }
+        _presence ??= new GamePresenceIndicator(message => Notification?.Invoke(message));
+        RefreshPresence();
     }
     private void RefreshPresence() => _presence?.Refresh(_hotkey?.ActiveGameWindow ?? IntPtr.Zero);
     // Instantiate templates and perform the first layout before any game hotkey.
@@ -213,7 +221,7 @@ public partial class MainWindow : Window
         }
         return IsVisible ? CaptureOutcome.Shown : CaptureOutcome.NotShown;
     }
-    public void HideInspector()
+    private void DismissInspector()
     {
         _hotkey?.CancelCapture();
         CancelPendingAutoSearch();
@@ -223,7 +231,7 @@ public partial class MainWindow : Window
     {
         _hotkey?.CancelCapture(); StopFrameMeasurement(); CancelPendingAutoSearch();
         if (_overlay is not null) _overlay.OpenManual();
-        else { ShowActivated = true; WindowState = WindowState.Normal; if (!IsVisible) Show(); Activate(); }
+        else { ShowActivated = true; WindowState = WindowState.Normal; if (!IsVisible) Show(); DialogLayout.ActivateOnce(this); }
     }
     private void CancelPendingAutoSearch()
     {
@@ -251,10 +259,11 @@ public partial class MainWindow : Window
         _hotkey?.CancelCapture();
         try
         {
-            var dialog = new PriceCheckSettingsWindow(_priceSettings, _tradeLeagues, OpenChatHotkeys, OpenRawSettings, OpenHighlightRules);
+            var dialog = new PriceCheckSettingsWindow(_priceSettings, _settings, _tradeLeagues, OpenChatHotkeys, OpenRawSettings, OpenHighlightRules);
             if (dialog.ShowDialog() == true && dialog.Saved is { } saved)
             {
                 _priceSettings = saved;
+                ApplyIndicatorPreference();
                 UpdatePreferencesChanged();
                 TradeFilterPanel.History.Configure(saved.SaveSearchHistory);
                 _highlightBurst.Stop();
@@ -289,12 +298,6 @@ public partial class MainWindow : Window
             CancelPendingAutoSearch();
             if (_overlay is not null) _overlay.Hide(false); else Hide();
             var dialog = new CommunityRulesWindow(_highlightStore, _gameCatalogs, _pricing, _priceSettings,_ruleActivity,seed,_communityUpdates,_tradeMappings);
-            dialog.ShowActivated=true; dialog.Topmost=true;
-            dialog.ContentRendered+=(_,_) =>
-            {
-                dialog.Activate();
-                NativeMethods.SetForegroundWindow(new System.Windows.Interop.WindowInteropHelper(dialog).Handle);
-            };
             if (dialog.ShowDialog() == true && dialog.SavedMessage is { } message)
             {
                 Status.Text = message;
@@ -332,7 +335,7 @@ public partial class MainWindow : Window
     protected override void OnClosing(CancelEventArgs e)
     {
         base.OnClosing(e);
-        if (!_exiting) { e.Cancel = true; Dispatcher.BeginInvoke(new Action(HideInspector)); }
+        if (!_exiting) { e.Cancel = true; Dispatcher.BeginInvoke(new Action(DismissInspector)); }
     }
     protected override void OnClosed(EventArgs e) { PrepareExit(); base.OnClosed(e); }
     private void ViewMenuClick(object sender, RoutedEventArgs e)
@@ -344,10 +347,9 @@ public partial class MainWindow : Window
             var entry = new MenuItem { Header = label };
             entry.Click += (_, _) => action(); menu.Items.Add(entry);
         }
-        Add("Startup animation…",()=>{CancelPendingAutoSearch();HideInspector();StartupBadge.Preview();});
+        Add("Startup animation…",()=>{CancelPendingAutoSearch();DismissInspector();StartupBadge.Preview();});
         Add("Paste item from clipboard", () => PasteClick(button, new RoutedEventArgs()));
-        if (_ready!=null) Add("Restart and update",()=>{ if (!_highlightEditorOpen && !_priceSettingsOpen && !_chatSettingsOpen) { _restart=true; Application.Current.Shutdown(); } });
-        else if (SupportsUpdates) Add("Check for updates",()=>CheckUpdates(true));
+        if (UpdateLabel is {} label) Add(label, RunUpdateAction);
         Add("Quick setup…", QuickSetup);
         Add("Chat hotkeys…", OpenChatHotkeys);
         Add("Community rules…   Ctrl+Alt+R", OpenHighlightRules);
@@ -355,14 +357,13 @@ public partial class MainWindow : Window
         {
             var league=_priceSettings.League;
             CancelPendingAutoSearch();
-            HideInspector();
+            DismissInspector();
             var dialog=new CurrencyRatesWindow(league);
-            dialog.ContentRendered+=(_,_)=>dialog.Activate();
             dialog.ShowDialog();
         });
         button.ContextMenu = menu; menu.IsOpen = true;
     }
     private void SettingsClick(object sender, RoutedEventArgs e) => OpenSettings();
-    private void MinimizeClick(object sender, RoutedEventArgs e) { HideInspector(); }
-    private void OnKeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Escape) { HideInspector(); e.Handled = true; } }
+    private void MinimizeClick(object sender, RoutedEventArgs e) { DismissInspector(); }
+    private void OnKeyDown(object sender, KeyEventArgs e) { if (e.Key == Key.Escape) { DismissInspector(); e.Handled = true; } }
 }

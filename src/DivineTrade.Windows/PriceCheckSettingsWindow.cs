@@ -11,6 +11,9 @@ namespace DivineTrade.Windows;
 
 internal sealed class PriceCheckSettingsWindow : Window
 {
+    private readonly InspectorSettings _inspector;
+    private readonly CheckBox _indicator=new(){ Content="Show in-game icon (top right)", Margin=new Thickness(0,4,0,6),
+        ToolTip="Show the DivineTrade indicator in PoE 2. The Windows tray icon stays available." };
     private readonly PriceCheckSettings _current;
     private readonly ComboBox _market = new() { ItemsSource = new[] { "Auto", "Exalted", "Chaos", "Divine" }, ToolTip="Auto uses Exalted below one Divine. A different currency is used for self-quotes." };
     private readonly ComboBox _league = new() { IsEditable = true, IsTextSearchEnabled = false };
@@ -39,11 +42,11 @@ internal sealed class PriceCheckSettingsWindow : Window
     private readonly TextBox _minimum = new() { MaxLength = 3 };
     private readonly TextBlock _error = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 5, 0, 0) };
     public PriceCheckSettings? Saved { get; private set; }
-    public PriceCheckSettingsWindow(PriceCheckSettings current, TradeLeagueOptions leagues, Action hotkeys, Action rawSettings, Action highlightRules)
+    public PriceCheckSettingsWindow(PriceCheckSettings current, InspectorSettings inspector, TradeLeagueOptions leagues, Action hotkeys, Action rawSettings, Action highlightRules)
     {
         Title = "DivineTrade · Settings"; Width = 460; SizeToContent = SizeToContent.Height;
         MaxHeight=SystemParameters.WorkArea.Height;
-        _current=current;
+        _current=current; _inspector=inspector;
         DialogLayout.Apply(this);
         var panel=new StackPanel {Margin=DialogLayout.Inset};
         panel.Children.Add(DialogLayout.Heading("Price check"));
@@ -64,6 +67,7 @@ internal sealed class PriceCheckSettingsWindow : Window
         Add("Market currency", _market);
         panel.Children.Add(new TextBlock { Text = "Changes apply to the next item or Reset. Minimums are based on the actual item value.", Foreground = (System.Windows.Media.Brush)Application.Current.FindResource("Muted"), Margin = new Thickness(0, 6, 0, 8) });
         panel.Children.Add(new Border { Background=(System.Windows.Media.Brush)Application.Current.FindResource("Rule"),Height=1,Margin=new Thickness(0,8,0,8) });
+        panel.Children.Add(_indicator);
         var feedbackHeader=new DockPanel { Margin=new Thickness(0,0,0,3) };
         var test=Button("Test effect",PreviewFeedback);DockPanel.SetDock(test,Dock.Right);feedbackHeader.Children.Add(test);
         feedbackHeader.Children.Add(new TextBlock { Text="Community highlights", FontSize=16,VerticalAlignment=VerticalAlignment.Center,
@@ -94,7 +98,7 @@ internal sealed class PriceCheckSettingsWindow : Window
         var save = Button("Save", Save); save.IsDefault = true; actions.Children.Add(save); panel.Children.Add(actions);
         var root=new Grid { ClipToBounds=true };
         root.Children.Add(new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto });
-        root.Children.Add(_previewBurst);Content=root;Fill(current);
+        root.Children.Add(_previewBurst);Content=root;Fill(current); _indicator.IsChecked=inspector.ShowRunningIndicator;
         Closed+=(_,_)=>{_previewBurst.Stop();_previewAudio.Dispose();};
         void Add(string label, Control field)
         {
@@ -114,6 +118,7 @@ internal sealed class PriceCheckSettingsWindow : Window
         _minimum.Text = value.ManualMinimumPercent.ToString(CultureInfo.InvariantCulture);
         _autoUniques.IsChecked = value.AutoSearchUniques;
         _appUpdates.IsChecked=value.AutoUpdateApp; _ruleUpdates.IsChecked=value.AutoUpdateRules;
+        _indicator.IsChecked=true;
         _history.IsChecked=value.SaveSearchHistory;
         _autoCommunity.IsChecked = value.AutoSearchCommunity;
         _autoEndgame.IsChecked = value.AutoSearchEndgame;
@@ -145,8 +150,8 @@ internal sealed class PriceCheckSettingsWindow : Window
             HighlightSoundPath=_soundPath,
             HighlightOncePerItem=_highlightOnce.IsChecked==true
         };
-        try { value.Save(PriceCheckSettings.FilePath); Saved = value; DialogResult = true; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException) { _error.Text = ex.Message; }
+        try { value.Save(PriceCheckSettings.FilePath); _inspector.SaveIndicator(_indicator.IsChecked==true,InspectorSettings.FilePath); Saved = value; DialogResult = true; }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or System.Text.Json.JsonException) { _error.Text = ex.Message; }
     }
     private void SetSoundPath(string? path)
     {

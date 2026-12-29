@@ -28,7 +28,8 @@ public partial class App : Application
         // Windows Forms synchronization context is installed in future.
         _tray = new TrayHost(
             () => Dispatcher.BeginInvoke(new Action(inspector.OpenInspector)),
-            () => Dispatcher.BeginInvoke(new Action(inspector.HideInspector)),
+            () => inspector.UpdateLabel,
+            () => Dispatcher.BeginInvoke(new Action(inspector.RunUpdateAction)),
             () => Dispatcher.BeginInvoke(new Action(inspector.OpenSettings)),
             () => Dispatcher.BeginInvoke(new Action(inspector.OpenChatHotkeys)),
             () => Dispatcher.BeginInvoke(new Action(ExitFromTray)));

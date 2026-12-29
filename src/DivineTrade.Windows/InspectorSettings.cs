@@ -12,7 +12,7 @@ internal sealed class InspectorSettings
     public int SchemaVersion { get; init; } = 1;
     public string InspectKey { get; init; } = "D";
     public bool AdvancedCopy { get; init; } = true;
-    public bool ShowRunningIndicator { get; init; } = true;
+    [JsonInclude] public bool ShowRunningIndicator { get; private set; } = true;
     public bool Interactive { get; init; } = true;
     public bool ShowTimings { get; init; } = true;
     public bool EnableLocalLogs { get; init; } = false;
@@ -112,6 +112,27 @@ internal sealed class InspectorSettings
         return File.Exists(old)?old:target;
     }
     internal static string FilePath => Preference("settings.json");
+    internal void SaveIndicator(bool visible,string path)
+    {
+        if (visible==ShowRunningIndicator) return;
+        var options=new JsonSerializerOptions {PropertyNameCaseInsensitive=true,WriteIndented=true};
+        var json=File.Exists(path) ? File.ReadAllText(path) : JsonSerializer.Serialize(this);
+        if (JsonSerializer.Deserialize<InspectorSettings>(json,options)?.IsValid()!=true)
+            throw new InvalidDataException("Check settings.json before changing the in-game icon.");
+        var node=System.Text.Json.Nodes.JsonNode.Parse(json,
+            new System.Text.Json.Nodes.JsonNodeOptions {PropertyNameCaseInsensitive=true})!.AsObject();
+        node[nameof(ShowRunningIndicator)]=visible;
+        var temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(temp,node.ToJsonString(options));
+            File.Move(temp,path,true);
+            ShowRunningIndicator=visible;
+        }
+        finally { if(File.Exists(temp)) File.Delete(temp); }
+    }
+
     internal static InspectorSettings Load(out string? warning)
     {
         _ = Shared.Value;
