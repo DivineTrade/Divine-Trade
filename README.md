@@ -7,22 +7,24 @@
 [**Get started**](#installation) · [Watch demo](https://youtu.be/OD1G1LbKRpQ) · [Discord](https://discord.gg/fNJjKJfmEs) · [Suggest a rule](https://github.com/DivineTrade/Divine-Trade/issues/new?template=community-rule.yml)
 
 <p align="center">
-  <a href="docs/images/abyss-tablet.webp"><img src="docs/images/abyss-tablet.webp" alt="Abyss Tablet with matching farming strategies and trade searches" width="520"></a>
+  <a href="docs/images/abyss-tablet.webp"><img src="docs/images/abyss-tablet.webp" alt="Tablet strategies — Abyss Tablet with matching farming strategies and trade searches" width="520"></a>
 </p>
 
-DivineTrade highlights **farming-strategy items, crafting opportunities, corruption candidates, and useful bases** — with explanations contributed by the community.
+### More examples
 
-<p align="center">
-  <a href="docs/images/sapphire-jewel.webp"><img src="docs/images/sapphire-jewel.webp" alt="Sapphire Jewel crafting opportunity" width="235"></a>
-  &nbsp;
-  <a href="docs/images/chernobogs-pillar.webp"><img src="docs/images/chernobogs-pillar.webp" alt="Chernobog's Pillar corruption candidate" width="235"></a>
-</p>
+Click any screenshot to enlarge it. Prices shown are example listings.
+
+High-roll uniques | Mod combinations | Sniping items
+:---:|:---:|:---:
+[![High-roll uniques](docs/images/high-roll-uniques.webp)](docs/images/high-roll-uniques.webp) | [![Mod combinations](docs/images/mod-combinations.webp)](docs/images/mod-combinations.webp) | [![Sniping items](docs/images/sniping-items.webp)](docs/images/sniping-items.webp)
+**Crafting bases** | **Corruption gamba** | **Chancing bases**
+[![Crafting bases](docs/images/sapphire-jewel.webp)](docs/images/sapphire-jewel.webp) | [![Corruption gamba](docs/images/chernobogs-pillar.webp)](docs/images/chernobogs-pillar.webp) | [![Chancing bases](docs/images/utility-belt.webp)](docs/images/utility-belt.webp)
 
 ## Installation
 
 1. Open [**Windows releases**](https://github.com/DivineTrade/Divine-Trade/releases). Choose **DivineTrade-Setup-x64.exe** under the newest app release. If only community data or source code is listed, a Windows build has not been published yet.
 2. Run setup and launch **DivineTrade** from the Start menu. Check your league. Your nickname is optional.
-3. Hover an item in PoE 2 and press **Ctrl+D**. Look for the gold tray icon. Right-click it and choose **Exit** before updating.
+3. Hover an item in PoE 2 and press **Ctrl+D**. The [gold tray icon](docs/images/system-tray.webp) shows DivineTrade is running. Right-click it to exit.
 
 **Prefer a portable copy?** Extract **DivineTrade-Windows-x64.zip** and double-click **DivineTrade.exe**. Keep the extracted folder together. Portable app updates are manual. Both downloads include .NET and run without a console.
 
@@ -43,11 +45,19 @@ dotnet run --project src/DivineTrade.Windows/DivineTrade.Windows.csproj -c Relea
 
 ## Community rules
 
-The **Default Rule Set** ships with the app. You can enable or disable individual rules.
+[Browse the categories](docs/images/community-rules.webp) in the bundled **Default Rule Set**. These starter rules reflect personal picks and community strategies. You can enable or disable individual rules.
 
 Create a rule after a trade search or manage your rules with **Ctrl+Alt+R**. To contribute, open a rule and choose **Share rule → Suggest on GitHub** — no JSON editing required. You can also save a rule and share the file on [Discord](https://discord.gg/fNJjKJfmEs).
 
 [**Suggest a rule**](https://github.com/DivineTrade/Divine-Trade/issues/new?template=community-rule.yml) · [Report a bug](https://github.com/DivineTrade/Divine-Trade/issues/new?template=bug.yml)
+
+## Privacy and trade access
+
+DivineTrade uses a global keyboard hook for shortcuts. Inspecting an item triggers a copy in PoE 2 and reads the item from the clipboard. Rules run locally. Chat hotkeys and automatic searches start off.
+
+Searches send your league, filters and listing IDs to the PoE trade website without account cookies. The in-app search uses undocumented website endpoints. GGG approval is unconfirmed. [Developer guidelines](https://www.pathofexile.com/developer/docs)
+
+Turning off manual search history still leaves a local rule journal with item fingerprints, matched rules and rule search results. [Data and storage](docs/Pricing-Engine-Authentication.md)
 
 <details>
 <summary>Shortcuts & technical notes</summary>
@@ -59,7 +69,7 @@ Create a rule after a trade search or manage your rules with **Ctrl+Alt+R**. To 
 | **Ctrl+Alt+R** | Community Rules |
 | **Esc** | Close overlay |
 
-Rule matching runs locally. Item inspection uses a clipboard shortcut; trade searches send league and filters to the trade website. No DivineTrade login is required. Optional automatic searches and chat hotkeys are off on fresh installs. Trade integration uses experimental website endpoints. [Technical details](docs/Pricing-Engine-Authentication.md) · [Architecture](ARCHITECTURE.md) · [Release guide](docs/Windows-Releases.md)
+[Technical details](docs/Pricing-Engine-Authentication.md) · [Architecture](ARCHITECTURE.md) · [Release guide](docs/Windows-Releases.md)
 
 </details>
 
