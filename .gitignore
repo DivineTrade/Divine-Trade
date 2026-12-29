@@ -1,0 +1,29 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+*.pfx
+*.snk
+
+# Private product planning (never publish)
+/DivineTrade-PRD.md
+/docs/internal/
+# Local-only input and output
+/data/raw/
+/data/downloads/
+/data/generated/
+/data/cache/
+/out/
+/dist/
+/publish/
+/TestResults/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+/secrets/
+/certificates/private/
+/logs/
+*.log

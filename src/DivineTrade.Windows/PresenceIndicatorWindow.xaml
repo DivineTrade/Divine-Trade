@@ -1,0 +1,12 @@
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<Window x:Class="DivineTrade.Windows.PresenceIndicatorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DivineTrade running" Width="32" Height="32" WindowStyle="None"
+        ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        ShowActivated="False" ShowInTaskbar="False" Topmost="True"
+        WindowStartupLocation="Manual" Focusable="False" IsHitTestVisible="False"
+        UseLayoutRounding="True">
+  <Image Source="Assets/DivineTrade.png" Stretch="Uniform"
+         RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
+</Window>

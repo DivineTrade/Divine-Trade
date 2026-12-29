@@ -1,0 +1,15 @@
+Item Class: Jewels
+Rarity: Rare
+Damnation Sliver
+Ruby
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Searing" (Tier: 1) — Damage, Elemental, Fire }
+Damage Penetrates 7(6-9)% Fire Resistance
+{ Prefix Modifier "Combat" (Tier: 1) — Damage, Attack }
+9(8-12)% increased Attack Damage
+{ Suffix Modifier "of Ignition" (Tier: 1) — Elemental, Fire, Ailment }
+13(12-18)% increased Flammability Magnitude
+--------
+Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.

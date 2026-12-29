@@ -1,0 +1,9 @@
+{
+  "initialSeconds": 5,
+  "latencySeconds": 2,
+  "retryFallbackSeconds": 120,
+  "queueThresholdMs": 1500,
+  "deniedSeconds": 120,
+  "invalidRequestSeconds": 30,
+  "serverErrorSeconds": 60
+}

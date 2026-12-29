@@ -1,0 +1,14 @@
+Item Class: Rings
+Rarity: Rare
+Example Ring
+Gold Ring
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+15(10-15)% increased Rarity of Items found
+--------
+{ Suffix Modifier "of Fortune" (Tier: 2) }
+30(25-35)% increased Rarity of Items found
+{ Suffix Modifier "of Conditional" }
+20% increased Rarity of Items found when on Low Life

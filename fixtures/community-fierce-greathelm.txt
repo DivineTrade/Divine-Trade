@@ -1,0 +1,9 @@
+Item Class: Helmets
+Rarity: Normal
+Fierce Greathelm
+--------
+Armour: 260
+--------
+Requires: Level 51, 73 Str
+--------
+Item Level: 78

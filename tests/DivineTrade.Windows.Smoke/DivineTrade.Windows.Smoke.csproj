@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DivineTrade.Windows/DivineTrade.Windows.csproj" />
+    <Content Include="../../fixtures/delirium-tablet.txt" Link="fixtures/delirium-tablet.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../fixtures/kraken-fingers-crafted-desecrated.txt" Link="fixtures/kraken-fingers-crafted-desecrated.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

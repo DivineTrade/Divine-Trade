@@ -1,0 +1,18 @@
+Item Class: Two Hand Swords
+Rarity: Magic
+Emperor's Flamberge
+--------
+Physical Damage: 99-204 (augmented)
+Critical Hit Chance: 8.00%
+Attacks per Second: 1.25
+--------
+Requires: Level 71, 120 (augmented) Str, 86 (augmented) Dex
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+Hits have 15(10-15)% chance to refresh Bleeding Duration
+--------
+{ Prefix Modifier "Emperor's" (Tier: 2) — Damage, Physical, Attack }
+73(65-74)% increased Physical Damage
++152(150-174) to Accuracy Rating

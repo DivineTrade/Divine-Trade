@@ -1,0 +1,24 @@
+Item Class: Amulets
+Rarity: Rare
+Sol Charm
+Bloodstone Amulet
+--------
+Requires: Level 57
+--------
+Item Level: 79
+--------
+{ Implicit Modifier — Life }
++37(30-40) to maximum Life
+--------
+{ Prefix Modifier "Lobstered" (Tier: 5) — Armour }
+26(21-26)% increased Armour
+{ Prefix Modifier "Hunter's" (Tier: 2) — Attack }
++263(237-346) to Accuracy Rating
+{ Prefix Modifier "Robust" (Tier: 4) — Life }
++86(80-99) to maximum Life
+{ Suffix Modifier "of the Heavens" (Tier: 5) — Attribute }
++16(14-16) to all Attributes
+{ Suffix Modifier "of the Polar Bear" (Tier: 3) — Elemental, Cold, Resistance }
++33(31-35)% to Cold Resistance
+{ Suffix Modifier "of Unmaking" (Tier: 1) — Critical }
+38(35-40)% increased Critical Hit Chance

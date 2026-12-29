@@ -1,0 +1,30 @@
+Item Class: Body Armours
+Rarity: Unique
+The Sunken Vessel
+Knight Armour
+--------
+Armour: 544 (augmented)
+Evasion Rating: 491 (augmented)
+--------
+Requires: Level 45, 38 (augmented) Str, 38 (augmented) Dex
+--------
+Sockets: S S 
+--------
+Item Level: 67
+--------
+{ Unique Modifier — Armour, Evasion }
+179(120-180)% increased Armour and Evasion
+{ Unique Modifier — Life }
++100(80-120) to maximum Life
+{ Unique Modifier — Life }
+30% reduced Life Recovery rate
+{ Unique Modifier }
+33% chance to avoid Projectiles
+{ Unique Modifier — Damage, Physical }
+Physical Damage of Enemies Hitting you is Unlucky
+{ Unique Modifier — Armour, Evasion }
+Convert All Armour to Evasion Rating — Unscalable Value
+--------
+"What are you lot looking at? We're
+under fire! Get to your stations!"
+- Captain Sventura, the Unlucky

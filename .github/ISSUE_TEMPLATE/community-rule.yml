@@ -1,0 +1,45 @@
+name: Community rule
+description: Suggest a rule, improve a match or report an outdated guide.
+title: "[Community] "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. One trade link and one sentence are enough. Please remove private information. Never paste your full configuration, account information or session data.
+  - type: dropdown
+    id: change
+    attributes:
+      label: What would you like to do?
+      options:
+        - Suggest a new rule
+        - Fix a match
+        - Report an outdated rule or guide
+        - Add a guide to an existing rule
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Trade link, English item text, rule name or rule description
+      description: A trade link is enough. For automatic filling, use Share rule → Suggest on GitHub inside DivineTrade.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should match and why?
+      placeholder: This tablet needs ten uses. Nine should not trigger the rule.
+    validations:
+      required: true
+  - type: input
+    id: guide
+    attributes:
+      label: Guide URL and creator (optional)
+  - type: input
+    id: validity
+    attributes:
+      label: League and duration (optional)
+  - type: input
+    id: credit
+    attributes:
+      label: Public contributor credit (optional)
+      description: Only add your own public name or profile if you want it shown in the overlay.

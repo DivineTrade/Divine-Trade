@@ -1,0 +1,27 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Torment Impaler
+Flourished Longsword
+--------
+Quality: +5% (augmented)
+Physical Damage: 160-224 (augmented)
+Lightning Damage: 1-10 (lightning)
+Critical Hit Chance: 5.60% (augmented)
+Attacks per Second: 1.20
+--------
+Requires: Level 33, 94 (augmented) Str, 70 (augmented) Dex
+--------
+Sockets: S S
+--------
+Item Level: 33
+--------
+16% increased Physical Damage
+Adds 1 to 10 Lightning Damage
+--------
+Grants Skill: Parry
+--------
+Adds 18 to 28 Physical Damage
+28% increased Physical Damage
++64 to Accuracy Rating
+12% increased Critical Hit Chance
+98% increased Physical Damage

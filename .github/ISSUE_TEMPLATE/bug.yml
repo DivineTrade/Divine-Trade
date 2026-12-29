@@ -1,0 +1,27 @@
+name: Alpha bug report
+description: Report a crash, incorrect item parsing or unexpected search filters.
+title: "[Alpha] "
+body:
+  - type: markdown
+    attributes:
+      value: This report is public. Do not post passwords, cookies, browser data, full logs, private messages or security vulnerabilities. Remove names from screenshots.
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version and Windows version
+      description: Include display scaling for layout issues.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I reproduce it?
+      description: Include the hotkey, mode, league and relevant settings. For item bugs, include sanitized English item text if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

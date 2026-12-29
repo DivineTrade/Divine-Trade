@@ -1,0 +1,866 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.0",
+  "aliases": [
+    {
+      "clipboardTemplate": "Has # Charm Slots",
+      "tradeTemplate": "Has # Charm Slot"
+    }
+  ],
+  "signedTemplates": [
+    "Skills have # seconds to Cooldown"
+  ],
+  "contextRules": [
+    {
+      "key": "sacred-flame-explicit-spirit",
+      "template": "#% increased Spirit",
+      "uniqueName": "Sacred Flame",
+      "rarities": [
+        "Unique"
+      ],
+      "kinds": [
+        "Explicit",
+        "Unique"
+      ],
+      "sources": [
+        ""
+      ],
+      "preferredHash": "3984865854",
+      "allowedHashes": [
+        "3984865854",
+        "1416406066"
+      ]
+    },
+    {
+      "key": "local-attack-speed",
+      "template": "#% increased Attack Speed",
+      "categoryPrefixes": [
+        "weapon."
+      ],
+      "requiredProperty": "Attacks per Second",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "210067635",
+      "allowedHashes": [
+        "210067635"
+      ]
+    },
+    {
+      "key": "local-accuracy",
+      "template": "# to Accuracy Rating",
+      "categoryPrefixes": [
+        "weapon."
+      ],
+      "requiredProperty": "Attacks per Second",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "691932474",
+      "allowedHashes": [
+        "691932474"
+      ]
+    },
+    {
+      "key": "local-armour-flat",
+      "template": "# to Armour",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Armour",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "3484657501",
+      "allowedHashes": [
+        "3484657501"
+      ]
+    },
+    {
+      "key": "local-armour-percent",
+      "template": "#% increased Armour",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Armour",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "1062208444",
+      "allowedHashes": [
+        "1062208444"
+      ]
+    },
+    {
+      "key": "local-evasion-flat",
+      "template": "# to Evasion Rating",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Evasion Rating",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "53045048",
+      "allowedHashes": [
+        "53045048"
+      ]
+    },
+    {
+      "key": "local-evasion-percent",
+      "template": "#% increased Evasion Rating",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Evasion Rating",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "124859000",
+      "allowedHashes": [
+        "124859000"
+      ]
+    },
+    {
+      "key": "local-es-flat",
+      "template": "# to maximum Energy Shield",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Energy Shield",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "4052037485",
+      "allowedHashes": [
+        "4052037485"
+      ]
+    },
+    {
+      "key": "local-block",
+      "template": "#% increased Block Chance",
+      "categoryPrefixes": [
+        "armour."
+      ],
+      "requiredProperty": "Block Chance",
+      "local": true,
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Explicit",
+        "Crafted"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "suffix",
+        "crafted",
+        "master crafted",
+        "desecrated",
+        "fractured"
+      ],
+      "preferredHash": "2481353198",
+      "allowedHashes": [
+        "2481353198"
+      ]
+    },
+    {
+      "key": "surrender-armour",
+      "template": "#% increased Armour",
+      "rarities": [
+        "Unique"
+      ],
+      "uniqueName": "The Surrender",
+      "kinds": [
+        "Unique"
+      ],
+      "sources": [
+        ""
+      ],
+      "advanced": true,
+      "local": true,
+      "preferredHash": "1062208444",
+      "allowedHashes": [
+        "1062208444"
+      ]
+    },
+    {
+      "key": "surrender-block",
+      "template": "#% increased Block Chance",
+      "rarities": [
+        "Unique"
+      ],
+      "uniqueName": "The Surrender",
+      "kinds": [
+        "Unique"
+      ],
+      "sources": [
+        ""
+      ],
+      "advanced": true,
+      "local": true,
+      "preferredHash": "2481353198",
+      "allowedHashes": [
+        "2481353198"
+      ]
+    },
+    {
+      "key": "equipment-spirit",
+      "template": "# to Spirit",
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "categories": [
+        "armour.chest",
+        "accessory.amulet"
+      ],
+      "kinds": [
+        "Prefix"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "prefix",
+        "fractured"
+      ],
+      "advanced": true,
+      "preferredHash": "3981240776",
+      "allowedHashes": [
+        "3981240776",
+        "2704225257"
+      ]
+    },
+    {
+      "key": "global-critical",
+      "template": "#% increased Critical Hit Chance",
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "categories": [
+        "accessory.amulet",
+        "armour.gloves",
+        "armour.helmet"
+      ],
+      "kinds": [
+        "Suffix"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "suffix",
+        "fractured"
+      ],
+      "advanced": true,
+      "tags": [
+        "Critical"
+      ],
+      "preferredHash": "587431675",
+      "allowedHashes": [
+        "587431675",
+        "2375316951"
+      ]
+    },
+    {
+      "key": "astramentis-attributes",
+      "template": "# to all Attributes",
+      "rarities": [
+        "Unique"
+      ],
+      "uniqueName": "Astramentis",
+      "kinds": [
+        "Unique"
+      ],
+      "sources": [
+        ""
+      ],
+      "advanced": true,
+      "preferredHash": "1379411836",
+      "allowedHashes": [
+        "1379411836",
+        "2897413282"
+      ]
+    },
+    {
+      "key": "ventor-spirit",
+      "template": "# to Spirit",
+      "rarities": [
+        "Unique"
+      ],
+      "uniqueName": "Ventor's Gamble",
+      "kinds": [
+        "Unique"
+      ],
+      "sources": [
+        ""
+      ],
+      "advanced": true,
+      "preferredHash": "3981240776",
+      "allowedHashes": [
+        "3981240776",
+        "2704225257"
+      ]
+    },
+    {
+      "key": "reduced-attribute-requirements",
+      "template": "#% reduced Attribute Requirements",
+      "fallbackReplacement": [
+        " reduced ",
+        " increased "
+      ],
+      "preferredHash": "3639275092",
+      "allowedHashes": [
+        "3639275092"
+      ],
+      "negativeUnits": true
+    },
+    {
+      "key": "reduced-slowing",
+      "template": "#% reduced Slowing Potency of Debuffs on You",
+      "fallbackReplacement": [
+        " reduced ",
+        " increased "
+      ],
+      "preferredHash": "924253255",
+      "allowedHashes": [
+        "924253255"
+      ],
+      "negativeUnits": true
+    },
+    {
+      "key": "local-weapon-critical",
+      "template": "#% increased Critical Hit Chance",
+      "categoryPrefixes": [
+        "weapon."
+      ],
+      "requiredProperty": "Critical Hit Chance",
+      "rarities": [
+        "Rare",
+        "Magic"
+      ],
+      "kinds": [
+        "Suffix"
+      ],
+      "sources": [
+        "",
+        "explicit",
+        "suffix",
+        "fractured"
+      ],
+      "advanced": true,
+      "preferredHash": "2375316951",
+      "allowedHashes": [
+        "587431675",
+        "2375316951"
+      ]
+    },
+    {
+      "key": "fewer-enemies-to-be-surrounded",
+      "template": "Require # fewer enemies to be Surrounded",
+      "fallbackReplacement": [
+        " fewer enemies ",
+        " additional enemies "
+      ],
+      "preferredHash": "2267564181",
+      "allowedHashes": [
+        "2267564181"
+      ],
+      "negativeUnits": true
+    }
+  ],
+  "pseudoIds": {
+    "pseudo:empty-prefix": "pseudo.pseudo_number_of_empty_prefix_mods",
+    "pseudo:empty-suffix": "pseudo.pseudo_number_of_empty_suffix_mods",
+    "pseudo:empty-affix": "pseudo.pseudo_number_of_empty_affix_mods",
+    "pseudo:tablet-uses": "pseudo.pseudo_number_of_uses_remaining",
+    "pseudo:movement": "pseudo.pseudo_increased_movement_speed",
+    "pseudo:waystone-mods": "pseudo.pseudo_number_of_affix_mods",
+    "pseudo:fire-res": "pseudo.pseudo_total_fire_resistance",
+    "pseudo:cold-res": "pseudo.pseudo_total_cold_resistance",
+    "pseudo:lightning-res": "pseudo.pseudo_total_lightning_resistance",
+    "pseudo:chaos-res": "pseudo.pseudo_total_chaos_resistance",
+    "pseudo:ele-res-sum": "pseudo.pseudo_total_elemental_resistance",
+    "pseudo:res-sum": "pseudo.pseudo_total_resistance",
+    "pseudo:strength": "pseudo.pseudo_total_strength",
+    "pseudo:dexterity": "pseudo.pseudo_total_dexterity",
+    "pseudo:intelligence": "pseudo.pseudo_total_intelligence",
+    "pseudo:attribute-sum": "pseudo.pseudo_total_attributes",
+    "pseudo:life": "pseudo.pseudo_total_life"
+  },
+  "rarityAggregateIds": [
+    "explicit.stat_3917489142",
+    "implicit.stat_3917489142"
+  ],
+  "additiveIds": [
+    "explicit.stat_4015621042",
+    "explicit.stat_2106365538",
+    "explicit.stat_2866361420",
+    "explicit.stat_1509134228",
+    "explicit.stat_803737631",
+    "explicit.stat_3299347043",
+    "explicit.stat_1050105434",
+    "explicit.stat_3917489142",
+    "explicit.stat_9187492",
+    "explicit.stat_210067635",
+    "explicit.stat_681332047",
+    "explicit.stat_691932474",
+    "explicit.stat_3484657501",
+    "explicit.stat_53045048",
+    "explicit.stat_4052037485",
+    "explicit.stat_124859000",
+    "explicit.stat_1062208444",
+    "explicit.stat_2481353198"
+  ],
+  "elementalHashes": {
+    "Fire": "709508406",
+    "Cold": "1037193709",
+    "Lightning": "3336890334"
+  },
+  "alternativeStats": [
+    {
+      "template": "#% increased Spirit",
+      "ids": [
+        "explicit.stat_3984865854",
+        "explicit.stat_1416406066"
+      ],
+      "uniqueName": "Grip of Kulemak",
+      "baseType": "Abyssal Signet"
+    },
+    {
+      "template": "# to maximum Runic Ward",
+      "ids": [
+        "explicit.stat_3336230913",
+        "explicit.stat_774059442"
+      ],
+      "uniqueName": null,
+      "baseType": null
+    },
+    {
+      "template": "# to maximum Runic Ward",
+      "ids": [
+        "implicit.stat_3336230913",
+        "implicit.stat_774059442"
+      ],
+      "uniqueName": null,
+      "baseType": null
+    },
+    {
+      "template": "Delirium Fog in Map lasts # additional seconds before dissipating",
+      "ids": [
+        "explicit.stat_1174954559",
+        "explicit.stat_3226351972"
+      ],
+      "uniqueName": null,
+      "baseType": null
+    }
+  ],
+  "basePrefixes": {
+    "Body Armours": "Exceptional "
+  },
+  "collisionRules": [
+    {
+      "template": "# to Spirit",
+      "options": [
+        {
+          "category": "armour.chest",
+          "source": "rune",
+          "hash": "2704225257"
+        },
+        {
+          "fallback": true,
+          "source": "rune",
+          "hash": "3981240776"
+        }
+      ]
+    },
+    {
+      "template": "Has # Charm Slot",
+      "options": [
+        {
+          "category": "accessory.belt",
+          "hash": "2582079000",
+          "source": "explicit"
+        },
+        {
+          "fallback": true,
+          "hash": "1416292992"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Rarity of Items found Your other Modifiers to Rarity of Items found do not apply",
+      "options": [
+        {
+          "category": "armour.chest",
+          "hash": "2261942307"
+        },
+        {
+          "category": "armour.gloves",
+          "hash": "1602191394"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Duration",
+      "options": [
+        {
+          "category": "flask",
+          "suffix": " (Flask)",
+          "hash": "1256719186"
+        },
+        {
+          "category": "flask.charm",
+          "suffix": " (Charm)",
+          "hash": "2541588185"
+        }
+      ]
+    },
+    {
+      "template": "#% more Spell Damage",
+      "options": [
+        {
+          "category": "armour.focus",
+          "hash": "3217704906"
+        },
+        {
+          "category": "weapon.staff",
+          "hash": "2886964002"
+        },
+        {
+          "category": "weapon.wand",
+          "hash": "586295982"
+        }
+      ]
+    },
+    {
+      "template": "Map contains an additional Azmeri Spirit",
+      "options": [
+        {
+          "baseType": "Overseer Tablet",
+          "hash": "775597083"
+        },
+        {
+          "fallback": true,
+          "hash": "358129101"
+        }
+      ]
+    },
+    {
+      "template": "Map contains an additional Essence",
+      "options": [
+        {
+          "baseType": "Overseer Tablet",
+          "hash": "2162684861"
+        },
+        {
+          "fallback": true,
+          "hash": "395808938"
+        }
+      ]
+    },
+    {
+      "template": "Map contains an additional Shrine",
+      "options": [
+        {
+          "baseType": "Overseer Tablet",
+          "hash": "3042527515"
+        },
+        {
+          "fallback": true,
+          "hash": "1468737867"
+        }
+      ]
+    },
+    {
+      "template": "Map contains an additional Strongbox",
+      "options": [
+        {
+          "baseType": "Overseer Tablet",
+          "hash": "3040603554"
+        },
+        {
+          "fallback": true,
+          "hash": "3240183538"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Spirit",
+      "options": [
+        {
+          "category": "weapon.sceptre",
+          "hash": "3984865854"
+        },
+        {
+          "fallback": true,
+          "excludeUnique": true,
+          "hash": "1416406066"
+        }
+      ]
+    },
+    {
+      "template": "Recover #% of maximum Mana on Kill",
+      "options": [
+        {
+          "category": "armour.shield",
+          "hash": "1030153674"
+        },
+        {
+          "category": "jewel",
+          "suffix": " (Jewel)",
+          "hash": "1604736568"
+        }
+      ]
+    },
+    {
+      "template": "#% more Spell Fire Damage",
+      "options": [
+        {
+          "category": "weapon.staff",
+          "hash": "2819922232"
+        },
+        {
+          "category": "weapon.wand",
+          "hash": "1727490735"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Experience gain in Map",
+      "options": [
+        {
+          "category": "map.tablet",
+          "hash": "57434274"
+        },
+        {
+          "fallback": true,
+          "hash": "3666934677"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Gold found in Map",
+      "options": [
+        {
+          "category": "map.tablet",
+          "suffix": " (Gold Piles)",
+          "hash": "1276056105"
+        },
+        {
+          "fallback": true,
+          "hash": "1133965702"
+        }
+      ]
+    },
+    {
+      "template": "#% increased Rarity of Items found in Map",
+      "options": [
+        {
+          "category": "map.tablet",
+          "hash": "2306002879"
+        },
+        {
+          "fallback": true,
+          "hash": "3917489142"
+        }
+      ]
+    },
+    {
+      "template": "Every # seconds, gain a random non-damaging Shrine buff for # seconds",
+      "options": [
+        {
+          "category": "weapon.twomace",
+          "hash": "2879778895"
+        },
+        {
+          "fallback": true,
+          "hash": "2625554454"
+        }
+      ]
+    },
+    {
+      "template": "Map contains # additional Abysses",
+      "options": [
+        {
+          "rarity": "Unique",
+          "hash": "3490187949"
+        },
+        {
+          "fallback": true,
+          "hash": "1070816711"
+        }
+      ]
+    },
+    {
+      "template": "# to all Attributes",
+      "options": [
+        {
+          "category": "weapon.",
+          "hash": "2897413282"
+        },
+        {
+          "fallback": true,
+          "hash": "1379411836"
+        }
+      ]
+    },
+    {
+      "template": "Dazes on Hit",
+      "options": [
+        {
+          "category": "weapon.",
+          "hash": "2933846633"
+        },
+        {
+          "fallback": true,
+          "hash": "3146310524"
+        }
+      ]
+    },
+    {
+      "template": "Enemies in your Presence are Blinded",
+      "options": [
+        {
+          "uniqueName": "Sandstorm Visage",
+          "hash": "1464727508"
+        },
+        {
+          "uniqueName": "Vestige of Darkness",
+          "hash": "2080373320"
+        }
+      ]
+    }
+  ]
+}

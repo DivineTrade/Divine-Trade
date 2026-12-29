@@ -1,0 +1,16 @@
+Item Class: Body Armours
+Rarity: Rare
+Dread Shell
+Example Plate
+--------
+Quality: +20% (augmented)
+Armour: 900 (augmented)
+Energy Shield: 125 (augmented)
+--------
+Requires: Level 60, 90 Str, 40 Int
+--------
+Item Level: 78
+--------
++100 to maximum Life
++35% to Fire Resistance
++30% to Cold Resistance

@@ -1,0 +1,277 @@
+[
+  {
+    "name": "exp-0",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\nMap has 30% increased number of Rare Monsters\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "exp-1",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\nMap has 18% increased Monster Rarity\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "exp-2",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\n10% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "exp-3",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMap has 30% increased number of Rare Monsters\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\nMap has 18% increased Monster Rarity\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "exp-4",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMap has 30% increased number of Rare Monsters\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\n10% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "exp-5",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMap has 18% increased Monster Rarity\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\n10% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": [
+      "pilot-expedition"
+    ]
+  },
+  {
+    "name": "wrong-base",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nExpedition Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\nMap has 30% increased number of Rare Monsters\n{ Suffix Modifier \"Sample2\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": []
+  },
+  {
+    "name": "missing-suffix",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Prefix Modifier \"Sample1\" (Tier: 1) }\nMap has 30% increased number of Rare Monsters",
+    "expected": []
+  },
+  {
+    "name": "only-one-prefix",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nIrradiated Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n5 uses remaining\n--------\n{ Prefix Modifier \"Sample0\" (Tier: 1) }\nMonsters have 13% increased Effectiveness\n{ Suffix Modifier \"Sample1\" (Tier: 1) }\nMap has 1 additional random Modifier",
+    "expected": []
+  },
+  {
+    "name": "depths",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n10 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\n1% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMonsters have 1% increased Effectiveness\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nAbyss Pits in Map are twice as likely to have Rewards",
+    "expected": [
+      "abyss-depths-three",
+      "pilot-depths",
+      "pilot-pits"
+    ],
+    "query": {
+      "status": {
+        "option": "securable"
+      },
+      "type": "Abyss Tablet",
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_2722831300"
+            },
+            {
+              "id": "pseudo.pseudo_number_of_uses_remaining",
+              "value": {
+                "min": 10
+              },
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "id": "explicit.stat_1710200734"
+            },
+            {
+              "id": "explicit.stat_3550168289"
+            },
+            {
+              "id": "explicit.stat_2306002879"
+            },
+            {
+              "id": "explicit.stat_2065500219"
+            },
+            {
+              "id": "explicit.stat_4142653832"
+            },
+            {
+              "id": "explicit.stat_3793155082"
+            },
+            {
+              "id": "explicit.stat_588512487"
+            },
+            {
+              "id": "explicit.stat_4256531808"
+            }
+          ],
+          "type": "count",
+          "value": {
+            "min": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "more-uses",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n12 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\n1% increased chance for Desecrated Currency from Abysses in Map\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMap is inhabited by 1 additional Rogue Exile\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nMap has 1% increased Monster Rarity",
+    "expected": [
+      "abyss-depths-three"
+    ],
+    "query": {
+      "status": {
+        "option": "securable"
+      },
+      "type": "Abyss Tablet",
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_2722831300"
+            },
+            {
+              "id": "pseudo.pseudo_number_of_uses_remaining",
+              "value": {
+                "min": 10
+              },
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "id": "explicit.stat_1710200734"
+            },
+            {
+              "id": "explicit.stat_3550168289"
+            },
+            {
+              "id": "explicit.stat_2306002879"
+            },
+            {
+              "id": "explicit.stat_2065500219"
+            },
+            {
+              "id": "explicit.stat_4142653832"
+            },
+            {
+              "id": "explicit.stat_3793155082"
+            },
+            {
+              "id": "explicit.stat_588512487"
+            },
+            {
+              "id": "explicit.stat_4256531808"
+            }
+          ],
+          "type": "count",
+          "value": {
+            "min": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "alternative",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n10 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nMap has 1% increased number of Rare Monsters\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMap has 1 additional random Modifier\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nAbyss Pits in Map are twice as likely to have Rewards",
+    "expected": [
+      "abyss-depths-three"
+    ],
+    "query": {
+      "status": {
+        "option": "securable"
+      },
+      "type": "Abyss Tablet",
+      "stats": [
+        {
+          "type": "and",
+          "filters": [
+            {
+              "id": "explicit.stat_2722831300"
+            },
+            {
+              "id": "pseudo.pseudo_number_of_uses_remaining",
+              "value": {
+                "min": 10
+              },
+              "disabled": false
+            }
+          ]
+        },
+        {
+          "filters": [
+            {
+              "id": "explicit.stat_1710200734"
+            },
+            {
+              "id": "explicit.stat_3550168289"
+            },
+            {
+              "id": "explicit.stat_2306002879"
+            },
+            {
+              "id": "explicit.stat_2065500219"
+            },
+            {
+              "id": "explicit.stat_4142653832"
+            },
+            {
+              "id": "explicit.stat_3793155082"
+            },
+            {
+              "id": "explicit.stat_588512487"
+            },
+            {
+              "id": "explicit.stat_4256531808"
+            }
+          ],
+          "type": "count",
+          "value": {
+            "min": 3
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "two-only",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n10 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\n1% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMonsters have 1% increased Effectiveness",
+    "expected": [
+      "pilot-depths"
+    ]
+  },
+  {
+    "name": "nine-uses",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n9 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\n1% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMonsters have 1% increased Effectiveness\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nAbyss Pits in Map are twice as likely to have Rewards",
+    "expected": [
+      "pilot-depths",
+      "pilot-pits"
+    ]
+  },
+  {
+    "name": "unknown-uses",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbysses in Map have 1% increased chance to lead to an Abyssal Depths\n{ Prefix Modifier \"Sample\" (Tier: 1) }\n1% increased Rarity of Items found in Map\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nMonsters have 1% increased Effectiveness\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nAbyss Pits in Map are twice as likely to have Rewards",
+    "expected": [
+      "pilot-depths",
+      "pilot-pits"
+    ]
+  },
+  {
+    "name": "no-depths",
+    "clipboard": "Item Class: Tablet\nRarity: Rare\nSample Relic\nAbyss Tablet\n--------\nItem Level: 80\n--------\n{ Implicit Modifier }\n10 uses remaining\n--------\n{ Suffix Modifier \"Sample\" (Tier: 1) }\n1% increased Rarity of Items found in Map\n{ Prefix Modifier \"Sample\" (Tier: 1) }\nMonsters have 1% increased Effectiveness\n{ Suffix Modifier \"Sample\" (Tier: 1) }\nAbyss Pits in Map are twice as likely to have Rewards",
+    "expected": [
+      "pilot-pits"
+    ]
+  }
+]

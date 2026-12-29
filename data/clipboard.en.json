@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "itemClass": "Item Class",
+  "rarity": "Rarity",
+  "roles": {
+    "physical": [
+      "Physical Damage"
+    ],
+    "elemental": [
+      "Elemental Damage"
+    ],
+    "fire": [
+      "Fire Damage"
+    ],
+    "cold": [
+      "Cold Damage"
+    ],
+    "lightning": [
+      "Lightning Damage"
+    ],
+    "chaos": [
+      "Chaos Damage"
+    ],
+    "attackRate": [
+      "Attacks per Second"
+    ],
+    "quality": [
+      "Quality"
+    ]
+  },
+  "propertyLabels": [
+    "Quality",
+    "Critical Hit Chance",
+    "Critical Strike Chance",
+    "Weapon Range",
+    "Reload Time",
+    "Armour",
+    "Evasion Rating",
+    "Energy Shield",
+    "Block Chance",
+    "Chance to Block",
+    "Spirit",
+    "Sockets",
+    "Item Level",
+    "Level",
+    "Stack Size",
+    "Requires",
+    "Grants Skill",
+    "Charges",
+    "Charm Slots",
+    "Rune Sockets",
+    "Map Tier",
+    "Waystone Tier",
+    "Runic Ward",
+    "Augmentable Sockets",
+    "Waystone Pack Size",
+    "Pack Size",
+    "Waystone IIR",
+    "Waystone Revives",
+    "Revives",
+    "Waystone Drop Chance",
+    "Monster Rarity",
+    "Gem Sockets",
+    "Area Level",
+    "Sacred Water",
+    "Unidentified Tier",
+    "Gem Level",
+    "Total Augment Sockets",
+    "Monster Effectiveness",
+    "Item Rarity",
+    "Monster Level",
+    "Magic Monsters",
+    "Rare Monsters",
+    "Revives Available",
+    "Remaining Uses",
+    "Uses Remaining",
+    "Hiveblood Required"
+  ],
+  "stateLines": [
+    "Unidentified",
+    "Corrupted",
+    "Mirrored",
+    "Unmodifiable",
+    "Split",
+    "Fractured",
+    "Desecrated",
+    "Fractured Item",
+    "Twice Corrupted",
+    "Sanctified",
+    "Unrevealed",
+    "Cultivated Vaal Unique",
+    "Foreseeing"
+  ],
+  "usageInstructionSections": [
+    "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.",
+    "Can be used in a personal Map Device to add modifiers to a Map.",
+    "Can be used in a personal Map Device.",
+    "Place into an allocated Jewel Socket on the Passive Skill Tree. Right click to remove from the Socket.",
+    "Place into an allocated Jewel Socket on the Passive Skill Tree.",
+    "Right click to remove from the Socket."
+  ],
+  "numericAnnotations": [
+    "augmented",
+    "unaugmented",
+    "physical",
+    "fire",
+    "cold",
+    "lightning",
+    "chaos",
+    "elemental"
+  ],
+  "advancedModifierKeyword": "Modifier",
+  "advancedTierLabel": "Tier",
+  "advancedRankLabel": "Rank",
+  "modifierHeaderKinds": {
+    "Prefix": "Prefix",
+    "Suffix": "Suffix",
+    "Implicit": "Implicit",
+    "Explicit": "Explicit",
+    "Unique": "Unique",
+    "Rune": "Rune",
+    "Enchant": "Enchant",
+    "Crafted": "Crafted",
+    "Master Crafted": "Crafted",
+    "Special": "Special",
+    "Corrupted": "Enchant",
+    "Corrupted Implicit": "Enchant",
+    "Augment": "Rune",
+    "Added Rune": "Rune",
+    "Added Augment": "Rune",
+    "Bonded": "Special",
+    "Desecrated": "Special",
+    "Fractured": "Special",
+    "Sanctum": "Special"
+  },
+  "modifierAnnotations": {
+    "implicit": "Implicit",
+    "explicit": "Explicit",
+    "rune": "Rune",
+    "enchant": "Enchant",
+    "crafted": "Crafted",
+    "fractured": "Special",
+    "desecrated": "Special",
+    "sanctified": "Special",
+    "socketed": "Special",
+    "augment": "Rune",
+    "added rune": "Rune",
+    "added augment": "Rune",
+    "bonded": "Special",
+    "sanctum": "Special",
+    "scourge": "Special"
+  },
+  "builtInSkillLines": [
+    "Grants Skill: Parry",
+    "Grants Skill: Raise Shield",
+    "Grants Skill: Spear Throw"
+  ],
+  "descendingRollQualifiers": [
+    "reduced",
+    "less",
+    "fewer"
+  ],
+  "descendingRollPatterns": [
+    {
+      "prefix": "Skills have",
+      "suffix": "seconds to Cooldown",
+      "requireNegativeEndpoints": true
+    }
+  ]
+}

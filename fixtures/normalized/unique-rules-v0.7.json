@@ -1,0 +1,1363 @@
+[
+  {
+    "id": "unique-roll-adorned-magic-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+          "kind": "Unique",
+          "value": 120,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-adorned-magic"
+    ],
+    "conditions": {
+      "unique-roll-adorned-magic": true
+    }
+  },
+  {
+    "id": "unique-roll-adorned-magic-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+          "kind": "Unique",
+          "value": 119.99,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-magic": false
+    }
+  },
+  {
+    "id": "unique-roll-adorned-magic-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+          "kind": "Unique",
+          "value": 120,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-magic": false
+    }
+  },
+  {
+    "id": "unique-roll-adorned-magic-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+          "kind": "Implicit",
+          "value": 120,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-magic": false
+    }
+  },
+  {
+    "id": "unique-roll-widowhail-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Widowhail",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from Equipped Quiver",
+          "kind": "Unique",
+          "value": 240,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "gamba-widowhail",
+      "unique-roll-widowhail"
+    ],
+    "conditions": {
+      "unique-roll-widowhail": true
+    }
+  },
+  {
+    "id": "unique-roll-widowhail-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Widowhail",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from Equipped Quiver",
+          "kind": "Unique",
+          "value": 239.99,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "gamba-widowhail"
+    ],
+    "conditions": {
+      "unique-roll-widowhail": false
+    }
+  },
+  {
+    "id": "unique-roll-widowhail-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from Equipped Quiver",
+          "kind": "Unique",
+          "value": 240,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-widowhail": false
+    }
+  },
+  {
+    "id": "unique-roll-widowhail-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Widowhail",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from Equipped Quiver",
+          "kind": "Implicit",
+          "value": 240,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-widowhail": false
+    }
+  },
+  {
+    "id": "unique-roll-ingenuity-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ingenuity",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from left Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased bonuses gained from right Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-ingenuity"
+    ],
+    "conditions": {
+      "unique-roll-ingenuity": true
+    }
+  },
+  {
+    "id": "unique-roll-ingenuity-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ingenuity",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from left Equipped Ring",
+          "kind": "Unique",
+          "value": 27.99,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased bonuses gained from right Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ingenuity": false
+    }
+  },
+  {
+    "id": "unique-roll-ingenuity-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from left Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased bonuses gained from right Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ingenuity": false
+    }
+  },
+  {
+    "id": "unique-roll-ingenuity-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ingenuity",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased bonuses gained from left Equipped Ring",
+          "kind": "Implicit",
+          "value": 28,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased bonuses gained from right Equipped Ring",
+          "kind": "Unique",
+          "value": 28,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ingenuity": false
+    }
+  },
+  {
+    "id": "unique-roll-astramentis-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Astramentis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to all Attributes",
+          "kind": "Unique",
+          "value": 95,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-astramentis"
+    ],
+    "conditions": {
+      "unique-roll-astramentis": true
+    }
+  },
+  {
+    "id": "unique-roll-astramentis-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Astramentis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to all Attributes",
+          "kind": "Unique",
+          "value": 94.99,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-astramentis": false
+    }
+  },
+  {
+    "id": "unique-roll-astramentis-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to all Attributes",
+          "kind": "Unique",
+          "value": 95,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-astramentis": false
+    }
+  },
+  {
+    "id": "unique-roll-astramentis-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Astramentis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to all Attributes",
+          "kind": "Implicit",
+          "value": 95,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-astramentis": false
+    }
+  },
+  {
+    "id": "unique-roll-temporalis-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Temporalis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Skills have # seconds to Cooldown",
+          "kind": "Unique",
+          "value": -1.9,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-temporalis"
+    ],
+    "conditions": {
+      "unique-roll-temporalis": true
+    }
+  },
+  {
+    "id": "unique-roll-temporalis-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Temporalis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Skills have # seconds to Cooldown",
+          "kind": "Unique",
+          "value": -1.89,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-temporalis": false
+    }
+  },
+  {
+    "id": "unique-roll-temporalis-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Skills have # seconds to Cooldown",
+          "kind": "Unique",
+          "value": -1.9,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-temporalis": false
+    }
+  },
+  {
+    "id": "unique-roll-temporalis-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Temporalis",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Skills have # seconds to Cooldown",
+          "kind": "Implicit",
+          "value": -1.9,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-temporalis": false
+    }
+  },
+  {
+    "id": "unique-roll-ventor-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ventor's Gamble",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 20,
+          "source": "unique"
+        },
+        {
+          "stat": "# to Spirit",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Fire Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Cold Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Lightning Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-ventor"
+    ],
+    "conditions": {
+      "unique-roll-ventor": true
+    }
+  },
+  {
+    "id": "unique-roll-ventor-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ventor's Gamble",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 19.99,
+          "source": "unique"
+        },
+        {
+          "stat": "# to Spirit",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Fire Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Cold Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Lightning Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ventor": false
+    }
+  },
+  {
+    "id": "unique-roll-ventor-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 20,
+          "source": "unique"
+        },
+        {
+          "stat": "# to Spirit",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Fire Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Cold Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Lightning Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ventor": false
+    }
+  },
+  {
+    "id": "unique-roll-ventor-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Ventor's Gamble",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Implicit",
+          "value": 20,
+          "source": "unique"
+        },
+        {
+          "stat": "# to Spirit",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Fire Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Cold Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        },
+        {
+          "stat": "#% to Lightning Resistance",
+          "kind": "Unique",
+          "value": 25,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-ventor": false
+    }
+  },
+  {
+    "id": "unique-roll-morior-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Morior Invictus",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Spirit per Socket filled",
+          "kind": "Unique",
+          "value": 13,
+          "source": "unique"
+        },
+        {
+          "stat": "# to all Attributes per Socket filled",
+          "kind": "Unique",
+          "value": 6,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-morior"
+    ],
+    "conditions": {
+      "unique-roll-morior": true
+    }
+  },
+  {
+    "id": "unique-roll-morior-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Morior Invictus",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Spirit per Socket filled",
+          "kind": "Unique",
+          "value": 12.99,
+          "source": "unique"
+        },
+        {
+          "stat": "# to all Attributes per Socket filled",
+          "kind": "Unique",
+          "value": 6,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-morior": false
+    }
+  },
+  {
+    "id": "unique-roll-morior-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Spirit per Socket filled",
+          "kind": "Unique",
+          "value": 13,
+          "source": "unique"
+        },
+        {
+          "stat": "# to all Attributes per Socket filled",
+          "kind": "Unique",
+          "value": 6,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-morior": false
+    }
+  },
+  {
+    "id": "unique-roll-morior-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Morior Invictus",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Spirit per Socket filled",
+          "kind": "Implicit",
+          "value": 13,
+          "source": "unique"
+        },
+        {
+          "stat": "# to all Attributes per Socket filled",
+          "kind": "Unique",
+          "value": 6,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-morior": false
+    }
+  },
+  {
+    "id": "unique-roll-sacred-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Sacred Flame",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of Damage as Extra Fire Damage",
+          "kind": "Unique",
+          "value": 57,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-sacred"
+    ],
+    "conditions": {
+      "unique-roll-sacred": true
+    }
+  },
+  {
+    "id": "unique-roll-sacred-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Sacred Flame",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of Damage as Extra Fire Damage",
+          "kind": "Unique",
+          "value": 56.99,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-sacred": false
+    }
+  },
+  {
+    "id": "unique-roll-sacred-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of Damage as Extra Fire Damage",
+          "kind": "Unique",
+          "value": 57,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-sacred": false
+    }
+  },
+  {
+    "id": "unique-roll-sacred-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Sacred Flame",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of Damage as Extra Fire Damage",
+          "kind": "Implicit",
+          "value": 57,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-sacred": false
+    }
+  },
+  {
+    "id": "unique-roll-adorned-rare-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+          "kind": "Unique",
+          "value": 27,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-adorned-rare"
+    ],
+    "conditions": {
+      "unique-roll-adorned-rare": true
+    }
+  },
+  {
+    "id": "unique-roll-adorned-rare-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+          "kind": "Unique",
+          "value": 26.99,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-rare": false
+    }
+  },
+  {
+    "id": "unique-roll-adorned-rare-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+          "kind": "Unique",
+          "value": 27,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-rare": false
+    }
+  },
+  {
+    "id": "unique-roll-adorned-rare-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Adorned",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+          "kind": "Implicit",
+          "value": 27,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-adorned-rare": false
+    }
+  },
+  {
+    "id": "unique-roll-atziri-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Atziri's Disdain",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of maximum Life as Extra maximum Energy Shield",
+          "kind": "Unique",
+          "value": 14,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 18,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-atziri"
+    ],
+    "conditions": {
+      "unique-roll-atziri": true
+    }
+  },
+  {
+    "id": "unique-roll-atziri-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Atziri's Disdain",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of maximum Life as Extra maximum Energy Shield",
+          "kind": "Unique",
+          "value": 13.99,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 18,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-atziri": false
+    }
+  },
+  {
+    "id": "unique-roll-atziri-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of maximum Life as Extra maximum Energy Shield",
+          "kind": "Unique",
+          "value": 14,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 18,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-atziri": false
+    }
+  },
+  {
+    "id": "unique-roll-atziri-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Atziri's Disdain",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Gain #% of maximum Life as Extra maximum Energy Shield",
+          "kind": "Implicit",
+          "value": 14,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Rarity of Items found",
+          "kind": "Unique",
+          "value": 18,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-atziri": false
+    }
+  },
+  {
+    "id": "unique-roll-surrender-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Surrender",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Block chance",
+          "kind": "Unique",
+          "value": 58,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Armour",
+          "kind": "Unique",
+          "value": 190,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-surrender"
+    ],
+    "conditions": {
+      "unique-roll-surrender": true
+    }
+  },
+  {
+    "id": "unique-roll-surrender-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Surrender",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Block chance",
+          "kind": "Unique",
+          "value": 57.99,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Armour",
+          "kind": "Unique",
+          "value": 190,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-surrender": false
+    }
+  },
+  {
+    "id": "unique-roll-surrender-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Block chance",
+          "kind": "Unique",
+          "value": 58,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Armour",
+          "kind": "Unique",
+          "value": 190,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-surrender": false
+    }
+  },
+  {
+    "id": "unique-roll-surrender-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "The Surrender",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Block chance",
+          "kind": "Implicit",
+          "value": 58,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Armour",
+          "kind": "Unique",
+          "value": 190,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-surrender": false
+    }
+  },
+  {
+    "id": "unique-roll-evergrasping-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Evergrasping Ring",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Allies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 24,
+          "source": "unique"
+        },
+        {
+          "stat": "Enemies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 7,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-evergrasping"
+    ],
+    "conditions": {
+      "unique-roll-evergrasping": true
+    }
+  },
+  {
+    "id": "unique-roll-evergrasping-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Evergrasping Ring",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Allies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 23.99,
+          "source": "unique"
+        },
+        {
+          "stat": "Enemies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 7,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-evergrasping": false
+    }
+  },
+  {
+    "id": "unique-roll-evergrasping-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Allies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 24,
+          "source": "unique"
+        },
+        {
+          "stat": "Enemies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 7,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-evergrasping": false
+    }
+  },
+  {
+    "id": "unique-roll-evergrasping-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Evergrasping Ring",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Allies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Implicit",
+          "value": 24,
+          "source": "unique"
+        },
+        {
+          "stat": "Enemies in your Presence Gain #% of Damage as Extra Chaos Damage",
+          "kind": "Unique",
+          "value": 7,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-evergrasping": false
+    }
+  },
+  {
+    "id": "unique-roll-dream-boundary",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Dream Fragments",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased maximum Mana",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Mana Regeneration Rate",
+          "kind": "Unique",
+          "value": 45,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [
+      "unique-roll-dream"
+    ],
+    "conditions": {
+      "unique-roll-dream": true
+    }
+  },
+  {
+    "id": "unique-roll-dream-wrong-roll",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Dream Fragments",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased maximum Mana",
+          "kind": "Unique",
+          "value": 14.99,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Mana Regeneration Rate",
+          "kind": "Unique",
+          "value": 45,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-dream": false
+    }
+  },
+  {
+    "id": "unique-roll-dream-wrong-name",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Other Unique",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased maximum Mana",
+          "kind": "Unique",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Mana Regeneration Rate",
+          "kind": "Unique",
+          "value": 45,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-dream": false
+    }
+  },
+  {
+    "id": "unique-roll-dream-implicit",
+    "item": {
+      "rarity": "Unique",
+      "uniqueName": "Dream Fragments",
+      "modsComplete": true,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased maximum Mana",
+          "kind": "Implicit",
+          "value": 15,
+          "source": "unique"
+        },
+        {
+          "stat": "#% increased Mana Regeneration Rate",
+          "kind": "Unique",
+          "value": 45,
+          "source": "unique"
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "unique-roll-dream": false
+    }
+  }
+]

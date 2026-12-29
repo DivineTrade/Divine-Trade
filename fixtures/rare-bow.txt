@@ -1,0 +1,28 @@
+Item Class: Bows
+Rarity: Rare
+Dread Branch
+Example Bow
+--------
+Quality: +20% (augmented)
+Physical Damage: 120-200 (augmented)
+Elemental Damage: 20-40, 10-30, 5-85 (augmented)
+Chaos Damage: 10-30
+Critical Hit Chance: 7.50% (augmented)
+Attacks per Second: 1.50 (augmented)
+--------
+Requires: Level 65, 110 Dex
+--------
+Sockets: S S
+--------
+Item Level: 80
+--------
+40% increased Physical Damage (implicit)
+--------
+120% increased Physical Damage
+Adds 20 to 40 Fire Damage
+Adds 10 to 30 Cold Damage
+Adds 5 to 85 Lightning Damage
+20% increased Attack Speed
++35 to Accuracy Rating
+--------
+Corrupted

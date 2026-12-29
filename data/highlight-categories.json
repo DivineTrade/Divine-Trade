@@ -1,0 +1,84 @@
+[
+  {
+    "id": "sniping-item",
+    "label": "Sniping items",
+    "glyph": "⌖",
+    "color": "#68E8C9",
+    "info": "An unusual property can make this item easy to underprice. Check below for more information.",
+    "priority": 90,
+    "motion": "focus",
+    "icon": "target"
+  },
+  {
+    "id": "crafting-base",
+    "label": "Crafting bases",
+    "glyph": "⚒",
+    "color": "#E8C77B",
+    "info": "Crafters may pay a premium for the right base, or you can craft it yourself to try to increase its value.",
+    "priority": 60,
+    "motion": "forge",
+    "icon": "forge"
+  },
+  {
+    "id": "corruption-gamba",
+    "label": "Corruption gamba",
+    "glyph": "◈",
+    "color": "#FF596D",
+    "info": "Corruption can raise or lower the existing rolls on a unique item. A higher starting roll gives you a higher ceiling. A corruption may also add an extra socket beyond the normal limit to an item.",
+    "priority": 110,
+    "motion": "shatter",
+    "icon": "vaal",
+    "excludedStates": [
+      "Corrupted",
+      "Twice Corrupted",
+      "Mirrored",
+      "Unmodifiable",
+      "Sanctified",
+      "Unidentified"
+    ],
+    "risk": "Finish quality, sockets and other crafting first. Even if the stats stay the same, corruption blocks most further crafting."
+  },
+  {
+    "id": "chancing-base",
+    "label": "Chancing bases",
+    "glyph": "◉",
+    "color": "#77B9FF",
+    "info": "An Orb of Chance can turn a normal base into a unique. This is a high-risk, high-reward strategy, therefore only bases are chanced that hold the potential for a high-value outcome (e.g. Headhunter, Mageblood). Chances of hitting the desired item are very low, so for most players it's better to sell the base item.",
+    "priority": 50,
+    "motion": "spin",
+    "icon": "orb",
+    "risk": "A failed attempt can destroy the base."
+  },
+  {
+    "id": "s-tier-tablet",
+    "label": "Tablet strategies",
+    "glyph": "⬡",
+    "color": "#57E5CF",
+    "info": "Endgame waystone juicers look for very specific combinations of tablet modifiers. Typically, a combination of certain mods on a specific tablet base make the tablet highly valuable. Popular farming guides define the mapping meta each league. Check the related guides section to see where the tablet is being used in.",
+    "priority": 70,
+    "motion": "juice",
+    "icon": "juice",
+    "risk": "Always search for tablets with 10 remaining uses. Tablets with fewer uses are worth less and may be unsellable."
+  },
+  {
+    "id": "unique-roll",
+    "label": "High-roll uniques",
+    "glyph": "✦",
+    "color": "#FFA65E",
+    "info": "A high roll can make a unique a lot worth more than other listings of the same item. Check the rule below why this is the case.",
+    "priority": 100,
+    "motion": "crowned",
+    "icon": "crowned",
+    "identifiedUniqueOnly": true
+  },
+  {
+    "id": "mod-combination",
+    "label": "Mod combinations",
+    "glyph": "◆",
+    "color": "#C58DE2",
+    "info": "The modifiers on this item work well together and are generally valuable. Check the rule below for more information.",
+    "priority": 40,
+    "motion": "cadiro",
+    "icon": "cadiro"
+  }
+]

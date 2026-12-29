@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "language": "en",
+  "stats": [
+    {
+      "id": "fire-res",
+      "label": "Fire res.",
+      "unit": "percent",
+      "scope": "unconditional"
+    },
+    {
+      "id": "cold-res",
+      "label": "Cold res.",
+      "unit": "percent",
+      "scope": "unconditional"
+    },
+    {
+      "id": "lightning-res",
+      "label": "Lightning res.",
+      "unit": "percent",
+      "scope": "unconditional"
+    },
+    {
+      "id": "chaos-res",
+      "label": "Chaos res.",
+      "unit": "percent",
+      "scope": "unconditional"
+    },
+    {
+      "id": "strength",
+      "label": "Strength",
+      "unit": "flat",
+      "scope": "unconditional"
+    },
+    {
+      "id": "dexterity",
+      "label": "Dexterity",
+      "unit": "flat",
+      "scope": "unconditional"
+    },
+    {
+      "id": "intelligence",
+      "label": "Intelligence",
+      "unit": "flat",
+      "scope": "unconditional"
+    },
+    {
+      "id": "weapon-phys",
+      "label": "Weapon phys. inc.",
+      "unit": "percent",
+      "scope": "weapon-context"
+    },
+    {
+      "id": "global-phys",
+      "label": "Global phys. inc.",
+      "unit": "percent",
+      "scope": "explicit-global"
+    },
+    {
+      "id": "item-rarity",
+      "label": "Item rarity",
+      "unit": "percent",
+      "scope": "unconditional"
+    },
+    {
+      "id": "life",
+      "label": "Life",
+      "unit": "flat",
+      "scope": "unconditional"
+    }
+  ],
+  "rules": [
+    {
+      "id": "fire-res",
+      "template": "{value}% to Fire Resistance",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "fire-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "cold-res",
+      "template": "{value}% to Cold Resistance",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "cold-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "lightning-res",
+      "template": "{value}% to Lightning Resistance",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "lightning-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "chaos-res",
+      "template": "{value}% to Chaos Resistance",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "chaos-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "fire-cold-res",
+      "template": "{value}% to Fire and Cold Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "fire-res",
+        "cold-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "fire-lightning-res",
+      "template": "{value}% to Fire and Lightning Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "fire-res",
+        "lightning-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "cold-lightning-res",
+      "template": "{value}% to Cold and Lightning Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "cold-res",
+        "lightning-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "fire-chaos-res",
+      "template": "{value}% to Fire and Chaos Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "fire-res",
+        "chaos-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "cold-chaos-res",
+      "template": "{value}% to Cold and Chaos Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "cold-res",
+        "chaos-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "lightning-chaos-res",
+      "template": "{value}% to Lightning and Chaos Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "lightning-res",
+        "chaos-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "all-ele-res",
+      "template": "{value}% to all Elemental Resistances",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "fire-res",
+        "cold-res",
+        "lightning-res"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "strength",
+      "template": "{value} to Strength",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "strength"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "dexterity",
+      "template": "{value} to Dexterity",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "dexterity"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "intelligence",
+      "template": "{value} to Intelligence",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "intelligence"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "strength-dexterity",
+      "template": "{value} to Strength and Dexterity",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "strength",
+        "dexterity"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "strength-intelligence",
+      "template": "{value} to Strength and Intelligence",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "strength",
+        "intelligence"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "dexterity-intelligence",
+      "template": "{value} to Dexterity and Intelligence",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "dexterity",
+        "intelligence"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "all-attributes",
+      "template": "{value} to all Attributes",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "strength",
+        "dexterity",
+        "intelligence"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "weapon-phys",
+      "template": "{value}% increased Physical Damage",
+      "kinds": [
+        "Prefix"
+      ],
+      "itemClasses": [
+        "Bows",
+        "Crossbows",
+        "One Hand Swords",
+        "Two Hand Swords",
+        "One Hand Axes",
+        "Two Hand Axes",
+        "One Hand Maces",
+        "Two Hand Maces",
+        "Quarterstaves",
+        "Spears",
+        "Daggers",
+        "Claws",
+        "Flails",
+        "Staves"
+      ],
+      "targets": [
+        "weapon-phys"
+      ]
+    },
+    {
+      "id": "global-phys",
+      "template": "{value}% increased Global Physical Damage",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "global-phys"
+      ]
+    },
+    {
+      "id": "item-rarity",
+      "template": "{value}% increased Rarity of Items found",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted",
+        "Unique"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "item-rarity"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    },
+    {
+      "id": "maximum-life",
+      "template": "{value} to maximum Life",
+      "kinds": [
+        "Prefix",
+        "Suffix",
+        "Implicit",
+        "Explicit",
+        "Crafted"
+      ],
+      "itemClasses": [],
+      "targets": [
+        "life"
+      ],
+      "sources": [
+        "Crafted",
+        "Master Crafted",
+        "Desecrated",
+        "Fractured"
+      ]
+    }
+  ],
+  "aggregates": [
+    {
+      "id": "ele-res-sum",
+      "label": "Total Elemental Resistance",
+      "inputs": [
+        "fire-res",
+        "cold-res",
+        "lightning-res"
+      ]
+    },
+    {
+      "id": "res-sum",
+      "label": "Resistance sum",
+      "inputs": [
+        "fire-res",
+        "cold-res",
+        "lightning-res",
+        "chaos-res"
+      ]
+    },
+    {
+      "id": "attribute-sum",
+      "label": "Attribute sum",
+      "inputs": [
+        "strength",
+        "dexterity",
+        "intelligence"
+      ]
+    }
+  ]
+}

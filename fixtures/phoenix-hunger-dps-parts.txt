@@ -1,0 +1,30 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Phoenix Hunger
+Hungering Longsword
+--------
+Physical Damage: 79-131 (augmented)
+Lightning Damage: 8-363 (lightning)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.25
+--------
+Requires: Level 67, 108 (augmented) Str, 77 (augmented) Dex
+--------
+Sockets: S S 
+--------
+Item Level: 81
+--------
+Adds 2 to 60 Lightning Damage (rune)
+--------
+{ Implicit Modifier — Life, Physical, Attack }
+Leeches 12.15(10-15)% of Physical Damage as Life
+--------
+{ Prefix Modifier "Honed" (Tier: 6) — Damage, Physical, Attack }
+Adds 15(10-16) to 24(18-28) Physical Damage
+{ Prefix Modifier "Vapourising" (Tier: 1) — Damage, Elemental, Lightning, Attack }
+Adds 6(1-18) to 303(283-328) Lightning Damage
+{ Suffix Modifier "of Shining" (Tier: 3) — Attack }
++18(10-20) to Accuracy Rating
+5% increased Light Radius
+{ Suffix Modifier "of Ire" (Tier: 6) — Damage, Attack, Critical }
++11(10-11)% to Critical Damage Bonus

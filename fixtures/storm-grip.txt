@@ -1,0 +1,22 @@
+Item Class: Rings
+Rarity: Rare
+Storm Grip
+Unset Ring
+--------
+Requires: Level 60
+--------
+Item Level: 83
+--------
+{ Implicit Modifier }
+Grants 1 additional Skill Slot
+--------
+{ Prefix Modifier "Blue" (Tier: 2) — Mana }
++159(150-164) to maximum Mana
+{ Prefix Modifier "Vile" (Tier: 1) — Damage, Chaos }
+38(35-40)% increased Chaos Damage
+{ Prefix Modifier "Magmatic" (Tier: 1) — Damage, Elemental, Fire }
+39(35-40)% increased Fire Damage
+{ Suffix Modifier "of the Comet" (Tier: 1) — Attribute }
++13(11-13) to all Attributes
+{ Suffix Modifier "of Magma" (Tier: 2) — Elemental, Fire, Resistance }
++37(36-40)% to Fire Resistance

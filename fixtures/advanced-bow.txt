@@ -1,0 +1,27 @@
+Item Class: Bows
+Rarity: Rare
+Dread Branch
+Example Bow
+--------
+Quality: +20% (augmented)
+Physical Damage: 120-200 (augmented)
+Elemental Damage: 20-40 (fire), 10-30 (cold), 5-85 (lightning)
+Chaos Damage: 10-30
+Attacks per Second: 1.50 (augmented)
+--------
+Item Level: 80
+--------
+40% increased Physical Damage (implicit)
+--------
+{ Prefix Modifier "Example hybrid" (Tier: 2) — Damage, Physical, Attack }
+120(110-130)% increased Physical Damage
++35(30-40) to Accuracy Rating
+
+{ Desecrated Prefix Modifier "Example elemental" (Tier: 1) — Damage, Elemental }
+Adds 20(15-25) to 40(35-45) Fire Damage
+{ Suffix Modifier "Example speed" (Tier: 3) }
+20(18-22)% increased Attack Speed
+{ Suffix Modifier "Example fixed" }
++2 to Level of all Attack Skills
+--------
+Corrupted

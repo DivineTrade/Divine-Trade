@@ -1,0 +1,34 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Kraken Fang
+Flamberge
+--------
+Physical Damage: 102-196 (augmented)
+Lightning Damage: 20-360 (lightning)
+Critical Hit Chance: 8.00%
+Attacks per Second: 1.49 (augmented)
+--------
+Requires: Level 71, 188 (augmented) Str, 134 (augmented) Dex
+--------
+Sockets: S S 
+--------
+Item Level: 81
+--------
+Adds 2 to 60 Lightning Damage (rune)
+--------
+{ Implicit Modifier }
+Hits have 13(10-15)% chance to refresh Bleeding Duration
+--------
+{ Prefix Modifier "Vapourising" (Tier: 1) — Damage, Elemental, Lightning, Attack }
+Adds 18(1-18) to 300(283-328) Lightning Damage
+{ Prefix Modifier "Mercenary's" (Tier: 5) — Damage, Physical, Attack }
+43(35-44)% increased Physical Damage
++73(73-97) to Accuracy Rating
+{ Desecrated Prefix Modifier "Honed" (Tier: 6) — Damage, Physical, Attack }
+Adds 14(10-16) to 19(18-28) Physical Damage
+{ Suffix Modifier "of Acclaim" (Tier: 4) — Attack, Speed }
+19(17-19)% increased Attack Speed
+{ Suffix Modifier "of the Combatant" (Tier: 3) }
+Causes 58(51-60)% increased Stun Buildup
+{ Suffix Modifier "of Conquest" (Tier: 5) — Life }
+Gain 24(19-28) Life per enemy killed

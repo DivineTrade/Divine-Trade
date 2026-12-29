@@ -1,0 +1,14 @@
+[
+  {
+    "id": "poeacademy",
+    "name": "PoEAcademy",
+    "links": {
+      "YouTube": "https://www.youtube.com/c/PoEAcademy"
+    }
+  },
+  {
+    "id": "fubgun",
+    "name": "Fubgun",
+    "links": {}
+  }
+]

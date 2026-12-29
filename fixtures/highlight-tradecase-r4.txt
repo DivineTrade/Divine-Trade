@@ -1,0 +1,15 @@
+Item Class: Rings
+Rarity: Magic
+Gentian Topaz Ring of Triumph
+--------
+Requires: Level 43
+--------
+Item Level: 74
+--------
+{ Implicit Modifier — Elemental, Lightning, Resistance }
++26(20-30)% to Lightning Resistance
+--------
+{ Prefix Modifier "Gentian" (Tier: 5) — Mana }
++96(90-104) to maximum Mana
+{ Suffix Modifier "of Triumph" (Tier: 4) — Life }
+Gain 12(10-18) Life per enemy killed

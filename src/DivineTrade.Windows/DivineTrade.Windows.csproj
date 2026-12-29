@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><ImplicitUsings>disable</ImplicitUsings><Version>0.6.3.97</Version><ApplicationIcon>../../Assets/DivineTrade.ico</ApplicationIcon><EnableWindowsTargeting>true</EnableWindowsTargeting><AssemblyName>DivineTrade</AssemblyName><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup><ItemGroup><AssemblyMetadata Include="CommunityRepository" Value="$(CommunityRepository)" />
+    <Resource Include="../../Assets/*.png;../../Assets/*.ico" Exclude="../../Assets/*-original.png" Link="Assets/%(Filename)%(Extension)" />
+    <Page Include="../../Assets/Icons.xaml" Link="Assets/Icons.xaml" />
+    <EmbeddedResource Include="../../Assets/Forge.wav" LogicalName="DivineTrade.Windows.Forge" />
+    <EmbeddedResource Include="../../Assets/Juice.wav" LogicalName="DivineTrade.Windows.Juice" />
+    <EmbeddedResource Include="../../Assets/Cadiro.wav" LogicalName="DivineTrade.Windows.Cadiro" />
+    <EmbeddedResource Include="../../Assets/Crowned.wav" LogicalName="DivineTrade.Windows.Crowned" />
+    <Compile Include="../../Assets/HighlightArtwork.cs" Link="Assets/HighlightArtwork.cs" />
+    <InternalsVisibleTo Include="DivineTrade.Windows.Smoke" /><ProjectReference Include="../DivineTrade.Core/DivineTrade.Core.csproj"/><EmbeddedResource Include="../../Assets/HighlightTink.wav" LogicalName="DivineTrade.Windows.HighlightTink"/><Content Include="../../data/smart-filter-defaults.json;../../data/clipboard.en.json;../../data/community-rules.schema.json;../../data/community-bases.en.json;../../data/unique-names.en.json;../../data/pseudo-stats.en.json;../../data/trade-leagues.json;../../data/trade-stats.en.json;../../data/windows.json" Link="data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/><Content Include="../../data/creators.json;../../data/highlight-categories.json;../../data/trade-rate-limits.json;../../data/community-rules.json;../../data/trade-stat-overrides.json" Link="data/%(Filename)%(Extension)" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"/></ItemGroup><Target Name="VerifyBundledTradeStats" BeforeTargets="Build">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/../../data/trade-stats.en.json')" Text="Missing official trade stats: Core/data/trade-stats.en.json. Extract the complete DivineTrade delta into the workspace before building." />
+  </Target>
+  <Target Name="VerifyCopiedTradeStats" AfterTargets="Build">
+    <Error Condition="!Exists('$(TargetDir)data/trade-stats.en.json')" Text="Official trade stats were not copied into the output directory: $(TargetDir)data/trade-stats.en.json" />
+  </Target>
+</Project>

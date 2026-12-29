@@ -1,0 +1,72 @@
+name: DivineTrade community data
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - data/community-rules.json
+      - data/creators.json
+      - data/community-rules.schema.json
+      - tools/*community*.py
+      - .github/workflows/community.yml
+  push:
+    paths:
+      - data/community-rules.json
+      - data/creators.json
+      - data/community-rules.schema.json
+      - tools/*community*.py
+      - .github/workflows/community.yml
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: python -m pip install jsonschema==4.25.1
+      - run: python tools/check-community-rules.py --catalog data/trade-stats.en.json
+      - run: python tools/build-community.py
+      - run: dotnet run --project tests/DivineTrade.Tests -c Release -- --verify-community artifacts/DivineTrade-community.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community
+          path: artifacts/DivineTrade-community.json
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: community-publish
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: community
+      - name: Publish approved data independently of the app
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          file=DivineTrade-community.json
+          if gh release view community-v1 >/dev/null 2>&1; then
+            mkdir old
+            gh release download community-v1 -p "$file" -D old
+            python - <<'PY'
+          import json, pathlib
+          def version(prefix):
+              data=json.loads(pathlib.Path(prefix+"DivineTrade-community.json").read_text())
+              return tuple(map(int,data["pack"]["packVersion"].split(".")))
+          if version("") <= version("old/"):
+              raise SystemExit("Increase packVersion before publishing")
+          PY
+            gh release upload community-v1 "$file" --clobber
+          else
+            gh release create community-v1 "$file" --target "$GITHUB_SHA" --title "Community data v1" --notes "Data only. Install in Community rules." --latest=false
+          fi

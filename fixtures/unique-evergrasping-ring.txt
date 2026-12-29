@@ -1,0 +1,21 @@
+Item Class: Rings
+Rarity: Unique
+Evergrasping Ring
+Pearl Ring
+--------
+Requires: Level 32
+--------
+Item Level: 76
+--------
+{ Implicit Modifier — Caster, Speed }
+9(7-10)% increased Cast Speed
+--------
+{ Unique Modifier — Mana }
++83(60-100) to maximum Mana
+{ Unique Modifier — Damage, Chaos }
+Allies in your Presence Gain 15(15-25)% of Damage as Extra Chaos Damage
+{ Unique Modifier — Damage, Chaos }
+Enemies in your Presence Gain 12(6-12)% of Damage as Extra Chaos Damage
+--------
+Power comes to those who seek
+Death comes to those who reach

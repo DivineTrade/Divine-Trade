@@ -1,0 +1,21 @@
+Item Class: Bows
+Rarity: Rare
+Example Compound
+Example Bow
+--------
+Physical Damage: 120-200 (augmented)
+Attacks per Second: 1.50
+--------
+Item Level: 80
+--------
+{ Prefix Modifier "Synthetic pure physical" (Tier: 1) }
+80(70-90)% increased Physical Damage
+{ Prefix Modifier "Synthetic hybrid physical" (Tier: 2) }
+40(30-50)% increased Physical Damage
++35(30-40) to Accuracy Rating
+{ Suffix Modifier "Synthetic fire resistance" (Tier: 3) }
++35(30-40)% to Fire Resistance
+{ Suffix Modifier "Synthetic elemental resistance" (Tier: 4) }
++10(8-12)% to all Elemental Resistances
+{ Suffix Modifier "Synthetic attributes" (Tier: 2) }
++15(10-20) to all Attributes

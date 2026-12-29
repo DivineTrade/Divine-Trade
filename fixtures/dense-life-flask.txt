@@ -1,0 +1,18 @@
+Item Class: Life Flasks
+Rarity: Magic
+Dense Ultimate Life Flask of the Ample
+--------
+Recovers 920 Life over 2,10 (augmented) Seconds
+Consumes 10 of 123 (augmented) Charges on use
+Currently has 0 Charges
+--------
+Requires: Level 64
+--------
+Item Level: 83
+--------
+{ Prefix Modifier "Dense" (Tier: 6) }
+44(41-45)% increased Recovery rate
+{ Suffix Modifier "of the Ample" (Tier: 1) }
+64(63-70)% increased maximum Charges
+--------
+Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.

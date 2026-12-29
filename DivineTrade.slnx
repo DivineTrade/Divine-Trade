@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="src/DivineTrade.Core/DivineTrade.Core.csproj" />
+  <Project Path="src/DivineTrade.Windows/DivineTrade.Windows.csproj" />
+  <Project Path="tests/DivineTrade.Tests/DivineTrade.Tests.csproj" />
+  <Project Path="tests/DivineTrade.Windows.Smoke/DivineTrade.Windows.Smoke.csproj" />
+</Solution>

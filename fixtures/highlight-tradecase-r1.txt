@@ -1,0 +1,21 @@
+Item Class: Boots
+Rarity: Rare
+Tempest Span
+Totemic Greaves
+--------
+Armour: 299 (augmented)
+--------
+Requires: Level 61, 75 (augmented) Str
+--------
+Item Level: 73
+--------
+{ Prefix Modifier "Ribbed" (Tier: 5) — Armour }
++69(57-77) to Armour
+{ Prefix Modifier "Gazelle's" (Tier: 3) — Speed }
+25% increased Movement Speed
+{ Suffix Modifier "of Steel Skin" (Tier: 7) }
++87(73-97) to Stun Threshold
+{ Suffix Modifier "of Padding" (Tier: 2) — Armour, Elemental }
++35(32-37)% of Armour also applies to Elemental Damage
+{ Suffix Modifier "of the Kiln" (Tier: 5) — Elemental, Fire, Resistance }
++24(21-25)% to Fire Resistance

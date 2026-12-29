@@ -1,0 +1,23 @@
+Item Class: Gloves
+Rarity: Rare
+Kraken Fingers
+Stalking Bracers
+--------
+Evasion Rating: 452 (augmented)
+--------
+Requires: Level 65, 74 (augmented) Dex
+--------
+Item Level: 74
+--------
+{ Prefix Modifier "Vaporous" (Tier: 1) — Evasion }
++164(147-176) to Evasion Rating
+{ Prefix Modifier "Spectre's" (Tier: 5) — Evasion }
+45(43-55)% increased Evasion Rating
+{ Prefix Modifier "Frosted" (Tier: 9) — Damage, Elemental, Cold, Attack }
+Adds 1 to 2(2-3) Cold damage to Attacks
+{ Suffix Modifier "of Dueling" (Tier: 1) — Attack }
++2 to Level of all Melee Skills
+{ Desecrated Suffix Modifier "of Ulaman" (Tier: 1) — Elemental, Lightning, Chaos, Resistance }
++17(13-17)% to Lightning and Chaos Resistances
+{ Crafted Suffix Modifier "of Expulsion" (Tier: 3) — Chaos, Resistance }
++16(16-19)% to Chaos Resistance

@@ -1,0 +1,13 @@
+Item Class: Amulets
+Rarity: Normal
+Distorted Amulet
+--------
+Item Level: 81
+--------
+{ Enhancement }
+Allocates Slicing Stance
+{ Enhancement }
+Allocates Jack of all Trades
+--------
+{ Implicit Modifier }
+-1 Suffix Modifier allowed

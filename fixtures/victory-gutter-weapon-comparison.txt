@@ -1,0 +1,29 @@
+Item Class: Two Hand Swords
+Rarity: Rare
+Victory Gutter
+Tyrant Blade
+--------
+Physical Damage: 66-138
+Elemental Damage: 31-45 (fire), 98-140 (cold), 1-245 (lightning)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.50 (augmented)
+--------
+Requires: Level 78, 141 (augmented) Str, 101 (augmented) Dex
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+Intimidate enemies in your Presence on kill
+--------
+{ Prefix Modifier "Electrocuting" (Tier: 2) — Damage, Elemental, Lightning, Attack }
+Adds 1(1-15) to 245(219-275) Lightning Damage
+{ Prefix Modifier "Flaming" (Tier: 6) — Damage, Elemental, Fire, Attack }
+Adds 31(27-34) to 45(41-52) Fire Damage
+{ Prefix Modifier "Entombing" (Tier: 2) — Damage, Elemental, Cold, Attack }
+Adds 98(77-98) to 140(115-148) Cold Damage
+{ Suffix Modifier "of Raging" (Tier: 2) }
++9(8-12) to Maximum Rage
+{ Desecrated Suffix Modifier "of Dueling" (Tier: 4) — Attack }
++2 to Level of all Melee Skills
+{ Crafted Suffix Modifier "of Infamy" (Tier: 2) — Attack, Speed }
+25(23-25)% increased Attack Speed

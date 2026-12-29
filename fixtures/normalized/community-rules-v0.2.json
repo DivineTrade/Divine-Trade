@@ -1,0 +1,1781 @@
+[
+  {
+    "id": "user-sword",
+    "note": "Normalized projection of user's Ancestral Sword of Battle, i77; baseName deliberately unknown.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [
+      "magic-swords-melee-4"
+    ]
+  },
+  {
+    "id": "sword-rare",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Rare",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": false
+    }
+  },
+  {
+    "id": "sword-il74",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 74,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": false
+    }
+  },
+  {
+    "id": "sword-il75",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 75,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [
+      "magic-swords-melee-4"
+    ],
+    "conditions": {
+      "magic-swords-melee-4": true
+    }
+  },
+  {
+    "id": "sword-unknown-il",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": null,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": null
+    }
+  },
+  {
+    "id": "sword-corrupted",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [
+        "Corrupted"
+      ],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": false
+    }
+  },
+  {
+    "id": "sword-unknown-state",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": null,
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": null
+    }
+  },
+  {
+    "id": "sword-plus3",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 3,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": false
+    }
+  },
+  {
+    "id": "sword-crafted4",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "crafted"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": false
+    }
+  },
+  {
+    "id": "sword-unknown-source",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Two Hand Swords",
+      "rarity": "Magic",
+      "itemLevel": 77,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "Buried Blades are Ancestrally Boosted",
+          "value": null,
+          "tier": null,
+          "kind": "Implicit",
+          "source": "implicit"
+        },
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": null
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "magic-swords-melee-4": null
+    }
+  },
+  {
+    "id": "gloves-2",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 74,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 2,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [
+      "magic-gloves-melee-2"
+    ]
+  },
+  {
+    "id": "gloves-upgraded-2",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 20,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 2,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [
+      "magic-gloves-melee-2"
+    ]
+  },
+  {
+    "id": "gloves-rune-2",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 74,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 2,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "rune"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "forgemark-il35",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 35,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 1,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "Adds # to # Fire damage to Attacks",
+          "value": null,
+          "tier": null,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "forgemark-il36",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 36,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 1,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "Adds # to # Fire damage to Attacks",
+          "value": null,
+          "tier": null,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "forgemark-only-suffix",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Gloves",
+      "rarity": "Magic",
+      "itemLevel": 35,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 1,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "boots35",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Boots",
+      "rarity": "Magic",
+      "itemLevel": 82,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Movement Speed",
+          "value": 35,
+          "tier": 1,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "boots30",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Boots",
+      "rarity": "Magic",
+      "itemLevel": 82,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Movement Speed",
+          "value": 30,
+          "tier": 2,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "wand-general",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Wands",
+      "rarity": "Magic",
+      "itemLevel": 78,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Spell Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "wand-typed",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Wands",
+      "rarity": "Magic",
+      "itemLevel": 81,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Cold Spell Skills",
+          "value": 5,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "wand-typed4",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Wands",
+      "rarity": "Magic",
+      "itemLevel": 81,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Cold Spell Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "wand-partial-unknown",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Wands",
+      "rarity": "Magic",
+      "itemLevel": 81,
+      "baseType": null,
+      "states": [],
+      "mods": [],
+      "modsComplete": false
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "wand-combo-candidate",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Wands",
+      "rarity": "Magic",
+      "itemLevel": 81,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Spell Skills",
+          "value": 4,
+          "tier": 2,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "#% increased Spell Damage",
+          "value": 110,
+          "tier": 1,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "bow-t1",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Bows",
+      "rarity": "Magic",
+      "itemLevel": 82,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Physical Damage",
+          "value": 170,
+          "tier": 1,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "bow-t2",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Bows",
+      "rarity": "Magic",
+      "itemLevel": 82,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Physical Damage",
+          "value": 169,
+          "tier": 2,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "helmet-minion",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Helmets",
+      "rarity": "Magic",
+      "itemLevel": 70,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Minion Skills",
+          "value": 2,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "heavy",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Heavy Belt",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-heavy-belt"
+    ]
+  },
+  {
+    "id": "utility",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Utility Belt",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-utility-belt"
+    ]
+  },
+  {
+    "id": "chance-rare",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Rare",
+      "itemLevel": 64,
+      "baseType": "Heavy Belt",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "chance-corrupted",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Heavy Belt",
+      "states": [
+        "Corrupted"
+      ],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "chance-unknown-state",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Heavy Belt",
+      "states": null,
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "chance-unmodifiable",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Utility Belt",
+      "states": [
+        "Unmodifiable"
+      ],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "chance-unknown-base",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": null,
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "ornate",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Belts",
+      "rarity": "Normal",
+      "itemLevel": 64,
+      "baseType": "Ornate Belt",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "chance-stellar-candidate",
+    "note": "Synthetic normalized case; not a game clipboard.",
+    "item": {
+      "itemClass": "Amulets",
+      "rarity": "Normal",
+      "itemLevel": 70,
+      "baseType": "Stellar Amulet",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-stellar"
+    ],
+    "conditions": {
+      "chance-stellar": true
+    }
+  },
+  {
+    "id": "tradecase-r7",
+    "note": "R7 normalized identity; unrelated mods omitted as no other Rare Amulet rule exists.",
+    "item": {
+      "itemClass": "Amulets",
+      "rarity": "Rare",
+      "itemLevel": 79,
+      "baseType": "Stellar Amulet",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {
+      "chance-stellar": false
+    }
+  },
+  {
+    "id": "tradecase-r1",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Boots",
+      "rarity": "Rare",
+      "itemLevel": 73,
+      "baseType": "Totemic Greaves",
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% increased Movement Speed",
+          "value": 25,
+          "tier": 3,
+          "kind": "Prefix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "#% to Fire Resistance",
+          "value": 24,
+          "tier": 5,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "tradecase-r6",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Staves",
+      "rarity": "Rare",
+      "itemLevel": 72,
+      "baseType": "Voltaic Staff",
+      "states": [],
+      "mods": [
+        {
+          "stat": "#% more Spell Damage",
+          "value": 70,
+          "tier": 3,
+          "kind": "Prefix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "Gain #% of Damage as Extra Lightning Damage",
+          "value": 41,
+          "tier": 4,
+          "kind": "Prefix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "#% increased Cast Speed",
+          "value": 34,
+          "tier": 3,
+          "kind": "Suffix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "tradecase-r5",
+    "note": "R5 identity only; no runtime chance or craft matching.",
+    "item": {
+      "itemClass": "Spears",
+      "rarity": "Unique",
+      "itemLevel": 70,
+      "baseType": "Forked Spear",
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": []
+  },
+  {
+    "id": "vile-unknown-base",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Body Armours",
+      "rarity": "Magic",
+      "itemLevel": 79,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to maximum Energy Shield",
+          "value": 96,
+          "tier": 1,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "amulet-spirit-or",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Amulets",
+      "rarity": "Magic",
+      "itemLevel": 75,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Minion Skills",
+          "value": 3,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "# to Spirit",
+          "value": 47,
+          "tier": 2,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "amulet-life-or",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Amulets",
+      "rarity": "Magic",
+      "itemLevel": 75,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 3,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "# to maximum Life",
+          "value": 140,
+          "tier": 1,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "amulet-neither",
+    "note": "Regression case for retired generic rules.",
+    "item": {
+      "itemClass": "Amulets",
+      "rarity": "Magic",
+      "itemLevel": 75,
+      "baseType": null,
+      "states": [],
+      "mods": [
+        {
+          "stat": "# to Level of all Melee Skills",
+          "value": 3,
+          "tier": 1,
+          "kind": "Suffix",
+          "source": "ordinary"
+        },
+        {
+          "stat": "# to maximum Life",
+          "value": 139,
+          "tier": 2,
+          "kind": "Prefix",
+          "source": "ordinary"
+        }
+      ],
+      "modsComplete": true
+    },
+    "expected": [],
+    "conditions": {}
+  },
+  {
+    "id": "dagger-original",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [
+      "magic-plate-piercer-phys-speed"
+    ],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": true
+    }
+  },
+  {
+    "id": "dagger-flat",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "Adds # to # Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": null,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [
+      "magic-plate-piercer-phys-speed"
+    ],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": true
+    }
+  },
+  {
+    "id": "dagger-pure-phys",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [
+      "magic-plate-piercer-phys-speed"
+    ],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": true
+    }
+  },
+  {
+    "id": "dagger-wrong-base",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Other Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-unknown-base",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": null,
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": null
+    }
+  },
+  {
+    "id": "dagger-wrong-implicit",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Other implicit",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-prefix-t4",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 4
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-speed-t4",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 4
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-speed-19",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 19,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-crafted",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "crafted",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-desecrated",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "desecrated",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-missing-tier",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": null
+    }
+  },
+  {
+    "id": "dagger-corrupted",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [
+        "Corrupted"
+      ],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "dagger-unknown-state",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Magic",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": null,
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": null
+    }
+  },
+  {
+    "id": "dagger-wrong-rarity",
+    "item": {
+      "itemClass": "Daggers",
+      "rarity": "Rare",
+      "baseType": "Plate Piercer",
+      "itemLevel": 81,
+      "states": [],
+      "modsComplete": true,
+      "mods": [
+        {
+          "stat": "Ambushing Hits with this weapon Break # Armour",
+          "kind": "Implicit",
+          "source": "implicit",
+          "value": 1877
+        },
+        {
+          "stat": "#% increased Physical Damage",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 61,
+          "tier": 3
+        },
+        {
+          "stat": "# to Accuracy Rating",
+          "kind": "Prefix",
+          "source": "ordinary",
+          "value": 141,
+          "tier": 3
+        },
+        {
+          "stat": "#% increased Attack Speed",
+          "kind": "Suffix",
+          "source": "ordinary",
+          "value": 21,
+          "tier": 3
+        }
+      ]
+    },
+    "expected": [],
+    "conditions": {
+      "magic-plate-piercer-phys-speed": false
+    }
+  },
+  {
+    "id": "chance-fierce-greathelm-active",
+    "item": {
+      "itemClass": "Helmets",
+      "baseType": "Fierce Greathelm",
+      "rarity": "Normal",
+      "itemLevel": 80,
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-fierce-greathelm"
+    ],
+    "conditions": {
+      "chance-fierce-greathelm": true
+    }
+  },
+  {
+    "id": "chance-silver-charm-active",
+    "item": {
+      "itemClass": "Charms",
+      "baseType": "Silver Charm",
+      "rarity": "Normal",
+      "itemLevel": 80,
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-silver-charm"
+    ],
+    "conditions": {
+      "chance-silver-charm": true
+    }
+  },
+  {
+    "id": "chance-tribal-mask-active",
+    "item": {
+      "itemClass": "Helmets",
+      "baseType": "Tribal Mask",
+      "rarity": "Normal",
+      "itemLevel": 80,
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-tribal-mask"
+    ],
+    "conditions": {
+      "chance-tribal-mask": true
+    }
+  },
+  {
+    "id": "chance-trarthan-cannon-active",
+    "item": {
+      "itemClass": "Crossbows",
+      "baseType": "Trarthan Cannon",
+      "rarity": "Normal",
+      "itemLevel": 80,
+      "states": [],
+      "mods": [],
+      "modsComplete": true
+    },
+    "expected": [
+      "chance-trarthan-cannon"
+    ],
+    "conditions": {
+      "chance-trarthan-cannon": true
+    }
+  }
+]

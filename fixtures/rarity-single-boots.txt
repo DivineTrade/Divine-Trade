@@ -1,0 +1,17 @@
+Item Class: Boots
+Rarity: Rare
+Example Boots
+Silk Slippers
+--------
+Energy Shield: 127 (augmented)
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Vaporous" (Tier: 1) — Energy Shield }
+99% increased Energy Shield
+{ Prefix Modifier "Fleet" (Tier: 2) — Speed }
+30% increased Movement Speed
+{ Suffix Modifier "of Fortune" (Tier: 4) }
+18% increased Rarity of Items found
+{ Suffix Modifier "of the Seal" (Tier: 3) }
+48% reduced Freeze Duration on you

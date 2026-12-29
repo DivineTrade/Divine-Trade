@@ -1,0 +1,28 @@
+Item Class: Crest Shields
+Rarity: Rare
+Brimstone Tower
+Vaal Crest Shield
+--------
+Block chance: 29% (augmented)
+Armour: 169 (augmented)
+Energy Shield: 47 (augmented)
+--------
+Requires: Level 75, 57 (augmented) Str, 57 (augmented) Int
+--------
+Item Level: 81
+--------
+Grants Skill: Raise Shield
+--------
+{ Prefix Modifier "Keeper's" (Tier: 4) }
+26(21-26)% increased Armour and Energy Shield
++36(25-40) to Stun Threshold
+{ Prefix Modifier "Sanguine" (Tier: 9) — Life }
++32(30-39) to maximum Life
+{ Prefix Modifier "Steadfast" (Tier: 3) }
+19(15-19)% increased Block chance
+{ Suffix Modifier "of the Kaleidoscope" (Tier: 4) — Elemental, Fire, Cold, Lightning, Resistance }
++11(9-11)% to all Elemental Resistances
+{ Suffix Modifier "of the Seal" (Tier: 8) — Elemental, Cold, Resistance }
++6(6-10)% to Cold Resistance
+{ Suffix Modifier "of the Deathless" (Tier: 2) — Elemental, Fire, Cold, Lightning, Resistance }
++1% to all Maximum Elemental Resistances

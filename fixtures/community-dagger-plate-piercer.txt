@@ -1,0 +1,20 @@
+Item Class: Daggers
+Rarity: Magic
+Conqueror's Plate Piercer of Fame
+--------
+Physical Damage: 39-81 (augmented)
+Critical Hit Chance: 15.00%
+Attacks per Second: 2.18 (augmented)
+--------
+Requires: Level 75, 130 (augmented) Dex, 102 (augmented) Int
+--------
+Item Level: 81
+--------
+{ Implicit Modifier }
+Ambushing Hits with this weapon Break 1877(1500-2000) Armour
+--------
+{ Prefix Modifier "Conqueror's" (Tier: 3) — Damage, Physical, Attack }
+61(55-64)% increased Physical Damage
++141(124-149) to Accuracy Rating
+{ Suffix Modifier "of Fame" (Tier: 3) — Attack, Speed }
+21(20-22)% increased Attack Speed

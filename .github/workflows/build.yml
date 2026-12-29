@@ -1,0 +1,25 @@
+name: Windows alpha checks
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install jsonschema==4.25.1
+      - run: python tools/check-community-rules.py data/community-rules.json --catalog data/trade-stats.en.json
+      - run: python tools/check-launch.py
+      - run: dotnet build DivineTrade.slnx -c Release -warnaserror
+      - run: dotnet run --project tests/DivineTrade.Tests/DivineTrade.Tests.csproj -c Release --no-build
+      - run: dotnet run --project tests/DivineTrade.Windows.Smoke/DivineTrade.Windows.Smoke.csproj -c Release --no-build

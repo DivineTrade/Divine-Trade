@@ -1,0 +1,17 @@
+Item Class: Two Hand Swords
+Rarity: Magic
+Ancestral Sword of Battle
+--------
+Physical Damage: 59-110
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.25
+--------
+Requires: Level 76, 135 (augmented) Str, 97 (augmented) Dex
+--------
+Item Level: 77
+--------
+{ Implicit Modifier }
+Buried Blades are Ancestrally Boosted
+--------
+{ Suffix Modifier "of Battle" (Tier: 2) — Attack }
++4 to Level of all Melee Skills

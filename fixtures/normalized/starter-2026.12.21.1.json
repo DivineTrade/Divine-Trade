@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 2,
+  "packId": "divinetrade.community-starter",
+  "packVersion": "2026.12.21.1",
+  "title": "DivineTrade · Community rules",
+  "gameVersion": "1.0",
+  "reviewedAt": "2026-12-21",
+  "description": "Selected equipment, unique and chance rules, Grand Expedition and the supplied Abyss Tablet search.",
+  "sources": [
+    {
+      "id": "user-sword",
+      "url": null,
+      "kind": "user-item",
+      "note": "Originalclipboard: Ancestral Sword of Battle, Magic, iLvl 77, +4 melee T2; Nutzer bezeichnet es als gute Crafting-Basis."
+    },
+    {
+      "id": "user-gloves",
+      "url": null,
+      "kind": "user-item",
+      "note": "Bestehende persönliche v1-Regel: magische Handschuhe mit +2 Melee Skills."
+    },
+    {
+      "id": "swords",
+      "url": "https://poe2db.tw/us/Two_Hand_Swords",
+      "kind": "database",
+      "note": "Natürliche Melee-Skill-Suffixe +4 T2 ab i55, +5 T1 ab i81."
+    },
+    {
+      "id": "gloves",
+      "url": "https://poe2db.tw/us/Gloves_str",
+      "kind": "database",
+      "note": "+2 Melee T1 natürlich ab i41; tatsächliche Mods haben Vorrang vor Drop-Grenzen."
+    },
+    {
+      "id": "forgemarks",
+      "url": "https://poe2db.tw/us/Upgrading_Forgemarks",
+      "kind": "database",
+      "note": "Upgrading Forgemarks: maximal iLvl 35, Tier-Aufwertung. Keine Aussage über Gewinn."
+    },
+    {
+      "id": "reddit-sword",
+      "url": "https://www.reddit.com/r/PathOfExile2/comments/1ymewyq/dont_get_baited_if_you_drop_a_good_base/",
+      "kind": "community",
+      "note": "Holy Longsword mit zwei starken Mods als Crafting-Start; ausdrücklich Kostenrisiko."
+    },
+    {
+      "id": "chance-wiki",
+      "url": "https://www.poe2wiki.net/wiki/Orb_of_Chance",
+      "kind": "wiki",
+      "note": "Nur geeignete normale Basen; Fehlschlag kann Item zerstören; drop-restricted Uniques nicht automatisch erreichbar."
+    },
+    {
+      "id": "chance-list",
+      "url": "https://poe2tools.net/en/orb-of-chance/",
+      "kind": "community",
+      "note": "Community-Zielliste Dezember 2026; Heavy Belt, Utility Belt, Tribal Mask, Trarthan Cannon. Keine verifizierten Chancen oder Preise."
+    },
+    {
+      "id": "unique-db",
+      "url": "https://poe2db.tw/us/Unique_item",
+      "kind": "database",
+      "note": "Zuordnung von Unique-Namen zu Basen, u.a. Mageblood / Utility Belt; keine eigenständige Chance-Berechtigung."
+    },
+    {
+      "id": "stellar",
+      "url": "https://poe2db.tw/Stellar_Amulet",
+      "kind": "database",
+      "note": "Stellar Amulet als Basis mehrerer Uniques, darunter Astramentis."
+    },
+    {
+      "id": "chance-old",
+      "url": "https://poebook.net/en/poe2/guides/37-orb-of-chance-targets-poe2.html",
+      "kind": "guide",
+      "note": "Vor 1.0 veröffentlichter Guide zu Chance-Targets, u.a. Stellar; Eligibility neu prüfen."
+    },
+    {
+      "id": "user-plate-piercer",
+      "url": null,
+      "kind": "user-item",
+      "note": "User clipboard 17.12.2026: Magic Plate Piercer iLvl 81, armour-break implicit, physical/accuracy hybrid T3 and 21% attack speed T3. User observed 2–3 Divines; not independently verified."
+    },
+    {
+      "id": "stashsage-20261217",
+      "url": "https://rheinze08.github.io/StashSage/#feature-importances",
+      "kind": "database",
+      "note": "Snapshot Conquerors of Wraeclast, 17.12.2026: 38 categories/64 models. Importance is model feature relevance, not sign, price, or guaranteed crafting value. No dagger model."
+    },
+    {
+      "id": "fierce-greathelm-data",
+      "url": "https://lockit.gg/poe2/wiki/base/fierce-greathelm/",
+      "kind": "database",
+      "note": "Game data 1.0.0.2.8: Fierce Greathelm drops from item level 51; only unique on this base is Blood Price."
+    },
+    {
+      "id": "blood-price-wiki",
+      "url": "https://www.poe2wiki.net/wiki/Blood_Price",
+      "kind": "wiki",
+      "note": "Older Wiki lists Blood Price as chanceable. No independent minimum item level for Chance Orb verified."
+    },
+    {
+      "id": "blood-price-1.0",
+      "url": "https://poe2launch.com/blood-price",
+      "kind": "database",
+      "note": "1.0 guide dated 11 December: rework changes item stats; acquisition remains chanceable according to Wiki."
+    },
+    {
+      "id": "blood-price-community",
+      "url": "https://www.reddit.com/r/PathOfExile2/comments/1yl3zwp/using_filterblades_semistrict_filter_whys_this/",
+      "kind": "community",
+      "note": "15 December 2026: players identify helmet as Blood Price chance material; no mechanical minimum-iLvl claim."
+    },
+    {
+      "id": "blood-price-conflict",
+      "url": "https://poe2builds.wiki/uniques/blood-price/",
+      "kind": "database",
+      "note": "POE2 Scout-derived field says Chanceable No; conflicts with PoE2Wiki, post-release guide and contemporary community reports. Treat chance eligibility as probable, not guaranteed."
+    },
+    {
+      "id": "neversink-chancing-101a",
+      "url": "https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/blob/main/NeverSink%27s%20filter%202%20-%201-REGULAR.filter",
+      "kind": "community",
+      "note": "1.0.1a: Heavy Belt and Utility Belt active; Silver Charm lower tier. No additional iLvl restrictions. Filter presence is not proof of Chance Orb eligibility."
+    },
+    {
+      "id": "silver-chance-conflict",
+      "url": "https://poe2builds.wiki/uniques/the-fall-of-the-axe/",
+      "kind": "database",
+      "note": "Scout data dated 2026-12-14 says Chanceable No; NeverSink still highlights the base in lower strictness."
+    },
+    {
+      "id": "unique-db-adorned",
+      "url": "https://poe2db.tw/us/The_Adorned",
+      "kind": "database",
+      "note": "1.0: 13–127% magic jewel effect; cultivated rare effect 3–29%."
+    },
+    {
+      "id": "unique-db-widowhail",
+      "url": "https://poe2db.tw/us/Widowhail",
+      "kind": "database",
+      "note": "Current ordinary roll 150–250%."
+    },
+    {
+      "id": "unique-db-ingenuity",
+      "url": "https://poe2db.tw/us/Ingenuity",
+      "kind": "database",
+      "note": "Each ring 20–30%; charm modifiers vary independently."
+    },
+    {
+      "id": "unique-db-astramentis",
+      "url": "https://poe2db.tw/us/Astramentis",
+      "kind": "database",
+      "note": "Explicit 50–100 all attributes; implicit 5–7. Catalyst effects may change displayed value."
+    },
+    {
+      "id": "unique-db-temporalis",
+      "url": "https://poe2db.tw/us/Temporalis",
+      "kind": "database",
+      "note": "Cooldown −2.00 to −1.00 seconds, 0.1s minimum cooldown."
+    },
+    {
+      "id": "unique-guide-temporalis",
+      "url": "https://mobalytics.gg/poe-2/guides/temporalis",
+      "kind": "guide",
+      "note": "Explains cooldown priority, 0.01-second roll steps and 0.1-second minimum."
+    },
+    {
+      "id": "unique-db-ventor",
+      "url": "https://poe2db.tw/us/Ventors_Gamble",
+      "kind": "database",
+      "note": "Explicit rarity −25 to +25; spirit 0–20; each resistance −40 to +40; life 0–80; implicit rarity 6–15."
+    },
+    {
+      "id": "unique-db-morior",
+      "url": "https://poe2db.tw/us/Morior_Invictus",
+      "kind": "database",
+      "note": "Spirit 10–14, attributes 5–7, elemental res 8–10, life 45–60, chaos res 10–13 per socket. Three variable mods."
+    },
+    {
+      "id": "unique-db-sacred",
+      "url": "https://poe2db.tw/us/Sacred_Flame",
+      "kind": "database",
+      "note": "Self 40–60% extra fire, allies 20–30%."
+    },
+    {
+      "id": "unique-db-atziri",
+      "url": "https://poe2db.tw/us/Atziris_Disdain",
+      "kind": "database",
+      "note": "Current extra ES 10–15%, rarity 10–20%, mana 60–100; old variants differ."
+    },
+    {
+      "id": "unique-db-surrender",
+      "url": "https://poe2db.tw/us/The_Surrender",
+      "kind": "database",
+      "note": "Local block 40–60%, armour 150–200%; recovery fixed 4%."
+    },
+    {
+      "id": "unique-db-evergrasping",
+      "url": "https://poe2db.tw/us/Evergrasping_Ring",
+      "kind": "database",
+      "note": "Ally extra chaos 15–25%, enemy extra chaos 6–12%."
+    },
+    {
+      "id": "unique-db-dream",
+      "url": "https://poe2db.tw/us/Dream_Fragments",
+      "kind": "database",
+      "note": "Maximum mana 10–15%, mana regeneration 30–50%."
+    },
+    {
+      "id": "user-balanced-longsword",
+      "url": null,
+      "kind": "user-item",
+      "note": "User-provided Normal Balanced Longsword, item level 81; proposed conditional transmutation crafting hint, not a verified profitability claim."
+    },
+    {
+      "id": "fubgun-expedition",
+      "url": "https://www.youtube.com/watch?v=dhq32DLp5wM",
+      "kind": "video-metadata",
+      "note": "Guide nennt Monster Effectiveness + Monster Rarity als Expedition-Tablet-Kombination."
+    },
+    {
+      "id": "user-abyssal-cuirass-three-sockets",
+      "url": null,
+      "kind": "user-item",
+      "note": "User supplied Exceptional Abyssal Cuirass, Normal, item level 80, 3 augmentable sockets; requested crafting-base highlight. Market value not independently confirmed."
+    },
+    {
+      "id": "well-trade",
+      "kind": "user-item",
+      "url": null,
+      "note": "User-supplied PoE2 trade query, 2026-12-20. Diamond, Heart of the Well, at least four unrevealed modifiers."
+    },
+    {
+      "id": "pilot-exp",
+      "url": "https://exilesbase.com/blog/poe2-expedition-farm-1-0",
+      "kind": "guide",
+      "note": "Full investment. Irradiated Tablet, one extra random map modifier and two relevant prefixes."
+    },
+    {
+      "id": "user-abyss-trade",
+      "kind": "user-item",
+      "url": "https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAACoWRzWrEIBCAX6XMWZZRY3S99R16KyGYxBQhMSFq6RJ892K3P-xBehqY-WbmY-aEEE1MAfQJ2x7d5kFDsGM6zLBYyATibbeg4Xm4hfD0UrIRyFdXAP16_tSNn4DA7JZoj3vBTaDBfuyLG128lIaeScYUpxwRMvkm9mDTtF3uofdpHezRb3Ofgg39YVfjvPNvQODdLMkWz9V50BQzgcmFIjSBns0SbO7K1H8cqKTIECVv_hweCS4E0lYxda0RjGOLyJSsE9gKgcholWhow1rBFWdVD3nlVAhUVUIoJShrlKwuYaIVnCpUkLvfX45b8uWJjxflOXf5E5o5ZhAQAgAA",
+      "note": "User-provided Abyss Tablet trade search."
+    }
+  ],
+  "rules": [
+    {
+      "id": "magic-plate-piercer-phys-speed",
+      "title": "Plate Piercer · T3+ phys + speed",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "reason": "Exakte Plate Piercer-Basis mit Armour-Break-Implicit, schnellem Suffix und starkem physischem Prefix (T1–T3). Als Crafting-Basis prüfen.",
+      "evidence": [
+        "user-plate-piercer"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Daggers"
+            ]
+          },
+          {
+            "rarity": [
+              "Magic"
+            ]
+          },
+          {
+            "baseType": [
+              "Plate Piercer"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Ambushing Hits with this weapon Break # Armour",
+              "kind": "Implicit",
+              "source": "implicit"
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased Attack Speed",
+              "min": 20,
+              "maxTier": 3,
+              "kind": "Suffix",
+              "source": "ordinary"
+            }
+          },
+          {
+            "any": [
+              {
+                "mod": {
+                  "stat": "#% increased Physical Damage",
+                  "maxTier": 3,
+                  "kind": "Prefix",
+                  "source": "ordinary"
+                }
+              },
+              {
+                "mod": {
+                  "stat": "Adds # to # Physical Damage",
+                  "maxTier": 3,
+                  "kind": "Prefix",
+                  "source": "ordinary"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Observed iLvl 81; no extra iLvl threshold assumed. Physical-percent branch covers hybrid and pure %phys; flat alternative is based on user feedback. Attack speed threshold 20% / T3+ from the observed roll band; no current price guarantee.",
+      "playSound": true
+    },
+    {
+      "id": "magic-swords-melee-4",
+      "title": "Two-hand sword · +4 melee",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "reason": "Hoher vorhandener Skilllevel-Suffix auf einer magischen Zweihand-Schwertbasis. Vor weiterem Crafting prüfen.",
+      "evidence": [
+        "user-sword",
+        "swords"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Two Hand Swords"
+            ]
+          },
+          {
+            "rarity": [
+              "Magic"
+            ]
+          },
+          {
+            "itemLevel": {
+              "min": 75
+            }
+          },
+          {
+            "mod": {
+              "stat": "# to Level of all Melee Skills",
+              "kind": "Suffix",
+              "min": 4,
+              "source": "ordinary"
+            }
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "i75 ist ein vorgeschlagener Endgame-Kurationswert, keine Mod-Unlock-Grenze; i77-Original muss treffen. Keine magische Basisnamen-Heuristik.",
+      "playSound": false
+    },
+    {
+      "id": "magic-gloves-melee-2",
+      "title": "Magic gloves · +2 melee",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "reason": "Seltener Skilllevel-Suffix auf einer blauen Handschuhbasis; zum Crafting aufheben.",
+      "evidence": [
+        "user-gloves",
+        "gloves",
+        "forgemarks",
+        "stashsage-20261217"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Gloves"
+            ]
+          },
+          {
+            "rarity": [
+              "Magic"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "# to Level of all Melee Skills",
+              "kind": "Suffix",
+              "min": 2,
+              "source": "ordinary"
+            }
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Bestehende Nutzerregel erweitert um Quelle/Zustand; kein pauschales Mindest-iLvl, da aufgewertete Mods existieren. StashSage snapshot provides supporting feature relevance only, not a price or threshold. Conquerors of Wraeclast snapshot: Armour/Evasion Gloves: melee skill level is rank 1 (12.99%).",
+      "playSound": false
+    },
+    {
+      "id": "chance-heavy-belt",
+      "title": "Heavy Belt",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [Headhunter](https://www.poe2wiki.net/wiki/Headhunter)",
+      "evidence": [
+        "chance-wiki",
+        "chance-list",
+        "unique-db"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Belts"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Heavy Belt"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Keine Mindest-iLvl- oder Preisbehauptung. Community-Zielliste ist kein offizieller Eligibility-Beleg.",
+      "playSound": false
+    },
+    {
+      "id": "chance-utility-belt",
+      "title": "Utility Belt",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [Mageblood](https://www.poe2wiki.net/wiki/Mageblood)",
+      "evidence": [
+        "chance-wiki",
+        "chance-list",
+        "unique-db"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Belts"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Utility Belt"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "1.0-Zielliste und Unique-Basis gegengeprüft; Live-Chance-Ergebnis nicht getestet.",
+      "playSound": false
+    },
+    {
+      "id": "magic-holy-sword-phys-speed",
+      "title": "Holy Longsword · T1 phys + T1 AS",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Zwei starke Ausgangsaffixe für physische Nahkampfwaffen; Kosten und Restbasis prüfen.",
+      "evidence": [
+        "reddit-sword",
+        "swords"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Two Hand Swords"
+            ]
+          },
+          {
+            "rarity": [
+              "Magic"
+            ]
+          },
+          {
+            "baseType": [
+              "Holy Longsword"
+            ]
+          },
+          {
+            "itemLevel": {
+              "min": 77
+            }
+          },
+          {
+            "mod": {
+              "stat": "Adds # to # Physical Damage",
+              "kind": "Prefix",
+              "maxTier": 1,
+              "source": "ordinary"
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased Attack Speed",
+              "kind": "Suffix",
+              "maxTier": 1,
+              "source": "ordinary"
+            }
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Tierbedingungen aus echtem Clipboard; kein profitables Rezept. Magic-Basisauflösung fehlt derzeit.",
+      "playSound": false
+    },
+    {
+      "id": "chance-stellar",
+      "title": "Stellar Amulet",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [Astramentis](https://www.poe2wiki.net/wiki/Astramentis)",
+      "evidence": [
+        "chance-wiki",
+        "stellar",
+        "chance-old"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Amulets"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Stellar Amulet"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Zurückgestellt bis aktualisierte Eligibility und sinnvolle Signalwirkung bestätigt sind.",
+      "playSound": false
+    },
+    {
+      "id": "chance-tribal-mask",
+      "title": "Tribal Mask",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [The Vertex](https://www.poe2wiki.net/wiki/The_Vertex)",
+      "evidence": [
+        "chance-wiki",
+        "chance-list",
+        "unique-db"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Helmets"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Tribal Mask"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Zurückgestellt bis aktualisierte Eligibility und sinnvolle Signalwirkung bestätigt sind.",
+      "playSound": false
+    },
+    {
+      "id": "chance-trarthan-cannon",
+      "title": "Trarthan Cannon",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [Redemption](https://www.poe2wiki.net/wiki/Redemption)",
+      "evidence": [
+        "chance-wiki",
+        "chance-list",
+        "unique-db"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Crossbows"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Trarthan Cannon"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Zurückgestellt bis aktualisierte Eligibility und sinnvolle Signalwirkung bestätigt sind.",
+      "playSound": false
+    },
+    {
+      "id": "chance-fierce-greathelm",
+      "title": "Fierce Greathelm",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [Blood Price](https://www.poe2wiki.net/wiki/Blood_Price)",
+      "evidence": [
+        "fierce-greathelm-data",
+        "blood-price-wiki",
+        "chance-wiki",
+        "blood-price-1.0",
+        "blood-price-community",
+        "blood-price-conflict",
+        "neversink-chancing-101a"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Helmets"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Fierce Greathelm"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Drop-Level 51; keine separate Chance-iLvl-Grenze belegt. Wiki/1.0-Guide und Community bestätigen Chance-Ziel, ein Scout-Datensatz widerspricht. Deshalb Hinweis statt Garantie, keine künstliche Mindest-iLvl-Regel. In NeverSink 1.0.1a nicht aktiv; standardmäßig als Hinweis aktiv.",
+      "playSound": false
+    },
+    {
+      "id": "chance-silver-charm",
+      "title": "Silver Charm",
+      "category": "chancing-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Chance base for [The Fall of the Axe](https://www.poe2wiki.net/wiki/The_Fall_of_the_Axe)",
+      "evidence": [
+        "neversink-chancing-101a",
+        "silver-chance-conflict"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Charms"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Silver Charm"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Unidentified"
+              ]
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Standardmäßig als Hinweis aktiv; widersprüchliche Eligibility-Angaben bleiben offen.",
+      "playSound": false
+    },
+    {
+      "id": "unique-roll-adorned-magic",
+      "title": "The Adorned · 120%+ magic jewels",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "120%+ Jewel-Effekt: sehr hoher Roll; prüfe Breakpoints und Vergleichspreise.",
+      "evidence": [
+        "unique-db-adorned"
+      ],
+      "reviewNotes": "1.0: 13–127% magic jewel effect; cultivated rare effect 3–29%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "The Adorned"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+              "kind": "Unique",
+              "min": 120
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-widowhail",
+      "title": "Widowhail · 240%+ quiver",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "This Widowhail has a high quiver bonus. Match its corruption state when comparing prices.",
+      "evidence": [
+        "unique-db-widowhail"
+      ],
+      "reviewNotes": "Current ordinary roll 150–250%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Widowhail"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased bonuses gained from Equipped Quiver",
+              "kind": "Unique",
+              "min": 240
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-ingenuity",
+      "title": "Ingenuity · 28%+ both rings",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Beide Ring-Multiplikatoren mindestens 28%; Charm-Nebenwerte separat prüfen.",
+      "evidence": [
+        "unique-db-ingenuity"
+      ],
+      "reviewNotes": "Each ring 20–30%; charm modifiers vary independently. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Ingenuity"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased bonuses gained from left Equipped Ring",
+              "kind": "Unique",
+              "min": 28
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased bonuses gained from right Equipped Ring",
+              "kind": "Unique",
+              "min": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-astramentis",
+      "title": "Astramentis · 95+ all attributes",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Mindestens +95 explizite All Attributes; Implizit und Catalyst nicht mit dem Basisroll verwechseln.",
+      "evidence": [
+        "unique-db-astramentis"
+      ],
+      "reviewNotes": "Explicit 50–100 all attributes; implicit 5–7. Catalyst effects may change displayed value. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Astramentis"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "# to all Attributes",
+              "kind": "Unique",
+              "min": 95
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-temporalis",
+      "title": "Temporalis · 1.90s+ cooldown reduction",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Sehr hohe flache Cooldown-Reduktion; bei 2s Basis-Cooldown bereits 0.1s ohne weitere Modifikatoren.",
+      "evidence": [
+        "unique-db-temporalis",
+        "unique-guide-temporalis"
+      ],
+      "reviewNotes": "Cooldown −2.00 to −1.00 seconds, 0.1s minimum cooldown. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Temporalis"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Skills have # seconds to Cooldown",
+              "kind": "Unique",
+              "max": -1.9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-ventor",
+      "title": "Ventor's Gamble · rarity + balanced resistances",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Starker positiver Rarity-Roll, Spirit und alle drei Resistenzen; keine Bewertung über den Durchschnittspreis.",
+      "evidence": [
+        "unique-db-ventor"
+      ],
+      "reviewNotes": "Explicit rarity −25 to +25; spirit 0–20; each resistance −40 to +40; life 0–80; implicit rarity 6–15. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Ventor's Gamble"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased Rarity of Items found",
+              "kind": "Unique",
+              "min": 20
+            }
+          },
+          {
+            "mod": {
+              "stat": "# to Spirit",
+              "kind": "Unique",
+              "min": 15
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% to Fire Resistance",
+              "kind": "Unique",
+              "min": 25
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% to Cold Resistance",
+              "kind": "Unique",
+              "min": 25
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% to Lightning Resistance",
+              "kind": "Unique",
+              "min": 25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-morior",
+      "title": "Morior Invictus · spirit + strong socket mod",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Hoher Spirit pro Socket plus mindestens ein starker zweiter Socket-Mod; Kombination und Sockelzahl vergleichen.",
+      "evidence": [
+        "unique-db-morior"
+      ],
+      "reviewNotes": "Spirit 10–14, attributes 5–7, elemental res 8–10, life 45–60, chaos res 10–13 per socket. Three variable mods. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Morior Invictus"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "# to Spirit per Socket filled",
+              "kind": "Unique",
+              "min": 13
+            }
+          },
+          {
+            "any": [
+              {
+                "mod": {
+                  "stat": "# to all Attributes per Socket filled",
+                  "kind": "Unique",
+                  "min": 6
+                }
+              },
+              {
+                "mod": {
+                  "stat": "#% to all Elemental Resistances per Socket filled",
+                  "kind": "Unique",
+                  "min": 9
+                }
+              },
+              {
+                "mod": {
+                  "stat": "# to maximum Life per Socket filled",
+                  "kind": "Unique",
+                  "min": 55
+                }
+              },
+              {
+                "mod": {
+                  "stat": "#% to Chaos Resistance per Socket filled",
+                  "kind": "Unique",
+                  "min": 12
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-sacred",
+      "title": "Sacred Flame · 57%+ extra fire",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "research-reviewed",
+      "reason": "Sehr hoher persönlicher Extra-Fire-Roll. Aura-Roll für Group-Support separat prüfen.",
+      "evidence": [
+        "unique-db-sacred"
+      ],
+      "reviewNotes": "Self 40–60% extra fire, allies 20–30%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Sacred Flame"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Gain #% of Damage as Extra Fire Damage",
+              "kind": "Unique",
+              "min": 57
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-adorned-rare",
+      "title": "The Adorned · 27%+ rare jewels",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "personal",
+      "reason": "Sehr hoher Rare-Jewel-Effekt einer kultivierten Variante; Nachfrage erst prüfen.",
+      "evidence": [
+        "unique-db-adorned"
+      ],
+      "reviewNotes": "Cultivated rare effect 3–29% (1.0). Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "The Adorned"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+              "kind": "Unique",
+              "min": 27
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-atziri",
+      "title": "Atziri's Disdain · 14%+ extra ES + 18% rarity",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "personal",
+      "reason": "Hoher ES- und Rarity-Roll. Nachfrage unsicher; Legacy-Varianten separat vergleichen.",
+      "evidence": [
+        "unique-db-atziri"
+      ],
+      "reviewNotes": "Current extra ES 10–15%, rarity 10–20%, mana 60–100; old variants differ. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Atziri's Disdain"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Gain #% of maximum Life as Extra maximum Energy Shield",
+              "kind": "Unique",
+              "min": 14
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased Rarity of Items found",
+              "kind": "Unique",
+              "min": 18
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-surrender",
+      "title": "The Surrender · 58% block + 190% armour",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "personal",
+      "reason": "Beide defensiven Rolls nahe Maximum; Marktprämie nicht bestätigt.",
+      "evidence": [
+        "unique-db-surrender"
+      ],
+      "reviewNotes": "Local block 40–60%, armour 150–200%; recovery fixed 4%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "The Surrender"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased Block chance",
+              "kind": "Unique",
+              "min": 58
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased Armour",
+              "kind": "Unique",
+              "min": 190
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-evergrasping",
+      "title": "Evergrasping Ring · 24% ally / ≤7% enemy chaos",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "personal",
+      "reason": "Hoher Ally-Bonus bei geringerem Drawback; Support-Nachfrage prüfen.",
+      "evidence": [
+        "unique-db-evergrasping"
+      ],
+      "reviewNotes": "Ally extra chaos 15–25%, enemy extra chaos 6–12%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Evergrasping Ring"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Allies in your Presence Gain #% of Damage as Extra Chaos Damage",
+              "kind": "Unique",
+              "min": 24
+            }
+          },
+          {
+            "mod": {
+              "stat": "Enemies in your Presence Gain #% of Damage as Extra Chaos Damage",
+              "kind": "Unique",
+              "max": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unique-roll-dream",
+      "title": "Dream Fragments · 15% mana + 45% regen",
+      "category": "unique-roll",
+      "enabled": true,
+      "playSound": false,
+      "playAnimation": true,
+      "reviewStatus": "personal",
+      "reason": "Sehr hohe Mana-Rolls; ob ein Preisaufschlag besteht, ist nicht verifiziert.",
+      "evidence": [
+        "unique-db-dream"
+      ],
+      "reviewNotes": "Maximum mana 10–15%, mana regeneration 30–50%. Threshold is a curated screening suggestion, not a measured premium or a guarantee. Review after balance changes.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Dream Fragments"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "#% increased maximum Mana",
+              "kind": "Unique",
+              "min": 15
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased Mana Regeneration Rate",
+              "kind": "Unique",
+              "min": 45
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "normal-balanced-longsword-transmute-hint",
+      "title": "Balanced Longsword · Transmutation opportunity",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "personal",
+      "reason": "Potential crafting base; value depends on the resulting affix and market.",
+      "hint": "Consider using an Orb of Transmutation. A high-tier flat physical damage roll (for example T1) could make this a useful crafting base. Check current affix tiers and market demand before investing further.",
+      "evidence": [
+        "user-balanced-longsword"
+      ],
+      "when": {
+        "all": [
+          {
+            "baseType": [
+              "Balanced Longsword"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "itemLevel": {
+              "min": 81
+            }
+          }
+        ]
+      },
+      "reviewNotes": "Example based on user suggestion; no guaranteed tier or profit."
+    },
+    {
+      "id": "normal-exceptional-abyssal-cuirass-3-sockets",
+      "title": "Exceptional Abyssal Cuirass · 3 sockets",
+      "category": "crafting-base",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "reason": "User-selected crafting base: normal Exceptional Abyssal Cuirass with at least 3 augmentable sockets and item level 80+. Value depends on market.",
+      "evidence": [
+        "user-abyssal-cuirass-three-sockets"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Body Armours"
+            ]
+          },
+          {
+            "rarity": [
+              "Normal"
+            ]
+          },
+          {
+            "baseType": [
+              "Exceptional Abyssal Cuirass"
+            ]
+          },
+          {
+            "itemLevel": {
+              "min": 80
+            }
+          },
+          {
+            "augmentableSockets": {
+              "min": 3
+            }
+          }
+        ]
+      },
+      "reviewNotes": "User-requested highlight for the exact exceptional base with three sockets; no verified market-price claim."
+    },
+    {
+      "id": "gamba-widowhail",
+      "title": "Widowhail · uncorrupted quiver roll",
+      "category": "corruption-gamba",
+      "enabled": true,
+      "playAnimation": true,
+      "playSound": false,
+      "reviewStatus": "personal",
+      "reason": "This uncorrupted Widowhail has at least 225% increased bonuses from its quiver.",
+      "evidence": [
+        "unique-db-widowhail"
+      ],
+      "reviewNotes": "Optional example. Threshold is a personal choice, not a profit estimate.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Widowhail"
+            ]
+          },
+          {
+            "not": {
+              "state": [
+                "Corrupted",
+                "Twice Corrupted",
+                "Mirrored",
+                "Unmodifiable",
+                "Sanctified"
+              ]
+            }
+          },
+          {
+            "mod": {
+              "stat": "#% increased bonuses gained from Equipped Quiver",
+              "kind": "Unique",
+              "min": 225
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "snipe-heart-of-the-well-four",
+      "category": "sniping-item",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "createdAt": "2026-12-20T00:00:00Z",
+      "title": "Heart of the Well · 4+ unrevealed",
+      "reason": "Compare Diamonds with at least four unrevealed modifiers before listing.",
+      "when": {
+        "all": [
+          {
+            "uniqueName": [
+              "Heart of the Well"
+            ]
+          },
+          {
+            "baseType": [
+              "Diamond"
+            ]
+          },
+          {
+            "unrevealedModifiers": {
+              "min": 4
+            }
+          }
+        ]
+      },
+      "playAnimation": true,
+      "playSound": false,
+      "evidence": [
+        "well-trade"
+      ],
+      "reviewNotes": "User-selected comparison. No price guarantee."
+    },
+    {
+      "id": "pilot-expedition",
+      "title": "Grand Expedition · Full juice",
+      "category": "s-tier-tablet",
+      "enabled": true,
+      "reviewStatus": "research-reviewed",
+      "playAnimation": true,
+      "playSound": false,
+      "reason": "Extra map modifier plus two scaling prefixes. Use three Irradiated Tablets for the full setup.",
+      "hint": "Extra map modifier plus two scaling prefixes. Use three Irradiated Tablets for the full setup. Strategy source: Fubgun.",
+      "strategyIds": ["grand-expedition-full-juice"],
+      "evidence": [
+        "pilot-exp",
+        "fubgun-expedition"
+      ],
+      "reviewNotes": "DivineTrade interpretation of a published setup. Synthetic clipboard tests only. No creator submission, endorsement or verified market premium.",
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Tablet",
+              "Tablets",
+              "Precursor Tablets"
+            ]
+          },
+          {
+            "baseType": [
+              "Irradiated Tablet"
+            ]
+          },
+          {
+            "rarity": [
+              "Rare"
+            ]
+          },
+          {
+            "mod": {
+              "stat": "Map has # additional random Modifier",
+              "min": 1
+            }
+          },
+          {
+            "count": {
+              "min": 2,
+              "filters": [
+                {
+                  "mod": {
+                    "stat": "Monsters have #% increased Effectiveness",
+                    "min": 1
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map has #% increased number of Rare Monsters",
+                    "min": 1
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map has #% increased Monster Rarity",
+                    "min": 1
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "#% increased Rarity of Items found in Map",
+                    "min": 1
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "abyss-depths-three",
+      "title": "Abyss · Depths + 3 of 8",
+      "category": "s-tier-tablet",
+      "enabled": true,
+      "reviewStatus": "user-confirmed",
+      "playAnimation": true,
+      "playSound": false,
+      "reason": "Abyssal Depths chance, at least 10 uses and three or more of the eight selected modifiers.",
+      "reviewNotes": "Matches the supplied trade search without rarity or roll thresholds.",
+      "evidence": [
+        "user-abyss-trade"
+      ],
+      "when": {
+        "all": [
+          {
+            "itemClass": [
+              "Tablet",
+              "Tablets",
+              "Precursor Tablets"
+            ]
+          },
+          {
+            "baseType": [
+              "Abyss Tablet"
+            ]
+          },
+          {
+            "tabletUses": {
+              "min": 10
+            }
+          },
+          {
+            "mod": {
+              "stat": "Abysses in Map have #% increased chance to lead to an Abyssal Depths"
+            }
+          },
+          {
+            "count": {
+              "min": 3,
+              "filters": [
+                {
+                  "mod": {
+                    "stat": "#% increased chance for Desecrated Currency from Abysses in Map"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map is inhabited by # additional Rogue Exile"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "#% increased Rarity of Items found in Map"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Monsters have #% increased Effectiveness"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map has #% increased Monster Rarity"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map has #% increased number of Rare Monsters"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Map has # additional random Modifier"
+                  }
+                },
+                {
+                  "mod": {
+                    "stat": "Abyss Pits in Map are twice as likely to have Rewards"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "strategies": [
+    {
+      "id": "grand-expedition-full-juice",
+      "title": "Grand Expedition Full Juice (Tablet Setup)",
+      "creatorId": "fubgun",
+      "url": "https://www.youtube.com/watch?v=dhq32DLp5wM&t=106s"
+    }
+  ]
+}

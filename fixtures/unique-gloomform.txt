@@ -1,0 +1,31 @@
+Item Class: Body Armours
+Rarity: Unique
+Gloomform
+Waxed Jacket
+--------
+Evasion Rating: 120 (augmented)
+Energy Shield: 57 (augmented)
+--------
+Requires: Level 11, 12 (augmented) Dex, 12 (augmented) Int
+--------
+Item Level: 74
+--------
+Grants Skill: Level 17 Shadow Illusion
+--------
+{ Unique Modifier — Evasion, Energy Shield }
+126(100-150)% increased Evasion and Energy Shield
+{ Unique Modifier — Attribute }
++15(10-20) to Dexterity
+{ Unique Modifier — Elemental, Fire, Resistance }
++19(10-20)% to Fire Resistance
+{ Unique Modifier }
+20% reduced Light Radius
+{ Unique Modifier }
+Evasion Rating is doubled while Sprinting — Unscalable Value
+{ Unique Modifier — Ailment }
+Enemies in your Presence are Blinded — Unscalable Value
+--------
+"It was in this forsaken land that thieves,
+murderers, and outcasts sought refuge:
+first from the Empire, and later from themselves."
+- Kylian Cyaxan

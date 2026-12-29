@@ -1,0 +1,25 @@
+Item Class: One Hand Swords
+Rarity: Rare
+Example Blade
+Example Sword
+--------
+Physical Damage: 182-301 (augmented)
+Cold Damage: 52-71 (cold)
+Critical Hit Chance: 5.00%
+Attacks per Second: 1.80 (augmented)
+--------
+Item Level: 67
+--------
+{ Rune Modifier }
+Gain 5% of Damage as Extra Damage of all Elements
+--------
+{ Prefix Modifier "Synthetic prefix" (Tier: 2) }
+Adds 25(20-40) to 46(40-48) Physical Damage
+{ Prefix Modifier "Synthetic damage" (Tier: 3) }
+153(120-164)% increased Physical Damage
+{ Desecrated Suffix Modifier "Synthetic mana" (Tier: 2) }
+Gain 35(20-40) Mana per enemy killed
+{ Master Crafted Suffix Modifier "Synthetic speed" (Rank: 1) }
+24(18-26)% increased Attack Speed (crafted)
+--------
+Corrupted
