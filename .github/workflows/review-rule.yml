@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v6.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
       - name: Fetch selected proposal
@@ -29,7 +29,7 @@ jobs:
           gh issue view "$ISSUE" --json body --jq .body > "$RUNNER_TEMP/proposal.txt"
       - name: Validate as a disabled draft
         run: dotnet run --project tests/DivineTrade.Tests -c Release -- --review-proposal candidate.json < "$RUNNER_TEMP/proposal.txt"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: disabled-rule-for-review
           path: candidate.json
