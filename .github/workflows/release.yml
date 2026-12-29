@@ -30,12 +30,17 @@ jobs:
       - run: dotnet build DivineTrade.slnx -c Release -warnaserror
       - run: dotnet run --project tests/DivineTrade.Tests/DivineTrade.Tests.csproj -c Release --no-build
       - run: dotnet run --project tests/DivineTrade.Windows.Smoke/DivineTrade.Windows.Smoke.csproj -c Release --no-build
+      - name: Load public update identity
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: ./packaging/Feed.ps1
+      - run: dotnet tool install --global vpk --version 1.2.161
       - name: Publish self-contained Windows x64
         shell: pwsh
         run: |
           dotnet publish src/DivineTrade.Windows/DivineTrade.Windows.csproj `
             -c Release -r win-x64 --self-contained true `
-            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:PublishSingleFile=false -p:UpdatePublicKey="$env:UpdatePublicKey" `
             -p:DebugType=none -p:DebugSymbols=false `
             -o "$env:RUNNER_TEMP/DivineTrade-publish"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -56,53 +61,38 @@ jobs:
               throw "Published data mismatch in $name"
             }
           }
-      - name: Optional Authenticode signing
-        if: env.HAS_SIGNING_CERT == 'true'
+      - name: Package installer, portable app and update
         env:
           SIGNING_PFX: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
           SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
-        shell: pwsh
-        run: |
-          ./packaging/Sign.ps1 -File "$env:RUNNER_TEMP/DivineTrade-publish/DivineTrade.exe"
-      - name: Build per-user Windows installer
-        shell: pwsh
-        run: |
-          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (!(Test-Path $compiler)) {
-            choco install innosetup --yes --no-progress --version=6.4.3
-            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
-          }
-          & $compiler "/O$env:GITHUB_WORKSPACE" packaging/Windows.iss
-          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
-      - name: Sign installer if configured
-        if: env.HAS_SIGNING_CERT == 'true'
+        run: ./packaging/Pack.ps1
+      - name: Sign release feed
         env:
-          SIGNING_PFX: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
-          SIGNING_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
-        shell: pwsh
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: |
-          ./packaging/Sign.ps1 -File "$env:GITHUB_WORKSPACE/DivineTrade-Setup-x64.exe"
-      - name: Package ZIP and checksum
-        shell: pwsh
-        run: |
-          $zip = 'DivineTrade-Windows-x64.zip'
-          Compress-Archive -Path "$env:RUNNER_TEMP/DivineTrade-publish/*" -DestinationPath $zip -Force
-          Get-FileHash -Path $zip, 'DivineTrade-Setup-x64.exe' -Algorithm SHA256 |
+          ./packaging/Feed.ps1 -Feed Releases/releases.win.json
+          Get-ChildItem Releases -File -Include *.exe,*.zip,*.nupkg,releases.win.json,releases.win.json.sig -Recurse |
+            Get-FileHash -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLowerInvariant())  $(Split-Path $_.Path -Leaf)" } |
-            Set-Content -Encoding ascii 'SHA256SUMS.txt'
+            Set-Content -Encoding ascii Releases/SHA256SUMS.txt
+      - run: dotnet run --project tests/DivineTrade.Tests -c Release --no-build -- --verify-update Releases
       - uses: actions/upload-artifact@v6
         with:
           name: DivineTrade-Windows-x64
           path: |
-            DivineTrade-Setup-x64.exe
-            DivineTrade-Windows-x64.zip
-            SHA256SUMS.txt
+            Releases/*.exe
+            Releases/*.zip
+            Releases/*.nupkg
+            Releases/releases.win.json
+            Releases/releases.win.json.sig
+            Releases/SHA256SUMS.txt
           if-no-files-found: error
-      - name: Publish GitHub release for version tags
+      - name: Publish version tag
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        shell: pwsh
         run: |
-          gh release create "$env:GITHUB_REF_NAME" DivineTrade-Setup-x64.exe DivineTrade-Windows-x64.zip SHA256SUMS.txt --generate-notes --verify-tag
+          $files = (Get-ChildItem Releases -File -Recurse -Include *.exe,*.zip,*.nupkg,releases.win.json,releases.win.json.sig,SHA256SUMS.txt).FullName
+          if ($files.Count -ne 6) { throw 'Incomplete release' }
+          gh release create "$env:GITHUB_REF_NAME" @files --generate-notes --verify-tag --latest

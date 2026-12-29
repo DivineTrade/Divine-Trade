@@ -130,7 +130,7 @@ public partial class MainWindow : Window
         _highlightBurst.Warm();
         _log.Write(InspectionEvent.Startup);
         if(_communityUpdates.Warning is {} warning)Notification?.Invoke(warning);
-        _=CheckCommunityAsync();
+        StartUpdates();
         var communityConfig=_highlightStore.Load();
         if(communityConfig.Warning is not null) Notification?.Invoke(communityConfig.Warning);
         if (_settingsWarning is not null) { _log.Write(InspectionEvent.SettingsInvalid); Notification?.Invoke(_settingsWarning); }
@@ -255,6 +255,7 @@ public partial class MainWindow : Window
             if (dialog.ShowDialog() == true && dialog.Saved is { } saved)
             {
                 _priceSettings = saved;
+                UpdatePreferencesChanged();
                 TradeFilterPanel.History.Configure(saved.SaveSearchHistory);
                 _highlightBurst.Stop();
                 _highlightAudio.Configure(saved.HighlightSound,saved.HighlightVolumePercent,saved.HighlightSoundPath);
@@ -263,14 +264,14 @@ public partial class MainWindow : Window
         finally { _priceSettingsOpen = false; }
     }
     private void OpenHighlightRules()=>OpenRuleEditor(null);
-    private async System.Threading.Tasks.Task CheckCommunityAsync()
+    private async System.Threading.Tasks.Task CheckCommunityAsync(System.Threading.CancellationToken token)
     {
         var repo=typeof(MainWindow).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute),false)
             .OfType<System.Reflection.AssemblyMetadataAttribute>().FirstOrDefault(a=>a.Key=="CommunityRepository")?.Value;
         if(string.IsNullOrEmpty(repo))return;
         try
         {
-            if(await System.Threading.Tasks.Task.Run(()=>_communityUpdates.DownloadAsync(repo)))
+            if(await System.Threading.Tasks.Task.Run(()=>_communityUpdates.DownloadAsync(repo,token)))
                 Notification?.Invoke("Community update downloaded. Restart DivineTrade to apply.");
         }
         catch(Exception ex) when(CommunityUpdates.Recoverable(ex))
@@ -316,7 +317,8 @@ public partial class MainWindow : Window
     public void PrepareExit()
     {
         if (_exiting) return;
-        _exiting = true; StopFrameMeasurement(); CancelPendingAutoSearch();
+        _exiting = true; InstallOnExit();
+        StopFrameMeasurement(); CancelPendingAutoSearch();
         _highlightBurst.Stop(); _highlightAudio.Dispose();
         if (_hotkey is not null) _hotkey.ForegroundChanged -= RefreshPresence;
         _presence?.Dispose(); _presence = null;
@@ -344,6 +346,8 @@ public partial class MainWindow : Window
         }
         Add("Startup animation…",()=>{CancelPendingAutoSearch();HideInspector();StartupBadge.Preview();});
         Add("Paste item from clipboard", () => PasteClick(button, new RoutedEventArgs()));
+        if (_ready!=null) Add("Restart and update",()=>{ if (!_highlightEditorOpen && !_priceSettingsOpen && !_chatSettingsOpen) { _restart=true; Application.Current.Shutdown(); } });
+        else if (SupportsUpdates) Add("Check for updates",()=>CheckUpdates(true));
         Add("Quick setup…", QuickSetup);
         Add("Chat hotkeys…", OpenChatHotkeys);
         Add("Community rules…   Ctrl+Alt+R", OpenHighlightRules);

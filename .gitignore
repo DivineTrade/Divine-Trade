@@ -27,3 +27,4 @@ artifacts/
 /certificates/private/
 /logs/
 *.log
+/Releases/

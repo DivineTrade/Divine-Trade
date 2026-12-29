@@ -24,7 +24,9 @@ DivineTrade highlights **farming-strategy items, crafting opportunities, corrupt
 2. Run setup and launch **DivineTrade** from the Start menu. Check your league. Your nickname is optional.
 3. Hover an item in PoE 2 and press **Ctrl+D**. Look for the gold tray icon. Right-click it and choose **Exit** before updating.
 
-**Prefer a portable copy?** Extract **DivineTrade-Windows-x64.zip** and double-click **DivineTrade.exe**. Keep the **data** folder beside it. Both downloads include .NET and run without a console. Download a newer release manually to update.
+**Prefer a portable copy?** Extract **DivineTrade-Windows-x64.zip** and double-click **DivineTrade.exe**. Keep the extracted folder together. Portable app updates are manual. Both downloads include .NET and run without a console.
+
+**Updates** — During first launch you can turn off app updates and Default Rule Set updates separately. Both start checked in the installer edition. Change them later under **… → Quick setup**. Checks contact GitHub at startup and every 16 hours. The installed app downloads a verified update in the background and applies it on exit. Use **… → Restart and update** to apply it sooner. New default rules load on the next launch.
 
 Windows may show a publisher warning for unsigned alpha builds. Check the source before running. Only use downloads from this repository.
 
@@ -57,7 +59,7 @@ Create a rule after a trade search or manage your rules with **Ctrl+Alt+R**. To 
 | **Ctrl+Alt+R** | Community Rules |
 | **Esc** | Close overlay |
 
-Rule matching runs locally. Item inspection uses a clipboard shortcut; trade searches send league and filters to the trade website. No DivineTrade login is required. Optional automatic searches and chat hotkeys are off on fresh installs. Trade integration uses experimental website endpoints. [Technical details](docs/Pricing-Engine-Authentication.md) · [Architecture](ARCHITECTURE.md)
+Rule matching runs locally. Item inspection uses a clipboard shortcut; trade searches send league and filters to the trade website. No DivineTrade login is required. Optional automatic searches and chat hotkeys are off on fresh installs. Trade integration uses experimental website endpoints. [Technical details](docs/Pricing-Engine-Authentication.md) · [Architecture](ARCHITECTURE.md) · [Release guide](docs/Windows-Releases.md)
 
 </details>
 

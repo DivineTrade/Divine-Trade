@@ -16,6 +16,8 @@ internal sealed class PriceCheckSettingsWindow : Window
     private readonly ComboBox _league = new() { IsEditable = true, IsTextSearchEnabled = false };
     private readonly ComboBox _listing = new() { ItemsSource = PriceCheckSettings.ListingLabels };
     private readonly ComboBox _corruption = new() { ItemsSource = new[] { "Any", "Yes", "No" } };
+    private readonly CheckBox _appUpdates=new(){Content="Update DivineTrade automatically on exit"};
+    private readonly CheckBox _ruleUpdates=new(){Content="Automatically update the Default Rule Set"};
     private readonly CheckBox _history=new(){Content="Save manual searches locally (last 200)",ToolTip="Off by default. Turning off stops writes and keeps the existing file. No account data or clipboard text."};
     private readonly CheckBox _autoCommunity = new() { Content = "Auto-search Community rule hits", Margin = new Thickness(0, 5, 0, 2),
         ToolTip = "Search once after a matching inspection. Filter changes, closing, and rate limits cancel the automatic attempt." };
@@ -79,6 +81,9 @@ internal sealed class PriceCheckSettingsWindow : Window
         _highlightOnce.ToolTip="Automatic sound and animation play once per identical item text in this session. Click the item badge to replay the animation silently.";
         _highlightAnimation.ToolTip="Show the category emblem and fragment effect; controlled by this setting independently of Windows UI animations.";
         panel.Children.Add(new Border { Background=(System.Windows.Media.Brush)Application.Current.FindResource("Rule"),Height=1,Margin=new Thickness(0,8,0,8) });
+        panel.Children.Add(DialogLayout.Heading("Updates via GitHub"));
+        if(MainWindow.SupportsUpdates) panel.Children.Add(_appUpdates);
+        panel.Children.Add(_ruleUpdates);
         var extra = new WrapPanel(); panel.Children.Add(extra);
         extra.Children.Add(Button("Chat hotkeys…", hotkeys)); extra.Children.Add(Button("General JSON…", rawSettings));
         extra.Children.Add(Button("Community rules…", highlightRules));
@@ -108,6 +113,7 @@ internal sealed class PriceCheckSettingsWindow : Window
         _corruption.SelectedIndex = value.Corruption switch { "true" => 1, "false" => 2, _ => 0 };
         _minimum.Text = value.ManualMinimumPercent.ToString(CultureInfo.InvariantCulture);
         _autoUniques.IsChecked = value.AutoSearchUniques;
+        _appUpdates.IsChecked=value.AutoUpdateApp; _ruleUpdates.IsChecked=value.AutoUpdateRules;
         _history.IsChecked=value.SaveSearchHistory;
         _autoCommunity.IsChecked = value.AutoSearchCommunity;
         _autoEndgame.IsChecked = value.AutoSearchEndgame;
@@ -127,6 +133,7 @@ internal sealed class PriceCheckSettingsWindow : Window
         var value = new PriceCheckSettings(_league.Text.Trim(), SmartSearchMode.Category, PriceCheckSettings.ListingValues[_listing.SelectedIndex], _corruption.SelectedIndex switch { 1 => "true", 2 => "false", _ => "any" }, percent) {
             ContributorKey=_current.ContributorKey, SetupComplete=_current.SetupComplete, ContributorName=_current.ContributorName,
             AutoSearchUniques = _autoUniques.IsChecked == true,
+            AutoUpdateApp=_appUpdates.IsChecked==true, AutoUpdateRules=_ruleUpdates.IsChecked==true,
             SaveSearchHistory=_history.IsChecked==true,
             AutoSearchCommunity = _autoCommunity.IsChecked == true,
             AutoSearchEndgame = _autoEndgame.IsChecked == true,

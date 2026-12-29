@@ -14,6 +14,8 @@ internal sealed record PriceCheckSettings(string League, SmartSearchMode Mode = 
     internal static readonly string[] ListingLabels=["Instant + in person","Instant Buyout","In person","All listings"];
     internal static string ListingLabel(string value)=>Array.IndexOf(ListingValues,value) is int i && i>=0 ? ListingLabels[i] : value;
     public Guid? ContributorKey { get; init; }
+    public bool AutoUpdateApp { get; init; } = true;
+    public bool AutoUpdateRules { get; init; } = true;
     public bool SetupComplete { get; init; }
     public string ContributorName { get; init; } = "";
     public int SchemaVersion { get; init; } = 1;

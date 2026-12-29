@@ -8,6 +8,29 @@ internal sealed partial class RegressionSuite
 {
     private void CommunityActivities()
     {
+        Test("Update feed rejects tampering, foreign keys, paths and bad packages",()=>{
+            using var k=System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
+            using var other=System.Security.Cryptography.ECDsa.Create();
+            byte[] data=[1,2,3];
+            var key=Convert.ToBase64String(k.ExportSubjectPublicKeyInfo());
+            var sig=k.SignData(data,System.Security.Cryptography.HashAlgorithmName.SHA256);
+            UpdateTrust.Verify(key,data,sig);
+            Throws<InvalidDataException>(()=>UpdateTrust.Verify(key,[1,2,4],sig));
+            Throws<InvalidDataException>(()=>UpdateTrust.Verify(Convert.ToBase64String(other.ExportSubjectPublicKeyInfo()),data,sig));
+            var hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(data));
+            UpdateTrust.CheckMetadata("DivineTrade","DivineTrade-0.6.4-full.nupkg",hash,3);
+            Throws<InvalidDataException>(()=>UpdateTrust.CheckMetadata("DivineTrade","../bad.nupkg",hash,3));
+            UpdateTrust.VerifyPackage(new MemoryStream(data),hash,3);
+            Throws<InvalidDataException>(()=>UpdateTrust.VerifyPackage(new MemoryStream([1,2,4]),hash,3));
+            Throws<InvalidDataException>(()=>UpdateTrust.VerifyPackage(new MemoryStream(data),hash,4));
+        });
+        Test("Update preferences are independent and survive saving",()=>{
+            var fresh=new PriceCheckSettings("Standard");
+            Equal(true,fresh.AutoUpdateApp && fresh.AutoUpdateRules);
+            var saved=fresh with { AutoUpdateApp=false, SetupComplete=true };
+            var read=JsonSerializer.Deserialize<PriceCheckSettings>(JsonSerializer.Serialize(saved))!;
+            Equal(true,!read.AutoUpdateApp && read.AutoUpdateRules && read.SetupComplete);
+        });
         Test("Quick setup preserves preferences and the profile across sessions",()=>{
             var initial=new PriceCheckSettings("Standard") {AutoSearchEndgame=true};
             Equal(false,initial.SetupComplete);

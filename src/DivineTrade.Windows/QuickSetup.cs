@@ -23,7 +23,7 @@ public partial class MainWindow
             var current = _priceSettings;
             var chat = ChatHotkeySettings.Load(out var warning);
             var active = chat.HideoutKey != 0 || chat.CharacterSelectionKey != 0;
-            var dialog = new Window { Title="Welcome to DivineTrade", Width=480, Height=555, MinWidth=340 };
+            var dialog = new Window { Title="Welcome to DivineTrade", Width=480, Height=640, MinWidth=340 };
             DialogLayout.Apply(dialog);
             var panel = new StackPanel { Margin=DialogLayout.Inset };
             dialog.Content = new ScrollViewer { Content=panel, VerticalScrollBarVisibility=ScrollBarVisibility.Auto };
@@ -49,6 +49,9 @@ public partial class MainWindow
             var history = Option("Save my last 200 manual searches on this PC",current.SaveSearchHistory);
             var keys = Option(active ? "Keep my current chat hotkeys enabled" : "Enable F5 for /hideout in PoE 2 (use with chat closed)",active);
             keys.IsEnabled = warning == null;
+            var updates = MainWindow.SupportsUpdates ? Option("Update DivineTrade automatically on exit",current.AutoUpdateApp) : null;
+            var rules = Option("Automatically update the Default Rule Set",current.AutoUpdateRules);
+            Note("Update checks contact GitHub. Personal rules stay on this PC.");
             var status = new TextBlock { Text=warning ?? "Change these later under … → Quick setup.", TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,10,0,8) };
             panel.Children.Add(status);
             var buttons = new WrapPanel();
@@ -64,6 +67,7 @@ public partial class MainWindow
                 { status.Text="Choose a listing status and a percentage from 1 to 100."; return; }
                 var next = current with {
                     ContributorKey=name.Text.Trim().Length==0 ? null : name.Text.Trim()==current.ContributorName ? current.ContributorKey ?? Guid.NewGuid() : Guid.NewGuid(),
+                    AutoUpdateApp=updates?.IsChecked ?? current.AutoUpdateApp, AutoUpdateRules=rules.IsChecked==true,
                     SetupComplete=true, ContributorName=name.Text.Trim(), League=league.Text.Trim(),
                     Listing=PriceCheckSettings.ListingValues[listing.SelectedIndex],
                     ManualMinimumPercent=percent, SaveSearchHistory=history.IsChecked==true
@@ -82,6 +86,7 @@ public partial class MainWindow
                     }
                     next.Save(PriceCheckSettings.FilePath);
                     _priceSettings=next;
+                    UpdatePreferencesChanged();
                     if (keys.IsEnabled && (keys.IsChecked==true)!=active)
                     {
                         var updated=active ? ChatHotkeySettings.Disabled : new ChatHotkeySettings(5);

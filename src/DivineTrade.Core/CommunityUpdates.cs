@@ -124,12 +124,13 @@ public sealed class CommunityUpdates(HighlightRuleStore store)
         }
     }
 
-    public async Task<bool> DownloadAsync(string repository)
+    public async Task<bool> DownloadAsync(string repository,CancellationToken token=default)
     {
         if(!Regex.IsMatch(repository,@"\A[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+\z") || repository.EndsWith("/..") || repository.EndsWith("/."))
             return false;
         using var http=new HttpClient(new HttpClientHandler { UseCookies=false }) { Timeout=TimeSpan.FromSeconds(15),MaxResponseContentBufferSize=Limit };
-        var bytes=await http.GetByteArrayAsync($"https://github.com/{repository}/releases/download/community-v1/DivineTrade-community.json");
+        var bytes=await http.GetByteArrayAsync($"https://github.com/{repository}/releases/download/community-v1/DivineTrade-community.json",token);
+        token.ThrowIfCancellationRequested();
         return Stage(new MemoryStream(bytes));
     }
 }

@@ -74,9 +74,9 @@ Das Beispiel zeigt einen Treffer der gemeinsamen Regel. Trifft zusätzlich die A
 
 ### Für Nutzer
 
-Builds mit konfiguriertem `CommunityRepository` prüfen beim Start im Hintergrund die öffentliche Release-Datei des Build-Repos. Das überträgt keine Itemdaten. Das vollständige JSON wird geladen, die neuere kompatible Version lokal vorgemerkt und beim nächsten Start aktiv. Bei Netzausfall bleibt die vorhandene Version nutzbar. Ist die Datei beschädigt, prüft die App die vorherige Fassung und danach die mitgelieferte Version.
+Bei aktivierten Regelupdates prüft DivineTrade nach Abschluss der Ersteinrichtung beim Start und alle 16 Stunden die öffentliche Regeldatei auf GitHub. Das überträgt keine Itemdaten. Das vollständige JSON wird geladen, die neuere kompatible Version lokal vorgemerkt und beim nächsten Start aktiv. Bei Netzausfall bleibt die vorhandene Version nutzbar. Ist die Datei beschädigt, prüft die App die vorherige Fassung und danach die mitgelieferte Version.
 
-Lokale Builds ohne hinterlegtes Repo verwenden **Community rules → Install update…** mit der Release-Datei. Ein lokaler Build kann mit `-p:CommunityRepository=OWNER/REPO` an die öffentliche Quelle gebunden werden. **Import** dient weiterhin persönlichen Regelpaketen.
+Für manuelle Updates gibt es **Community rules → Install update…** mit der Release-Datei. Ein lokaler Build kann mit `-p:CommunityRepository=OWNER/REPO` an die öffentliche Quelle gebunden werden. **Import** dient weiterhin persönlichen Regelpaketen.
 
 Die persönliche Datei bleibt unverändert. Bei gleicher ID hat die persönliche Fassung Vorrang, auch bei alten Vollkopien. Neue Regel- und Guide-IDs werden ergänzt. Für einen vollständigen Wechsel auf die aktuellen Defaults vor dem Reset die persönlichen Regeln exportieren. Der Updater prüft Format, Version, Spielkompatibilität und Referenzen. Er vertraut dem konfigurierten GitHub-Repo über HTTPS. Eine separate Signaturprüfung ist nicht enthalten.
 
