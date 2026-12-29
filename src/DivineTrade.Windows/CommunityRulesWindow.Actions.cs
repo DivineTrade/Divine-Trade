@@ -115,7 +115,7 @@ internal sealed partial class CommunityRulesWindow : Window
     }
     private void ResetAll()
     {
-        if(!Confirm("Restore the bundled starter pack? Current rules and unsaved edits will be replaced in the editor. Save to apply."))return;
+        if(!Confirm("Restore the default rule set? Current rules and unsaved edits will be replaced in the editor. Save to apply."))return;
         _resetRequested=true;_draft.ResetAll();Overview();
     }
     private void Save()
@@ -127,7 +127,7 @@ internal sealed partial class CommunityRulesWindow : Window
         if(active!=_initialText&&!Confirm("The active pack changed while the editor was open. Replace it with this validated draft?"))return;
         if(_loadWarning is not null && !_resetRequested && !Confirm("Replace the incompatible personal config? A backup will be kept."))return;
         var load=_store.Activate(text);
-        SavedMessage=load.Warning??(load.IsPersonal?"Personal config saved.":"Default config restored.");
+        SavedMessage=load.Warning??(load.IsPersonal?"Personal config saved.":"Default rule set restored.");
         // Saving starts a fresh comparison against the effective on-disk pack.
         // Rebind the controls to the new nodes without leaving the selected rule.
         var saved=_store.EditorText();

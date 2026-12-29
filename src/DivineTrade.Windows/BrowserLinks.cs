@@ -28,7 +28,7 @@ internal static class BrowserLinks
         {
             string who=author==null?"":" for "+author;
             if(link.Kind==LinkKind.Proposal && link.Url.Contains("&body="))
-                return Show("Open github.com/DivineTrade/Core? Opening sends this rule and linked profiles to GitHub and may save them in browser history. The issue becomes public when you submit it.",
+                return Show("Open github.com/DivineTrade/Divine-Trade? Opening sends this rule and linked profiles to GitHub and may save them in browser history. The issue becomes public when you submit it.",
                     MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
             string note=link.Kind==LinkKind.Proposal ? "No rule data is sent." :
                 "Please verify the URL before opening it. DivineTrade does not verify or endorse external content.";

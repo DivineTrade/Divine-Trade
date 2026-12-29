@@ -25,7 +25,7 @@ internal sealed partial class CommunityRulesWindow : Window
         if (!_draft.CanEdit)
         {
             _details.Children.Add(Label("Older rulepack",18,"Gold"));
-            _details.Children.Add(Label("Your schema 1 rules remain active and can be exported. Import a schema 2 pack or reset to the starter pack to use the visual editor. The original is retained when you save.",13));
+            _details.Children.Add(Label("Your schema 1 rules remain active and can be exported. Import a schema 2 pack or reset to the default rule set to use the visual editor. The original is retained when you save.",13));
             return;
         }
         var rule=Selected();

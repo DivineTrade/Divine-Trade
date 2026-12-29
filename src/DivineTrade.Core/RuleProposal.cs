@@ -7,7 +7,7 @@ namespace DivineTrade.Core;
 public static class RuleProposal
 {
     private const string Marker = "~~~json\n";
-    private const string Target = "https://github.com/DivineTrade/Core/issues/new?template=rule-proposal.md&title=";
+    private const string Target = "https://github.com/DivineTrade/Divine-Trade/issues/new?template=rule-proposal.md&title=";
 
     public static ExternalLink? Create(string shared)
     {

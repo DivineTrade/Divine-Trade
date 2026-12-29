@@ -71,7 +71,7 @@ public sealed record ExternalLink(LinkKind Kind,string Url,string? Platform=null
                 Article(Uri.UnescapeDataString(path[6..])) && !Uri.UnescapeDataString(uri.Fragment).Any(char.IsControl),
             LinkKind.Guide => Url.Length<=500 && Guide(uri),
             LinkKind.Proposal => host=="github.com" && (uri.Query=="?template=community-rule.yml" ||
-                path=="/DivineTrade/Core/issues/new" && Regex.IsMatch(uri.Query,@"\A\?template=rule-proposal\.md&title=[A-Za-z0-9._~%-]+&body=[A-Za-z0-9._~%-]+\z")) &&
+                path=="/DivineTrade/Divine-Trade/issues/new" && Regex.IsMatch(uri.Query,@"\A\?template=rule-proposal\.md&title=[A-Za-z0-9._~%-]+&body=[A-Za-z0-9._~%-]+\z")) &&
                 uri.Fragment.Length==0 && Regex.IsMatch(path,@"\A/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+/issues/new\z"),
             LinkKind.Trade => plain && parts.Length==6 && parts[2]=="search" && parts[3]=="poe2" &&
                 ((host=="pathofexile2.com" && parts[1]=="trade") ||

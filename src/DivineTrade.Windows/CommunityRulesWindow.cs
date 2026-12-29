@@ -235,7 +235,7 @@ internal sealed partial class CommunityRulesWindow : Window
         _allRules.IsEnabled=_draft.CanEdit&&_draft.RuleCount>0;
         _allRules.IsChecked=_draft.AllEnabled;
         foreach(var summary in _conditionSummaries) summary.Text.Text=CommunityRuleEditorDraft.DescribeCondition(summary.Node,_catalog);
-        var mode=_resetRequested?"Default draft":_draft.IsDirty?"Personal draft":_loadedPersonal?"Personal config":"Default config";
+        var mode=_resetRequested?"Default draft":_draft.IsDirty?"Personal draft":_loadedPersonal?"Personal config":"Default rule set";
         _summary.Text=$"{mode} · PoE {_draft.GameVersion} · {_draft.EnabledCount} / {_draft.RuleCount} enabled · {_draft.Rules.Select(r=>String(r["category"])).Distinct().Count()} categories"+(_draft.IsDirty?" · Unsaved changes":"");
         var error=_draft.EditorError();
         _share.IsEnabled=error==null;

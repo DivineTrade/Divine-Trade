@@ -4,7 +4,7 @@
 
 **Windows x64 · English item text · Alpha**
 
-[**Get started**](#installation) · [Watch demo](https://youtu.be/OD1G1LbKRpQ) · [Discord](https://discord.gg/fNJjKJfmEs) · [Suggest a rule](https://github.com/DivineTrade/Core/issues/new?template=community-rule.yml)
+[**Get started**](#installation) · [Watch demo](https://youtu.be/OD1G1LbKRpQ) · [Discord](https://discord.gg/fNJjKJfmEs) · [Suggest a rule](https://github.com/DivineTrade/Divine-Trade/issues/new?template=community-rule.yml)
 
 <p align="center">
   <a href="docs/images/abyss-tablet.webp"><img src="docs/images/abyss-tablet.webp" alt="Abyss Tablet with matching farming strategies and trade searches" width="520"></a>
@@ -20,24 +20,32 @@ DivineTrade highlights **farming-strategy items, crafting opportunities, corrupt
 
 ## Installation
 
-1. [**Download DivineTrade for Windows x64**](https://github.com/DivineTrade/Core/releases/latest) and extract the ZIP.
-2. Double-click **`DivineTrade.exe`**. Complete the initial setup.
-3. Hover an item in PoE 2 and press **Ctrl+D**. Exit using the system tray icon.
+1. Open [**Windows releases**](https://github.com/DivineTrade/Divine-Trade/releases). Choose **DivineTrade-Setup-x64.exe** under the newest app release. If only community data or source code is listed, a Windows build has not been published yet.
+2. Run setup and launch **DivineTrade** from the Start menu. Check your league. Your nickname is optional.
+3. Hover an item in PoE 2 and press **Ctrl+D**. Look for the gold tray icon. Right-click it and choose **Exit** before updating.
 
-No .NET installation or console required. **Windows may warn about an unrecognized app** until the executable is signed and has established reputation. Only run software you trust.
+**Prefer a portable copy?** Extract **DivineTrade-Windows-x64.zip** and double-click **DivineTrade.exe**. Keep the **data** folder beside it. Both downloads include .NET and run without a console. Download a newer release manually to update.
+
+Windows may show a publisher warning for unsigned alpha builds. Check the source before running. Only use downloads from this repository.
 
 <details>
-<summary>Build from source instead</summary>
+<summary>Build from source</summary>
 
-Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), [download the source](https://github.com/DivineTrade/Core/archive/refs/heads/main.zip), extract it, and run `Start-DivineTrade.cmd`.
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), [download the source](https://github.com/DivineTrade/Divine-Trade/archive/refs/heads/main.zip), extract it and run this command in the extracted folder.
+
+```powershell
+dotnet run --project src/DivineTrade.Windows/DivineTrade.Windows.csproj -c Release
+```
 
 </details>
 
 ## Community rules
 
+The **Default Rule Set** ships with the app. You can enable or disable individual rules.
+
 Create a rule after a trade search or manage your rules with **Ctrl+Alt+R**. To contribute, open a rule and choose **Share rule → Suggest on GitHub** — no JSON editing required. You can also save a rule and share the file on [Discord](https://discord.gg/fNJjKJfmEs).
 
-[**Suggest a rule**](https://github.com/DivineTrade/Core/issues/new?template=community-rule.yml) · [Report a bug](https://github.com/DivineTrade/Core/issues/new?template=bug.yml)
+[**Suggest a rule**](https://github.com/DivineTrade/Divine-Trade/issues/new?template=community-rule.yml) · [Report a bug](https://github.com/DivineTrade/Divine-Trade/issues/new?template=bug.yml)
 
 <details>
 <summary>Shortcuts & technical notes</summary>

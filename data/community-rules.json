@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
   "packId": "divinetrade.community-starter",
-  "packVersion": "2026.12.29.2",
-  "title": "DivineTrade Community Starter",
+  "packVersion": "2026.12.29.3",
+  "title": "DivineTrade Default Rule Set",
   "gameVersion": "1.0",
   "reviewedAt": "2026-12-29",
-  "description": "Local starter: three user-confirmed crafting rules enabled; research and candidate rules remain opt-in after curator review. No price guarantee.",
+  "description": "Default rules for item highlights and trade searches. Review matches before trading. Listed prices are not guaranteed.",
   "sources": [
     {
       "id": "user-sword",
