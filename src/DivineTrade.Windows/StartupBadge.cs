@@ -28,7 +28,7 @@ internal sealed class StartupBadge : Border
         copy.Children.Add(new TextBlock{Text="DivineTrade",FontSize=18,FontWeight=FontWeights.SemiBold,
             Foreground=new SolidColorBrush(Color.FromRgb(243,208,132))});
         copy.Children.Add(new TextBlock{Text="Ready in the background",FontSize=13,Foreground=Brushes.WhiteSmoke});
-        var source=new BitmapImage(new Uri("pack://application:,,,/Assets/DivineTrade.png"));
+        var source=new BitmapImage(new Uri("pack://application:,,,/DivineTrade;component/Assets/DivineTrade.png"));
         bool motion=SystemParameters.ClientAreaAnimation;
         int pieces=motion?3:1;
         for(int i=0;i<pieces;i++)

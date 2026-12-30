@@ -297,7 +297,7 @@ public partial class MainWindow : Window
             _hotkey?.CancelCapture();
             CancelPendingAutoSearch();
             if (_overlay is not null) _overlay.Hide(false); else Hide();
-            var dialog = new CommunityRulesWindow(_highlightStore, _gameCatalogs, _pricing, _priceSettings,_ruleActivity,seed,_communityUpdates,_tradeMappings);
+            var dialog = new CommunityRulesWindow(_highlightStore, _gameCatalogs, _pricing, _priceSettings,_ruleActivity,seed,_communityUpdates,_tradeMappings,_economy);
             if (dialog.ShowDialog() == true && dialog.SavedMessage is { } message)
             {
                 Status.Text = message;

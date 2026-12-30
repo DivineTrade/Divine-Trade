@@ -166,7 +166,7 @@ public partial class MainWindow : Window
             foreach(var match in group)
             {
                 if(!first)Divider();
-                RuleCopy.Text(HighlightDetails,match,first);
+                RuleCopy.Text(HighlightDetails,match,first,new(_economy,_priceSettings.League,_priceSettings.MarketCurrency));
                 first=false;
                 ShowMatchValues(match);
                 if(multiple)CompareLink(match);

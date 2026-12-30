@@ -126,7 +126,7 @@
           "reason": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 400
+            "maxLength": 3004
           },
           "evidence": {
             "type": "array",

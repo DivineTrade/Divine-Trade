@@ -109,7 +109,7 @@ internal sealed partial class TradeFilterPanel
 
     private static Lazy<ImageSource> OrbImage(string file) => new(() =>
     {
-        var bitmap=new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/"+file));
+        var bitmap=new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/DivineTrade;component/Assets/"+file));
         bitmap.Freeze();
         return bitmap;
     });

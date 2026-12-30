@@ -37,6 +37,18 @@ internal static class TradePricingTests
             var orb=PoeNinjaReferenceClient.Match(sample,target with {Name="Exalted Orb"},"exalted",DateTimeOffset.UtcNow)!;
             Check(orb.Quote(1,"Auto")==(.06024m,"divine"),"Self price or duplicate metadata");
         });
+        test("craft prices use exact exchange category, league and shared snapshot", () =>
+        {
+            const string sample="""{"core":{"primary":"divine","rates":{"exalted":300}},"items":[{"name":"Incurable Hide","id":"hide"}],"lines":[{"id":"hide","primaryValue":0.04}]}""";
+            var handler=new Fake(Json(sample));
+            using var client=new PoeNinjaReferenceClient(handler,new Clock());
+            Check(client.CachedPriceAsync("Incurable Hide","Standard").Result==null && handler.Count==0,"Hover made an HTTP request");
+            var result=client.CraftPriceAsync("Incurable Hide","Standard").Result!;
+            Check(handler.Calls.Single().Url.EndsWith("league=Standard&type=Forgemarks") &&
+                result.Quote(result.UnitPrice,"Auto")== (12m,"exalted"),"Incorrect craft price");
+            Check(client.CachedPriceAsync("Incurable Hide","Standard").Result?.UnitPrice==0.04m &&
+                client.CachedPriceAsync("Incurable Hide","Other").Result==null && handler.Count==1,"Incorrect cache");
+        });
         test("market snapshot survives restart and revalidates after expiry", () =>
         {
             const string sample = """{"core":{"primary":"divine","items":[{"id":"chance","name":"Orb of Chance"}]},"lines":[{"id":"chance","primaryValue":0.05}]}""";
@@ -51,8 +63,11 @@ internal static class TradePricingTests
                     Check(first.FindAsync(item,"Standard").Result?.UnitPrice==.05m,"No initial price");
                 var handler=new Fake(Json("",HttpStatusCode.NotModified));
                 using var second=new PoeNinjaReferenceClient(handler,clock,dir.FullName);
+                Check(second.CachedPriceAsync("Orb of Chance","Standard").Result?.UnitPrice==.05m &&
+                    second.CachedPriceAsync("Orb of Chance","Other").Result==null && handler.Count==0,"Hover must use only this league's cache");
                 Check(second.FindAsync(item,"Standard").Result?.UnitPrice==.05m && handler.Count==0,"Restart missed cache");
                 clock.Advance(3601);
+                Check(second.CachedPriceAsync("Orb of Chance","Standard").Result==null && handler.Count==0,"Hover refreshed expired data");
                 Check(second.FindAsync(item,"Standard").Result?.RetrievedAt==clock.GetUtcNow() && handler.Count==1,"Expired cache");
             }
             finally { dir.Delete(true); }

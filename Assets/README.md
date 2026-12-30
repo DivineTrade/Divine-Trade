@@ -22,3 +22,19 @@ Keep category metadata and text glyphs in data/highlight-categories.json. Animat
 The PNG and ICO are WPF resources; the ICO is also the executable icon. The original source raster is retained for editing, not embedded or published as application content. No fonts or game assets are bundled by this branding change. The project remains GPL-3.0-only; game-related trademark and release clearance remains separate.
 
 - `HighlightTink.wav`: original, procedurally synthesized 0.36 s notification chime by `Core/tools/generate-highlight-tink.py` (offline stdlib-only). No third-party or game audio samples; embedded into the Windows application.
+
+## Crafting icons
+
+The PNGs in Crafting are local, transparent previews up to 64 × 64 px. The
+English crafting catalogue maps each item to an icon stem. Several tiers
+share artwork. Crafting/sources.json records the upstream WebP for each stem.
+
+The exchange overview for Conquerors of Wraeclast supplied the item names,
+market categories and assets.poe.ninja URLs. Additional items use PoE2DB
+artwork (db- prefix). No prices are bundled. Hover reads only the current
+league cache. Clicking a priced material requests its public category
+through the existing poe.ninja client if a fresh snapshot is unavailable.
+
+Path of Exile 2 artwork belongs to Grinding Gear Games. The code licence
+does not grant rights to the artwork. Check distribution permissions before
+publishing a release containing these images.

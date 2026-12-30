@@ -169,8 +169,9 @@ public static class EconomyTargets
         return new(category, true, name, Stack: stack);
     }
 
-    private static string Classify(string cls, string name)
+    internal static string Classify(string cls, string name)
     {
+        if(CraftGlossary.MarketCategory(name) is {} exact)return exact;
         bool Has(string text) => name.Contains(text, StringComparison.OrdinalIgnoreCase) ||
             cls.Contains(text, StringComparison.OrdinalIgnoreCase);
         if (Has("Essence")) return "Essences";
@@ -183,7 +184,7 @@ public static class EconomyTargets
         if (Has("Verisium")) return "Verisium";
         if (Has("Distilled") || Has("Liquid") || Has("Emotion")) return "Delirium";
         if (Has("Artifact") || Has("Expedition") || Has("Exotic Coinage")) return "Expedition";
-        if (Has("Bone") || Has("Jawbone")) return "Abyss";
+        if (Has("Bone") || Has("Jawbone") || name.EndsWith(" Rib",StringComparison.OrdinalIgnoreCase) || Has("Cranium") || Has("Vertebrae")) return "Abyss";
         if (Has("Fragment") || Has("Breachstone") || Has("Simulacrum") || Has("Splinter") || Has("Boss Key")) return "Fragments";
         return "Currency";
     }
@@ -213,11 +214,41 @@ public sealed class PoeNinjaReferenceClient : IDisposable
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("DivineTrade/0.6.3 (local PoE2 price-check overlay)");
     }
 
+    // Hover never queues behind a live trade request or refreshes a snapshot.
+    public async Task<EconomyReference?> CachedPriceAsync(string name,string league)
+    {
+        if(!TradeLeagueOptions.IsValidName(league) || !_gate.Wait(0))return null;
+        try
+        {
+            var category=EconomyTargets.Classify("",name);
+            var path="exchange/current/overview?league="+Uri.EscapeDataString(league)+"&type="+category;
+            _cache.TryGetValue(path,out var hit);
+            return await Task.Run(()=>{
+                var now=_clock.GetUtcNow();
+                var data=hit??ReadSnapshot(path,now);
+                if(data==null || data.At>now || data.Until<=now)return null;
+                return Match(data.Json,new EconomyTarget(category,true,name),Primary(data.Json),data.At,data.Json);
+            }).ConfigureAwait(false);
+        }
+        catch(Exception ex) when(ex is JsonException or InvalidOperationException or ArgumentException or IOException){return null;}
+        finally { _gate.Release(); }
+    }
+
     public async Task<EconomyReference?> FindAsync(ParsedItem item, string league, CancellationToken token = default)
+    {
+        return await FindTargetAsync(EconomyTargets.For(item),league,token).ConfigureAwait(false);
+    }
+
+    public Task<EconomyReference?> CraftPriceAsync(string name,string league,CancellationToken token=default)
+    {
+        var category=CraftGlossary.MarketCategory(name);
+        return FindTargetAsync(category==null?null:new EconomyTarget(category,true,name),league,token);
+    }
+
+    private async Task<EconomyReference?> FindTargetAsync(EconomyTarget? target,string league,CancellationToken token)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
         timeout.CancelAfter(TimeSpan.FromSeconds(25));
-        var target = EconomyTargets.For(item);
         if (target is null || !TradeLeagueOptions.IsValidName(league)) return null;
         await _gate.WaitAsync(token).ConfigureAwait(false);
         try

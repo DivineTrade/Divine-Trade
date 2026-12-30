@@ -8,6 +8,67 @@ internal sealed partial class RegressionSuite
 {
     private void CommunityActivities()
     {
+        Test("Warlord clipboard survives both entry fields, CRLF and trailing whitespace",()=>{
+            var sample=string.Join(" \r\n",new[]{"Sell as is, or craft at your own risk:",
+                "1. Greater Essence of Insulation.","2. Sinistral Necromancy + Ancient Rib.",
+                "3. Reveal with Abyssal Echoes for flat Armour.",
+                "4. Greater Exaltation + Greater Exalted Orb or Perfect Exalted Orb.",
+                "5. Optional: Incurable Hide on a weak mod.","6. Raise quality with Armourer’s Scrap."})+"\r\n\r\n";
+            var starter=CommunityPackText();
+            var draft=new CommunityRuleEditorDraft(starter,starter);
+            var id=draft.AddRule();
+            var row=draft.Rules.Single(r=>(string?)r["id"]==id);
+            row["category"]="crafting-base";
+            foreach(var value in new[]{RuleText.CombineRecipe(sample,""),RuleText.CombineRecipe("",sample)})
+            {
+                row["reason"]=value;
+                ParseRules(draft.ValidatedText());
+                var (intro,steps)=RuleText.Recipe(value,"crafting-base");
+                Equal("",intro);
+                Equal(6,steps.Split('\n').Length);
+                Equal(9,CraftGlossary.Recognize(steps).Count());
+                Equal("Ancient Rib",CraftGlossary.Search("anc rib").First().Name);
+            }
+        });
+        Test("Crafting text limits exclude separators and survive saving",()=>{
+            var starter=CommunityPackText();
+            var draft=new CommunityRuleEditorDraft(starter,starter);
+            var id=draft.AddRule();
+            var row=draft.Rules.Single(r=>(string?)r["id"]==id);
+            row["category"]="crafting-base";
+            var intro=new string('a',400);
+            var steps=new string('x',299)+"\n"+new string('y',300);
+            foreach(var text in new[]{intro,""})
+            {
+                var stored=RuleText.CombineRecipe(text,steps);
+                row["reason"]=stored;
+                ParseRules(draft.ValidatedText());
+                Equal((text,steps),RuleText.Recipe(stored,"crafting-base"));
+            }
+            row["reason"]=RuleText.CombineRecipe(intro+"x",steps);
+            Equal(true,draft.EditorError()?.Contains("400")==true);
+            row["reason"]=RuleText.CombineRecipe(intro,steps+"x");
+            Equal(true,draft.EditorError()?.Contains("600")==true);
+        });
+        Test("Crafting autocomplete, apostrophes, aliases and longest match",()=>{
+            var split=RuleText.Recipe("Sell as is, or craft at your own risk: | 1. Ancient Rib | 2. Reveal.","crafting-base");
+            Equal("",split.Intro);
+            Equal("1. Ancient Rib\n2. Reveal.",split.Steps);
+            Equal(("Reason","Step one\nStep two"),RuleText.Recipe(RuleText.CombineRecipe("Reason","Step one\nStep two"),"crafting-base"));
+            Equal("Greater Iron Rune",CraftGlossary.Search("iron greater").First().Name);
+            Equal("Ancient Rib|Omen of Abyssal Echoes|Xoph's Catalyst|Greater Iron Rune|Warlord Cuirass",
+                string.Join("|",CraftGlossary.Recognize("Ancient Rib + Abyssal Echoes, Xoph’s Catalyst, Greater Iron Rune, Warlord Cuirass.").Select(x=>x.Term.Name)));
+            Equal(0,CraftGlossary.Recognize("Ancient Ribbons").Count());
+        });
+        Test("Crafting steps survive editor save and pack validation",()=>{
+            var starter=CommunityPackText();
+            var draft=new CommunityRuleEditorDraft(starter,starter);
+            var id=draft.AddRule();
+            var reason=RuleText.StoreLines("Sell as is.\r\n1. Ancient Rib\r\n2. Reveal.");
+            draft.Rules.Single(r=>(string?)r["id"]==id)["reason"]=reason;
+            var saved=JsonNode.Parse(draft.ValidatedText())!["rules"]!.AsArray().Single(r=>(string?)r!["id"]==id)!;
+            Equal("Sell as is.\n1. Ancient Rib\n2. Reveal.",RuleText.EditorLines((string)saved["reason"]!));
+        });
         Test("Update feed rejects tampering, foreign keys, paths and bad packages",()=>{
             using var k=System.Security.Cryptography.ECDsa.Create(System.Security.Cryptography.ECCurve.NamedCurves.nistP256);
             using var other=System.Security.Cryptography.ECDsa.Create();

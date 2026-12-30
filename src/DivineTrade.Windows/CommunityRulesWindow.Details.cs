@@ -158,14 +158,48 @@ internal sealed partial class CommunityRulesWindow : Window
         }
         else
         {
-            var explanation=TextField(reason,400,s=>{rule["reason"]=s;Changed();},true);
-            explanation.ToolTip="Wiki link syntax: [Astramentis](https://www.poe2wiki.net/wiki/Astramentis)";
-            explanation.MinHeight=94;
-            explanation.TextAlignment=TextAlignment.Left;
-            explanation.VerticalContentAlignment=VerticalAlignment.Top;
-            explanation.AcceptsReturn=true;
-            explanation.HorizontalContentAlignment=HorizontalAlignment.Stretch;
-            details.Children.Add(Labeled("Why is it valuable?",explanation));
+            var (intro,steps)=RuleText.Recipe(reason,String(rule["category"]));
+            var explanation=TextField(intro,RuleText.ExplanationLimit,_=>{},true);
+            var recipe=TextField(steps,RuleText.RecipeLimit,_=>{},true);
+            bool crafting=String(rule["category"])=="crafting-base";
+            void Update(object sender,TextChangedEventArgs e)
+            {
+                rule["reason"]=RuleText.CombineRecipe(explanation.Text,recipe.Text);
+                Changed();
+            }
+            void Field(TextBox box,string title)
+            {
+                box.ToolTip="Type / to find items. Enter or Tab inserts a match. Esc closes the list.";
+                box.MinHeight=94;
+                box.MaxHeight=230;
+                box.VerticalScrollBarVisibility=ScrollBarVisibility.Auto;
+                box.TextAlignment=TextAlignment.Left;
+                box.VerticalContentAlignment=VerticalAlignment.Top;
+                box.AcceptsReturn=true;
+                box.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+                // Allow a full multiline paste even when WPF expands LF to CRLF.
+                // The draft validator applies the limit after normalizing line breaks.
+                int limit=box.MaxLength;
+                box.MaxLength=2*limit;
+                CraftCompletion.Attach(box);
+                var field=Labeled(title,box);
+                var count=Label("",11,"PopupMuted");
+                count.HorizontalAlignment=HorizontalAlignment.Right;
+                void Count()
+                {
+                    int used=box.Text.ReplaceLineEndings("\n").Length;
+                    count.Text=$"{used} / {limit}";
+                    count.Foreground=ItemPresentation.Ink(used>=limit?"Warning":"PopupMuted");
+                }
+                Count();
+                box.TextChanged+=(_,_)=>Count();
+                box.TextChanged+=Update;
+                field.Children.Add(count);
+                details.Children.Add(field);
+            }
+            Field(explanation,"Why is it valuable?  ·  / items");
+            if(crafting)Field(recipe,"Crafting recipe (optional)  ·  One step per line");
+
         }
         var ruleSound=new CheckBox
         {

@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup>
     <EmbeddedResource Include="../../data/trade-stats.en.json" LogicalName="DivineTrade.Core.OfficialTradeStats" WithCulture="false" />
+    <EmbeddedResource Include="../../data/crafting-materials.en.json" LogicalName="crafting-materials.json" WithCulture="false" />
     <EmbeddedResource Include="../../data/trade-stat-overrides.json" LogicalName="DivineTrade.Core.TradeStatOverrides" />
     <EmbeddedResource Include="../../data/creators.json" LogicalName="creators.json" />
     <EmbeddedResource Include="../../data/highlight-categories.json" LogicalName="highlight-categories.json" />

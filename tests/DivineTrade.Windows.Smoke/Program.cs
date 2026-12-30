@@ -16,11 +16,39 @@ internal static class Program
         InspectorSettings.UseIsolatedProfile(profile);
         try
         {
-            // The smoke executable hosts WPF, but DivineTrade owns the application
-            // pack URIs. Set this before WPF resolves its first resource.
-            Application.ResourceAssembly = typeof(App).Assembly;
+            // Resource URIs explicitly name DivineTrade, so the smoke host
+            // can keep its own WPF ResourceAssembly.
             var app=new App();
             app.InitializeComponent();
+            var recipe=new TextBlock();
+            RuleLinks.Render(recipe,"Sell as is | 1. Ancient Rib | 2. Abyssal Echoes");
+            Check(recipe.Inlines.OfType<System.Windows.Documents.LineBreak>().Count()==2 &&
+                recipe.Inlines.OfType<System.Windows.Documents.Span>().Count(s=>s.ToolTip!=null)==2,"Missing crafting instructions or hover text.");
+            foreach(var label in recipe.Inlines.OfType<System.Windows.Documents.Span>())
+                Check(label.Foreground is SolidColorBrush ink && ink.Color==Color.FromRgb(245,223,182) &&
+                    label.Inlines.OfType<System.Windows.Documents.Run>().Single().TextDecorations.Any(d=>d.Pen?.DashStyle==DashStyles.Dot),
+                    "Expected beige dotted item labels.");
+            foreach(var term in CraftGlossary.Search("").Where(t=>t.Icon!=null))
+            {
+                var panel=(DockPanel)CraftingItems.Suggestion(term).Content;
+                Check(panel.Children[0] is System.Windows.Controls.Image {Source: System.Windows.Media.Imaging.BitmapSource {PixelWidth: >0}},
+                    "Missing crafting artwork for "+term.Name);
+            }
+            var card=new StackPanel();
+            var example=new HighlightMatch("craft","Warlord Cuirass","",[])
+                {Category="crafting-base",Reason="Sell as is, or craft at your own risk: | 1. Greater Essence of Insulation. | 2. Sinistral Necromancy + Ancient Rib."};
+            RuleCopy.Text(card,example,preview:true);
+            var steps=card.Children.OfType<Expander>().Single();
+            Check(steps.IsExpanded && ((StackPanel)steps.Content).Children.OfType<DockPanel>().Count()==2,"Preview should show two aligned steps.");
+            card.Children.Clear();
+            RuleCopy.Text(card,example);
+            Check(!card.Children.OfType<Expander>().Single().IsExpanded,"Overlay recipe should start collapsed.");
+            foreach (var filename in new[]{"DivineTrade.png","DivineTrade.ico","VaalGamba.png","OrbOfChance.png"})
+            {
+                var uri=new Uri("pack://application:,,,/DivineTrade;component/Assets/"+filename);
+                using var stream=Application.GetResourceStream(uri)?.Stream;
+                Check(stream is {Length:>0},"Missing application resource: "+filename);
+            }
             foreach (var category in HighlightCategories.All.Values)
             {
                 var art = CategoryVisual.Artwork(category);

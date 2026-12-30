@@ -335,6 +335,8 @@ public sealed class CommunityRuleEditorDraft
             if(string.IsNullOrEmpty(title))return "Untitled rule · Enter a rule name.";
             if(title!=(string?)rule["title"])return title+" · Remove spaces around the name.";
             if(string.IsNullOrWhiteSpace((string?)rule["reason"]))return title+" · Add an explanation.";
+            if(RuleText.LengthError((string)rule["reason"]!, (string?)rule["category"]??"") is {} problem)
+                return title+" · "+problem;
             if(rule["when"] is not JsonObject when || when["all"] is JsonArray {Count:0})
                 return title+" · Add at least one match condition.";
             try

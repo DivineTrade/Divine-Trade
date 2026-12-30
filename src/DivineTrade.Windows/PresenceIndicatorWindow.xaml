@@ -7,6 +7,6 @@
         ShowActivated="False" ShowInTaskbar="False" Topmost="True"
         WindowStartupLocation="Manual" Focusable="False" IsHitTestVisible="False"
         UseLayoutRounding="True">
-  <Image Source="Assets/DivineTrade.png" Stretch="Uniform"
+  <Image Source="/DivineTrade;component/Assets/DivineTrade.png" Stretch="Uniform"
          RenderOptions.BitmapScalingMode="HighQuality" IsHitTestVisible="False"/>
 </Window>

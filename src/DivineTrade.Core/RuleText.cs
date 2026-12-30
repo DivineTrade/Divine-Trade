@@ -6,6 +6,48 @@ namespace DivineTrade.Core;
 
 public static class RuleText
 {
+    public const int ExplanationLimit=400;
+    public const int RecipeLimit=600;
+    // The single-line representation expands each newline to " | ".
+    public const int StoredReasonLimit=3*(ExplanationLimit+RecipeLimit)+4;
+    public static string? LengthError(string reason,string category)
+    {
+        var (intro,steps)=Recipe(reason,category);
+        if(intro.Length>ExplanationLimit)return $"Explanation exceeds {ExplanationLimit} characters.";
+        if(steps.Length>RecipeLimit)return $"Crafting recipe exceeds {RecipeLimit} characters.";
+        return null;
+    }
+
+    // Keep schema 2 explanations single-line for older clients.
+    public static string EditorLines(string reason)=>reason.Replace(" | ","\n");
+    public static string StoreLines(string text)=>string.Join(" | ",
+        text.ReplaceLineEndings("\n").Replace('\t',' ').Split('\n',StringSplitOptions.TrimEntries|StringSplitOptions.RemoveEmptyEntries));
+
+    public static (string Intro,string Steps) Recipe(string reason,string category)
+    {
+        var text=EditorLines(reason).ReplaceLineEndings("\n").Trim();
+        if(category!="crafting-base")return (text,"");
+        if(text.StartsWith("|| ",StringComparison.Ordinal))return ("",text[3..]);
+        var parts=text.Split(" || ",2);
+        if(parts.Length==2)return (parts[0],parts[1]);
+        var first=Regex.Match(text,@"(?m)^\s*1[.)]\s+");
+        if(!first.Success)return (text,"");
+        var intro=text[..first.Index].Trim();
+        if(intro is "Sell as is, or craft at your own risk:" or "Sell as is, or try the following craft." or
+            "Sell as is, or if you want to craft the item you may want to try:")intro="";
+        return (intro,text[first.Index..].Trim());
+    }
+    public static string CombineRecipe(string intro,string steps)
+    {
+        var pasted=Recipe(steps,"crafting-base");
+        if(pasted.Intro.Length==0 && pasted.Steps.Length>0)steps=pasted.Steps;
+        var a=StoreLines(intro.Trim());
+        var b=StoreLines(steps.Trim());
+        if(b.Length==0)return a;
+        if(a.Length==0)return Regex.IsMatch(b,@"^1[.)]\s+")?b:"|| "+b;
+        return a+" || "+b;
+    }
+
     public static (string Reason,string Context,string Credit) HighlightCopy(HighlightMatch match)
     {
         var category=HighlightCategories.Find(match.Category);

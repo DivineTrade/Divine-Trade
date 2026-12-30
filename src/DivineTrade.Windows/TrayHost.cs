@@ -29,7 +29,7 @@ internal sealed class TrayHost : IDisposable
         _menu.Items.Add("Exit", null, (_, _) => exit());
         _menu.Items.Add(MainWindow.VersionLabel).Enabled = false;
         _iconStream = System.Windows.Application.GetResourceStream(
-            new Uri("pack://application:,,,/Assets/DivineTrade.ico", UriKind.Absolute))?.Stream
+            new Uri("pack://application:,,,/DivineTrade;component/Assets/DivineTrade.ico", UriKind.Absolute))?.Stream
             ?? throw new InvalidOperationException("DivineTrade icon resource missing.");
         _brandIcon = new Icon(_iconStream, Forms.SystemInformation.SmallIconSize);
         _icon = new Forms.NotifyIcon { Icon = _brandIcon, Text = $"DivineTrade {typeof(TrayHost).Assembly.GetName().Version?.ToString(3)} · PoE 2 inspector", ContextMenuStrip = _menu };

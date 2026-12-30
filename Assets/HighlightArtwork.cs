@@ -20,7 +20,7 @@ internal static class HighlightArtwork
     internal static readonly Geometry Slab=Shape("M17,7 L73,4 86,16 83,46 78,51 83,57 79,91 28,96 13,83 17,68 12,62 Z");
     internal static readonly Geometry Inlay=Shape("M24,15 L70,12 78,21 72,83 30,88 21,79 Z M50,21 L67,49 47,76 31,49 Z M50,33 L57,49 47,62 41,49 Z");
     internal static readonly Lazy<ImageSource> Orb=new(()=>Freeze(new System.Windows.Media.Imaging.BitmapImage(
-        new Uri("pack://application:,,,/Assets/OrbOfChance.png"))));
+        new Uri("pack://application:,,,/DivineTrade;component/Assets/OrbOfChance.png"))));
     internal static ImageSource ChanceOrbBadge()=>Orb.Value;
     internal const int BadgeSize=26;
     internal const double MaxBurstSize=146;
@@ -31,7 +31,7 @@ internal static class HighlightArtwork
     private sealed class Clip(string name)
     {
         private static BitmapImage Load(string path)=>Freeze(new BitmapImage(
-            new Uri("pack://application:,,,/Assets/"+path+".png")));
+            new Uri("pack://application:,,,/DivineTrade;component/Assets/"+path+".png")));
         internal readonly Lazy<ImageSource> Badge=new(()=>Load(name+"Badge"));
         internal readonly Lazy<BitmapSource[]> Frames=new(()=>
         {
@@ -103,6 +103,6 @@ internal static class HighlightArtwork
 
     // A single, local image for the badge, rule preview and live inspection.
     internal static readonly Lazy<ImageSource> VaalBadge=new(()=>Freeze(new System.Windows.Media.Imaging.BitmapImage(
-        new Uri("pack://application:,,,/Assets/VaalGamba.png"))));
+        new Uri("pack://application:,,,/DivineTrade;component/Assets/VaalGamba.png"))));
 
 }

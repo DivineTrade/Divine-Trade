@@ -133,7 +133,8 @@ internal sealed class CommunityRulePack
                 playAnimation = animation.GetBoolean();
             }
             if (on && review == "candidate") throw Error(id,"candidate must be disabled.");
-            var reason = Text(r.GetProperty("reason"),400,id+" reason");
+            var reason = Text(r.GetProperty("reason"),RuleText.StoredReasonLimit,id+" reason");
+            if(RuleText.LengthError(reason,category) is {} problem)throw Error(id,problem);
             string? hint = r.TryGetProperty("hint",out var hintValue) ? Text(hintValue,800,id+" hint") : null;
             Text(r.GetProperty("reviewNotes"),1000,id+" reviewNotes");
             var evidence = Array(r.GetProperty("evidence"),review=="personal"?0:1,16,id+" evidence")

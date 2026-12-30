@@ -1,0 +1,4095 @@
+[
+ {
+  "Name": "Blacksmith's Whetstone",
+  "Group": "Currency",
+  "Effect": "Increases quality on martial weapons.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyweaponquality"
+ },
+ {
+  "Name": "Arcanist's Etcher",
+  "Group": "Currency",
+  "Effect": "Improves the quality of caster weapons.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyweaponmagicquality"
+ },
+ {
+  "Name": "Scroll of Wisdom",
+  "Group": "Currency",
+  "Effect": "Identifies an item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyidentification"
+ },
+ {
+  "Name": "Chaos Orb",
+  "Group": "Currency",
+  "Effect": "Replaces one random rare-item modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollrare"
+ },
+ {
+  "Name": "Greater Chaos Orb",
+  "Group": "Currency",
+  "Effect": "Replaces one random rare-item modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollrare"
+ },
+ {
+  "Name": "Perfect Chaos Orb",
+  "Group": "Currency",
+  "Effect": "Replaces one random rare-item modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollrare"
+ },
+ {
+  "Name": "Armourer's Scrap",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "currencyarmourquality"
+ },
+ {
+  "Name": "Mirror of Kalandra",
+  "Group": "Currency",
+  "Effect": "Creates a mirrored duplicate.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyduplicate"
+ },
+ {
+  "Name": "Hinekora's Lock",
+  "Group": "Currency",
+  "Effect": "Previews the next currency outcome until the item changes.",
+  "MarketCategory": "Currency",
+  "Icon": "hinekoraslock"
+ },
+ {
+  "Name": "Orb of Alchemy",
+  "Group": "Currency",
+  "Effect": "Makes a normal or magic item rare with four modifiers.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetorare"
+ },
+ {
+  "Name": "Orb of Chance",
+  "Group": "Currency",
+  "Effect": "Attempts to make a normal base unique. Failure destroys it.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetounique"
+ },
+ {
+  "Name": "Orb of Transmutation",
+  "Group": "Currency",
+  "Effect": "Makes a normal item magic with one modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetomagic"
+ },
+ {
+  "Name": "Greater Orb of Transmutation",
+  "Group": "Currency",
+  "Effect": "Makes a normal item magic with one modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetomagic"
+ },
+ {
+  "Name": "Perfect Orb of Transmutation",
+  "Group": "Currency",
+  "Effect": "Makes a normal item magic with one modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetomagic"
+ },
+ {
+  "Name": "Exalted Orb",
+  "Group": "Currency",
+  "Effect": "Adds one random modifier to a rare item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtorare"
+ },
+ {
+  "Name": "Greater Exalted Orb",
+  "Group": "Currency",
+  "Effect": "Adds one random modifier to a rare item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtorare"
+ },
+ {
+  "Name": "Perfect Exalted Orb",
+  "Group": "Currency",
+  "Effect": "Adds one random modifier to a rare item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtorare"
+ },
+ {
+  "Name": "Regal Orb",
+  "Group": "Currency",
+  "Effect": "Adds a modifier and upgrades magic to rare.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgrademagictorare"
+ },
+ {
+  "Name": "Greater Regal Orb",
+  "Group": "Currency",
+  "Effect": "Adds a modifier and upgrades magic to rare.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgrademagictorare"
+ },
+ {
+  "Name": "Perfect Regal Orb",
+  "Group": "Currency",
+  "Effect": "Adds a modifier and upgrades magic to rare.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgrademagictorare"
+ },
+ {
+  "Name": "Orb of Augmentation",
+  "Group": "Currency",
+  "Effect": "Adds a modifier to a magic item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtomagic"
+ },
+ {
+  "Name": "Greater Orb of Augmentation",
+  "Group": "Currency",
+  "Effect": "Adds a modifier to a magic item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtomagic"
+ },
+ {
+  "Name": "Perfect Orb of Augmentation",
+  "Group": "Currency",
+  "Effect": "Adds a modifier to a magic item.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddmodtomagic"
+ },
+ {
+  "Name": "Glassblower's Bauble",
+  "Group": "Currency",
+  "Effect": "Improves flask quality.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyflaskquality"
+ },
+ {
+  "Name": "Gemcutter's Prism",
+  "Group": "Currency",
+  "Effect": "Improves gem quality.",
+  "MarketCategory": "Currency",
+  "Icon": "currencygemquality"
+ },
+ {
+  "Name": "Lesser Jeweller's Orb",
+  "Group": "Currency",
+  "Effect": "Sets support sockets on a skill gem to 3.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollsocketnumbers01"
+ },
+ {
+  "Name": "Greater Jeweller's Orb",
+  "Group": "Currency",
+  "Effect": "Sets support sockets on a skill gem to 4.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollsocketnumbers02"
+ },
+ {
+  "Name": "Perfect Jeweller's Orb",
+  "Group": "Currency",
+  "Effect": "Sets support sockets on a skill gem to 5.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyrerollsocketnumbers03"
+ },
+ {
+  "Name": "Artificer's Orb",
+  "Group": "Currency",
+  "Effect": "Adds an augment socket to eligible equipment.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddequipmentsocket"
+ },
+ {
+  "Name": "Divine Orb",
+  "Group": "Currency",
+  "Effect": "Rerolls numeric values within the existing modifier ranges.",
+  "MarketCategory": "Currency",
+  "Icon": "currencymodvalues"
+ },
+ {
+  "Name": "Transmutation Shard",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetomagicshard"
+ },
+ {
+  "Name": "Chance Shard",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgradetouniqueshard"
+ },
+ {
+  "Name": "Vaal Orb",
+  "Group": "Currency",
+  "Effect": "Corrupts the item with an unpredictable outcome.",
+  "MarketCategory": "Currency",
+  "Icon": "currencyvaal"
+ },
+ {
+  "Name": "Architect's Orb",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursiongreatervaalorb"
+ },
+ {
+  "Name": "Crystallised Corruption",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncrystallisedcorruption"
+ },
+ {
+  "Name": "Core Destabiliser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncoredestabliser"
+ },
+ {
+  "Name": "Ancient Infuser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursionancientinfusion"
+ },
+ {
+  "Name": "Vaal Cultivation Orb",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursionhistoricvaalorb"
+ },
+ {
+  "Name": "Yaomac's Orb of Sacrifice",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncorruptionorb1"
+ },
+ {
+  "Name": "Kopec's Orb of Sacrifice",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncorruptionorb2"
+ },
+ {
+  "Name": "Kamasa's Orb of Sacrifice",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncorruptionorb3"
+ },
+ {
+  "Name": "Yugul's Orb of Sacrifice",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursioncorruptionorb4"
+ },
+ {
+  "Name": "Vaal Armourer's Infuser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "vaakarmourersscrap"
+ },
+ {
+  "Name": "Vaal Blacksmith's Infuser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "vaalblacksmithswhetstone"
+ },
+ {
+  "Name": "Vaal Arcanist's Infuser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "vaalarcanistsetcher"
+ },
+ {
+  "Name": "Vaal Catalysing Infuser",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "vaalcatalyst"
+ },
+ {
+  "Name": "Orb of Extraction",
+  "Group": "Currency",
+  "Effect": "Destroys the equipment and recovers augments that are not socket-bound.",
+  "MarketCategory": "Currency",
+  "Icon": "incursionsocketableextractorcurrency"
+ },
+ {
+  "Name": "Bloodbound Essence",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "bloodboundessence"
+ },
+ {
+  "Name": "Orb of Annulment",
+  "Group": "Currency",
+  "Effect": "Removes one random modifier.",
+  "MarketCategory": "Currency",
+  "Icon": "annullorb"
+ },
+ {
+  "Name": "Fracturing Orb",
+  "Group": "Currency",
+  "Effect": "Locks a random eligible modifier in place.",
+  "MarketCategory": "Currency",
+  "Icon": "fracturingorb"
+ },
+ {
+  "Name": "Regal Shard",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "currencyupgrademagictorareshard"
+ },
+ {
+  "Name": "Artificer's Shard",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "currencyaddequipmentsocketshard"
+ },
+ {
+  "Name": "Diluted Liquid Ire",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · (12—18)% ↑ Armour\nSapphire prefix · (12—18)% ↑ max ES\nEmerald prefix · (12—18)% ↑ Evasion Rating",
+  "MarketCategory": "Delirium",
+  "Icon": "diluteddistilledire"
+ },
+ {
+  "Name": "Diluted Liquid Guilt",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · (8—12)% ↑ Fire Damage\nSapphire prefix · (8—12)% ↑ Cold Damage\nEmerald prefix · (8—12)% ↑ Lightning Damage",
+  "MarketCategory": "Delirium",
+  "Icon": "diluteddistilledguilt"
+ },
+ {
+  "Name": "Diluted Liquid Greed",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · (8—12)% ↑ Global Physical Damage\nSapphire prefix · (8—12)% ↑ Chaos Damage\nEmerald prefix · (8—12)% ↑ Elemental Damage",
+  "MarketCategory": "Delirium",
+  "Icon": "diluteddistilledgreed"
+ },
+ {
+  "Name": "Liquid Paranoia",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · (8—12)% ↑ Attack Damage\nSapphire suffix · (2—4)% ↑ Cast Speed\nEmerald suffix · (2—4)% ↑ Attack Speed",
+  "MarketCategory": "Delirium",
+  "Icon": "distilledparanoia"
+ },
+ {
+  "Name": "Liquid Envy",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · (4—6)% of Skill Mana Costs Converted to Life Costs\nSapphire prefix · (8—12)% ↑ Spell Damage\nEmerald suffix · (3—5)% ↑ Cooldown Recovery Rate",
+  "MarketCategory": "Delirium",
+  "Icon": "distilledenvy"
+ },
+ {
+  "Name": "Liquid Disgust",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · (6—9)% ↑ Life Regeneration rate\nSapphire suffix · (1—2)% Mana on kill\nEmerald suffix · (1—2)% Life on kill",
+  "MarketCategory": "Delirium",
+  "Icon": "distilleddisgust"
+ },
+ {
+  "Name": "Liquid Despair",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Gain 1 Rage on Melee Hit\nSapphire suffix · (6—9)% ↑ Skill Effect Duration\nEmerald prefix · (8—12)% ↑ Magnitude of Ailments you inflict",
+  "MarketCategory": "Delirium",
+  "Icon": "distilleddespair"
+ },
+ {
+  "Name": "Concentrated Liquid Fear",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · (12—18)% ↑ Critical Damage Bonus\nSapphire suffix · (12—18)% ↑ Critical Damage Bonus\nEmerald suffix · (12—18)% ↑ Critical Damage Bonus",
+  "MarketCategory": "Delirium",
+  "Icon": "concentrateddistilledfear"
+ },
+ {
+  "Name": "Concentrated Liquid Suffering",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · +(1—2) to Maximum Rage\nSapphire prefix · (4—6)% ↑ Area of Effect\nEmerald suffix · (1—2)% ↑ Movement Speed",
+  "MarketCategory": "Delirium",
+  "Icon": "concentrateddistilledsuffering"
+ },
+ {
+  "Name": "Concentrated Liquid Isolation",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · +1% to Maximum Fire Resistance\nSapphire suffix · +1% to Maximum Cold Resistance\nEmerald suffix · +1% to Maximum Lightning Resistance",
+  "MarketCategory": "Delirium",
+  "Icon": "concentrateddistilledisolation"
+ },
+ {
+  "Name": "Ancient Diluted Liquid Ire",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Small nodes · (2—3)% ↑ Armour\nSapphire prefix · Small nodes · (2—3)% ↑ max ES\nEmerald prefix · Small nodes · (2—3)% ↑ Evasion Rating",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdiluteddistilledire"
+ },
+ {
+  "Name": "Ancient Diluted Liquid Guilt",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Small nodes · (1—2)% ↑ Fire Damage\nSapphire prefix · Small nodes · (1—2)% ↑ Cold Damage\nEmerald prefix · Small nodes · (1—2)% ↑ Lightning Damage",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdiluteddistilledguilt"
+ },
+ {
+  "Name": "Ancient Diluted Liquid Greed",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Small nodes · (1—2)% ↑ Global Physical Damage\nSapphire prefix · Small nodes · (1—2)% ↑ Chaos Damage\nEmerald prefix · Small nodes · (1—2)% ↑ Elemental Damage",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdiluteddistilledgreed"
+ },
+ {
+  "Name": "Ancient Liquid Paranoia",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Small nodes · (1—2)% ↑ Attack Damage\nSapphire suffix · Notable nodes · (1—2)% ↑ Cast Speed\nEmerald suffix · Notable nodes · (1—2)% ↑ Attack Speed",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdistilledparanoia"
+ },
+ {
+  "Name": "Ancient Liquid Envy",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Notable nodes · (2—3)% of Skill Mana Costs Converted to Life Costs\nSapphire prefix · Small nodes · (1—2)% ↑ Spell Damage\nEmerald suffix · Notable nodes · (1—3)% ↑ Cooldown Recovery Rate",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdistilledenvy"
+ },
+ {
+  "Name": "Ancient Liquid Disgust",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Notable nodes · (3—5)% ↑ Life Regeneration rate\nSapphire suffix · Notable nodes · 1% Mana on kill\nEmerald suffix · Notable nodes · 1% Life on kill",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdistilleddisgust"
+ },
+ {
+  "Name": "Ancient Liquid Despair",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Notable nodes · Gain 1 Rage on Melee Hit\nSapphire suffix · Notable nodes · (3—5)% ↑ Skill Effect Duration\nEmerald prefix · Notable nodes · (4—6)% ↑ Magnitude of Ailments you inflict",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostdistilleddespair"
+ },
+ {
+  "Name": "Ancient Concentrated Liquid Fear",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Notable nodes · (6—9)% ↑ Critical Damage Bonus\nSapphire suffix · Notable nodes · (6—9)% ↑ Critical Damage Bonus\nEmerald suffix · Notable nodes · (6—9)% ↑ Critical Damage Bonus",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostconcentrateddistilledfear"
+ },
+ {
+  "Name": "Ancient Concentrated Liquid Suffering",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Notable nodes · +1 to Maximum Rage\nSapphire prefix · Notable nodes · (2—3)% ↑ Area of Effect\nEmerald suffix · Notable nodes · 1% ↑ Movement Speed",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostconcentrateddistilledsuffering"
+ },
+ {
+  "Name": "Ancient Concentrated Liquid Isolation",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Increases and Reductions to\nSapphire prefix · Increases and Reductions to\nEmerald prefix · Increases and Reductions to",
+  "MarketCategory": "Delirium",
+  "Icon": "timelostconcentrateddistilledisolation"
+ },
+ {
+  "Name": "Potent Liquid Melancholy",
+  "Group": "Delirium",
+  "Effect": "",
+  "MarketCategory": "Delirium",
+  "Icon": "uniquehumansemotion"
+ },
+ {
+  "Name": "Potent Liquid Ferocity",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · (40—60)% ↑ Effect of Suffixes\nRuby suffix · (40—60)% ↑ Effect of Prefixes\nSapphire prefix · (40—60)% ↑ Effect of Suffixes\nSapphire suffix · (40—60)% ↑ Effect of Prefixes\nEmerald prefix · (40—60)% ↑ Effect of Suffixes\nEmerald suffix · (40—60)% ↑ Effect of Prefixes",
+  "MarketCategory": "Delirium",
+  "Icon": "uniqueconstructsemotion"
+ },
+ {
+  "Name": "Potent Liquid Contempt",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · +1 Suffix Modifier allowed\nRuby suffix · +1 Prefix Modifier allowed\nSapphire prefix · +1 Suffix Modifier allowed\nSapphire suffix · +1 Prefix Modifier allowed\nEmerald prefix · +1 Suffix Modifier allowed\nEmerald suffix · +1 Prefix Modifier allowed",
+  "MarketCategory": "Delirium",
+  "Icon": "uniquebeastemotion"
+ },
+ {
+  "Name": "Ancient Potent Liquid Melancholy",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · Upgrades Radius to Large\nSapphire prefix · Upgrades Radius to Large\nEmerald prefix · Upgrades Radius to Large",
+  "MarketCategory": "Delirium",
+  "Icon": "timelessuniquehumansemotion"
+ },
+ {
+  "Name": "Ancient Potent Liquid Ferocity",
+  "Group": "Delirium",
+  "Effect": "Ruby suffix · Notable nodes · +(5—7)% to Fire Resistance\nSapphire suffix · Notable nodes · +(5—7)% to Cold Resistance\nEmerald suffix · Notable nodes · +(5—7)% to Lightning Resistance",
+  "MarketCategory": "Delirium",
+  "Icon": "timlessuniqueconstructsemotion"
+ },
+ {
+  "Name": "Ancient Potent Liquid Contempt",
+  "Group": "Delirium",
+  "Effect": "Ruby prefix · +1 Suffix Modifier allowed\nRuby suffix · +1 Prefix Modifier allowed\nSapphire prefix · +1 Suffix Modifier allowed\nSapphire suffix · +1 Prefix Modifier allowed\nEmerald prefix · +1 Suffix Modifier allowed\nEmerald suffix · +1 Prefix Modifier allowed",
+  "MarketCategory": "Delirium",
+  "Icon": "timelessuniquebeastemotion"
+ },
+ {
+  "Name": "Gnawed Jawbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare weapons. Item level 64 or lower.",
+  "MarketCategory": "Abyss",
+  "Icon": "gnawedjawbone"
+ },
+ {
+  "Name": "Preserved Jawbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare weapons.",
+  "MarketCategory": "Abyss",
+  "Icon": "preservedjawbone"
+ },
+ {
+  "Name": "Ancient Jawbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare weapons. Minimum modifier level 40.",
+  "MarketCategory": "Abyss",
+  "Icon": "ancientjawbone"
+ },
+ {
+  "Name": "Gnawed Rib",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare armour. Item level 64 or lower.",
+  "MarketCategory": "Abyss",
+  "Icon": "gnawedribs"
+ },
+ {
+  "Name": "Preserved Rib",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare armour.",
+  "MarketCategory": "Abyss",
+  "Icon": "preservedribs"
+ },
+ {
+  "Name": "Ancient Rib",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare armour. Minimum modifier level 40.",
+  "MarketCategory": "Abyss",
+  "Icon": "ancientribs"
+ },
+ {
+  "Name": "Gnawed Collarbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare jewellery. Item level 64 or lower.",
+  "MarketCategory": "Abyss",
+  "Icon": "gnawedclavicle"
+ },
+ {
+  "Name": "Preserved Collarbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare jewellery.",
+  "MarketCategory": "Abyss",
+  "Icon": "preservedcalvicle"
+ },
+ {
+  "Name": "Ancient Collarbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare jewellery. Minimum modifier level 40.",
+  "MarketCategory": "Abyss",
+  "Icon": "ancientclavicle"
+ },
+ {
+  "Name": "Preserved Cranium",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare jewels.",
+  "MarketCategory": "Abyss",
+  "Icon": "preservedcranium"
+ },
+ {
+  "Name": "Preserved Vertebrae",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare waystones.",
+  "Icon": "db-preservedspine"
+ },
+ {
+  "Name": "Altered Collarbone",
+  "Group": "Abyss",
+  "Effect": "Desecrates rare jewellery. May roll otherworldly modifiers.",
+  "MarketCategory": "Abyss",
+  "Icon": "breachdesecration"
+ },
+ {
+  "Name": "Verisium",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "refinedverisium"
+ },
+ {
+  "Name": "Exceptional Verisium",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "perfectverisium"
+ },
+ {
+  "Name": "Medved's Crest of the Circle",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "uhtredcrest"
+ },
+ {
+  "Name": "Vorana's Crest of the Scythe",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "voranacrest"
+ },
+ {
+  "Name": "Uhtred's Crest of the Chalice",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "medvedcrest"
+ },
+ {
+  "Name": "Olroth's Crest of the Sun",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "olrothcrest"
+ },
+ {
+  "Name": "Runic Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "scrapverisium"
+ },
+ {
+  "Name": "Adaptive Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "chippedverisium"
+ },
+ {
+  "Name": "Protective Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "impureverisium"
+ },
+ {
+  "Name": "Expansive Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "standardverisium"
+ },
+ {
+  "Name": "Swift Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "pureverisium"
+ },
+ {
+  "Name": "Cyclonic Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "imbuedverisium"
+ },
+ {
+  "Name": "Prismatic Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "sovereignverisium"
+ },
+ {
+  "Name": "Mystic Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "celestialverisium"
+ },
+ {
+  "Name": "Sovereign Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "alloy1"
+ },
+ {
+  "Name": "Celestial Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "alloy4"
+ },
+ {
+  "Name": "Transcendent Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "alloy5"
+ },
+ {
+  "Name": "The Runebinder's Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "alloy2"
+ },
+ {
+  "Name": "The Runefather's Alloy",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "alloy3"
+ },
+ {
+  "Name": "Venerable Starlit Ore",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "verisiumore_starlit_2x3"
+ },
+ {
+  "Name": "Revered Starlit Ore",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "verisiumore_starlit_2x4_armour"
+ },
+ {
+  "Name": "Veridical Starlit Ore",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "verisiumore_starlit_1x1"
+ },
+ {
+  "Name": "Warding Starlit Ore",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "verisiumore_starlit_2x4_weapon"
+ },
+ {
+  "Name": "Starlit Ore",
+  "Group": "Currency",
+  "Effect": "",
+  "Icon": "db-verisiumore_starlit_2x2"
+ },
+ {
+  "Name": "Blazing Flux",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "arcanefluxfire"
+ },
+ {
+  "Name": "Chilling Flux",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "arcanefluxcold"
+ },
+ {
+  "Name": "Crackling Flux",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "arcanefluxlightning"
+ },
+ {
+  "Name": "Void Flux",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "arcaneflux"
+ },
+ {
+  "Name": "Liquid Verisium",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Verisium",
+  "Icon": "liquidmetalverisium"
+ },
+ {
+  "Name": "Perfect Flux",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrencypowerful"
+ },
+ {
+  "Name": "Cryptic Key",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "strongboxskeletonkey"
+ },
+ {
+  "Name": "Crimson Iron",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "crimsoniron"
+ },
+ {
+  "Name": "Sanguine Iron",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "refinedcrimsoniron"
+ },
+ {
+  "Name": "Sovereign Iron",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "perfectcrimsoniron"
+ },
+ {
+  "Name": "Sanguar Resin",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "sanguarresin"
+ },
+ {
+  "Name": "Scarlet Hide",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "scarlethide"
+ },
+ {
+  "Name": "Incurable Hide",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "refinedscarlethide"
+ },
+ {
+  "Name": "Undying Hide",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "perfectscarlethide"
+ },
+ {
+  "Name": "Sanguar Thread",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "sanguarthread"
+ },
+ {
+  "Name": "Vermilion Gold",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "vermiliongold"
+ },
+ {
+  "Name": "Auric Gold",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "refinedvermiliongold"
+ },
+ {
+  "Name": "Eternal Gold",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "perfectvermiliongold"
+ },
+ {
+  "Name": "Raw Bloodstone",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "rawbloodstone"
+ },
+ {
+  "Name": "Bloodvial of Komaki",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "karuibossbloodvial"
+ },
+ {
+  "Name": "Bloodvial of Eldra",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "ezomytebossbloodvial"
+ },
+ {
+  "Name": "Bloodvial of Rithva",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "marakethbossbloodvial"
+ },
+ {
+  "Name": "Bloodvial of Sevira",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "vampirebossbloodvial1"
+ },
+ {
+  "Name": "Mark of Silas",
+  "Group": "Currency",
+  "Effect": "",
+  "Icon": "db-bloodmooncurrencyitem"
+ },
+ {
+  "Name": "Lesser Essence of the Body",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour or Belt  ·  +(30—39) max Life\nJewellery  ·  +(20—29) max Life",
+  "MarketCategory": "Essences",
+  "Icon": "lifeessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of the Mind",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBelt, Boots, Gloves, Helmet or Jewellery  ·  +(25—34) max Mana",
+  "MarketCategory": "Essences",
+  "Icon": "manaessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Enhancement",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour  ·  (27—42)% ↑ local defences",
+  "MarketCategory": "Essences",
+  "Icon": "defencesessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Abrasion",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(4—6)–(7—11) phys. damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(5—8)–(9—14) phys. damage",
+  "MarketCategory": "Essences",
+  "Icon": "physicalessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Flames",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(4—6)–(7—10) Fire Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(5—9)–(9—15) Fire Damage",
+  "MarketCategory": "Essences",
+  "Icon": "fireessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Ice",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(3—5)–(6—9) Cold Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(5—8)–(8—13) Cold Damage",
+  "MarketCategory": "Essences",
+  "Icon": "coldessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Electricity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +1–(13—19) Lightning Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(1—2)–(17—25) Lightning Damage",
+  "MarketCategory": "Essences",
+  "Icon": "lightningessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Ruin",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(4—7)% Chaos res.",
+  "MarketCategory": "Essences",
+  "Icon": "chaosessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Battle",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon  ·  +(61—84) Accuracy Rating",
+  "MarketCategory": "Essences",
+  "Icon": "attackessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Sorcery",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nWand  ·  (24—26)% more Spell Damage\nFocus  ·  (13—15)% more Spell Damage\nStaff  ·  (38—43)% more Spell Damage",
+  "MarketCategory": "Essences",
+  "Icon": "casteressencelesser"
+ },
+ {
+  "Name": "Lesser Essence of Haste",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMelee Weapon  ·  (11—13)% ↑ Attack Speed\nRanged Weapon  ·  (8—10)% ↑ Attack Speed",
+  "MarketCategory": "Essences",
+  "Icon": "speedessencelesser"
+ },
+ {
+  "Name": "Lesser Essence of the Infinite",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nEquipment  ·  +(9—12) Strength, Dexterity or Intelligence",
+  "MarketCategory": "Essences",
+  "Icon": "attributeessencelesser"
+ },
+ {
+  "Name": "Essence of the Body",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBelt, Body Armour, Helmet or Shield  ·  +(100—119) max Life\nAmulet, Boots, Gloves or Ring  ·  +(80—99) max Life",
+  "MarketCategory": "Essences",
+  "Icon": "lifeessence"
+ },
+ {
+  "Name": "Essence of the Mind",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBelt, Boots, Gloves or Helmet  ·  +(65—79) max Mana\nJewellery  ·  +(80—89) max Mana",
+  "MarketCategory": "Essences",
+  "Icon": "manaessence"
+ },
+ {
+  "Name": "Essence of Enhancement",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour  ·  (56—67)% ↑ local defences",
+  "MarketCategory": "Essences",
+  "Icon": "defencesessence"
+ },
+ {
+  "Name": "Essence of Abrasion",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(10—15)–(18—26) phys. damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(13—20)–(23—34) phys. damage",
+  "MarketCategory": "Essences",
+  "Icon": "physicalessence"
+ },
+ {
+  "Name": "Essence of Flames",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(20—24)–(32—37) Fire Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(27—34)–(41—52) Fire Damage",
+  "MarketCategory": "Essences",
+  "Icon": "fireessence"
+ },
+ {
+  "Name": "Essence of Ice",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(17—20)–(26—32) Cold Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(23—28)–(35—43) Cold Damage",
+  "MarketCategory": "Essences",
+  "Icon": "coldessence"
+ },
+ {
+  "Name": "Essence of Electricity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(1—3)–(55—60) Lightning Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(1—4)–(73—81) Lightning Damage",
+  "MarketCategory": "Essences",
+  "Icon": "lightningessence"
+ },
+ {
+  "Name": "Essence of Ruin",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(8—11)% Chaos res.",
+  "MarketCategory": "Essences",
+  "Icon": "chaosessence"
+ },
+ {
+  "Name": "Essence of Battle",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon  ·  +(124—167) Accuracy Rating",
+  "MarketCategory": "Essences",
+  "Icon": "attackessence"
+ },
+ {
+  "Name": "Essence of Sorcery",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nWand  ·  (32—36)% more Spell Damage\nFocus  ·  (16—17)% more Spell Damage\nStaff  ·  (51—57)% more Spell Damage",
+  "MarketCategory": "Essences",
+  "Icon": "casteressence"
+ },
+ {
+  "Name": "Essence of Haste",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMelee Weapon  ·  (17—19)% ↑ Attack Speed\nRanged Weapon  ·  (11—13)% ↑ Attack Speed",
+  "MarketCategory": "Essences",
+  "Icon": "speedessence"
+ },
+ {
+  "Name": "Essence of the Infinite",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nEquipment  ·  +(17—20) Strength, Dexterity or Intelligence",
+  "MarketCategory": "Essences",
+  "Icon": "attributeessence"
+ },
+ {
+  "Name": "Greater Essence of the Body",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBelt, Body Armour, Helmet or Shield  ·  +(120—139) max Life\nAmulet, Boots or Gloves  ·  +(100—119) max Life",
+  "MarketCategory": "Essences",
+  "Icon": "greaterlifeessence"
+ },
+ {
+  "Name": "Greater Essence of the Mind",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBelt, Boots, Gloves or Helmet  ·  +(80—89) max Mana\nJewellery  ·  +(90—104) max Mana",
+  "MarketCategory": "Essences",
+  "Icon": "greatermanaessence"
+ },
+ {
+  "Name": "Greater Essence of Enhancement",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour  ·  (68—79)% ↑ local defences",
+  "MarketCategory": "Essences",
+  "Icon": "greaterdefencesessence"
+ },
+ {
+  "Name": "Greater Essence of Abrasion",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(16—24)–(28—42) phys. damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(21—32)–(36—54) phys. damage",
+  "MarketCategory": "Essences",
+  "Icon": "greaterphysicalessence"
+ },
+ {
+  "Name": "Greater Essence of Flames",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(35—44)–(56—71) Fire Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(51—64)–(77—98) Fire Damage",
+  "MarketCategory": "Essences",
+  "Icon": "greaterfireessence"
+ },
+ {
+  "Name": "Greater Essence of Ice",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(31—38)–(47—59) Cold Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(42—53)–(64—81) Cold Damage",
+  "MarketCategory": "Essences",
+  "Icon": "greatercoldessence"
+ },
+ {
+  "Name": "Greater Essence of Electricity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nOne Handed Melee Weapon or Bow  ·  +(1—6)–(85—107) Lightning Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +(1—8)–(117—149) Lightning Damage",
+  "MarketCategory": "Essences",
+  "Icon": "greaterlightningessence"
+ },
+ {
+  "Name": "Greater Essence of Ruin",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(16—19)% Chaos res.",
+  "MarketCategory": "Essences",
+  "Icon": "greaterchaosessence"
+ },
+ {
+  "Name": "Greater Essence of Battle",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon, Gloves or Quiver  ·  +(237—346) Accuracy Rating",
+  "MarketCategory": "Essences",
+  "Icon": "greaterattackessence"
+ },
+ {
+  "Name": "Greater Essence of Sorcery",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nWand  ·  (42—46)% more Spell Damage\nFocus  ·  (18—19)% more Spell Damage\nStaff  ·  (67—76)% more Spell Damage",
+  "MarketCategory": "Essences",
+  "Icon": "greatercasteressence"
+ },
+ {
+  "Name": "Greater Essence of Haste",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMelee Weapon  ·  (23—25)% ↑ Attack Speed\nRanged Weapon  ·  (14—16)% ↑ Attack Speed",
+  "MarketCategory": "Essences",
+  "Icon": "greaterspeedessence"
+ },
+ {
+  "Name": "Greater Essence of the Infinite",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nEquipment  ·  +(25—27) Strength, Dexterity or Intelligence",
+  "MarketCategory": "Essences",
+  "Icon": "greaterattributeessence"
+ },
+ {
+  "Name": "Perfect Essence of the Body",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nBody Armour  ·  (8—10)% ↑ maximum Life",
+  "MarketCategory": "Essences",
+  "Icon": "lifeessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of the Mind",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nRing  ·  (4—6)% ↑ maximum Mana",
+  "MarketCategory": "Essences",
+  "Icon": "manaessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Enhancement",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nAmulet  ·  (20—30)% ↑ global defences",
+  "MarketCategory": "Essences",
+  "Icon": "defencesessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Abrasion",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nOne Handed Melee Weapon or Bow  ·  (15—20)% extra phys. damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  (25—33)% extra phys. damage",
+  "MarketCategory": "Essences",
+  "Icon": "physicalessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Flames",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nOne Handed Melee Weapon or Bow  ·  (15—20)% extra Fire Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  (25—33)% extra Fire Damage",
+  "MarketCategory": "Essences",
+  "Icon": "fireessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Ice",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nOne Handed Melee Weapon or Bow  ·  (15—20)% extra Cold Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  (25—33)% extra Cold Damage",
+  "MarketCategory": "Essences",
+  "Icon": "coldessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Electricity",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nOne Handed Melee Weapon or Bow  ·  (15—20)% extra Lightning Damage\nTwo Handed Melee Weapon, Trap or Crossbow  ·  (25—33)% extra Lightning Damage",
+  "MarketCategory": "Essences",
+  "Icon": "lightningessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Ruin",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nBody Armour  ·  (10—15)% of phys. damage from Hits taken as Chaos Damage",
+  "MarketCategory": "Essences",
+  "Icon": "chaosessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Battle",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nOne Handed Melee Weapon or Bow  ·  +2 Level of all Attack Skills\nTwo Handed Melee Weapon, Trap or Crossbow  ·  +3 Level of all Attack Skills",
+  "MarketCategory": "Essences",
+  "Icon": "attackessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Sorcery",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nWand  ·  +2 Level of all Spell Skills\nStaff  ·  +3 Level of all Spell Skills",
+  "MarketCategory": "Essences",
+  "Icon": "casteressenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of Haste",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nMartial Weapon  ·  (20—25)% chance gain Onslaught on Killing Hits with this Weapon",
+  "MarketCategory": "Essences",
+  "Icon": "speedessenceperfect"
+ },
+ {
+  "Name": "Perfect Essence of the Infinite",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nAmulet  ·  (7—10)% ↑ Strength, Dexterity or Intelligence",
+  "MarketCategory": "Essences",
+  "Icon": "attributeessenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Seeking",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon  ·  (17—26)% ↑ Critical Hit Chance\nFocus or Wand  ·  (34—39)% ↑ Critical Hit Chance for Spells\nStaff  ·  (50—59)% ↑ Critical Hit Chance for Spells",
+  "MarketCategory": "Essences",
+  "Icon": "criticalessencelesser"
+ },
+ {
+  "Name": "Essence of Seeking",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon  ·  (27—36)% ↑ Critical Hit Chance\nFocus or Wand  ·  (40—46)% ↑ Critical Hit Chance for Spells\nStaff  ·  (60—69)% ↑ Critical Hit Chance for Spells",
+  "MarketCategory": "Essences",
+  "Icon": "criticalessence"
+ },
+ {
+  "Name": "Greater Essence of Seeking",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nMartial Weapon  ·  (37—46)% ↑ Critical Hit Chance\nFocus or Wand  ·  (47—53)% ↑ Critical Hit Chance for Spells\nStaff  ·  (70—79)% ↑ Critical Hit Chance for Spells",
+  "MarketCategory": "Essences",
+  "Icon": "greatercriticalessence"
+ },
+ {
+  "Name": "Perfect Essence of Seeking",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "criticalessenceperfect"
+ },
+ {
+  "Name": "Essence of Hysteria",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nHelmet  ·  +1 Level of all Minion Skills\nBody Armour  ·  (64—97)–(98—145) Physical Thorns damage\nGloves  ·  (25—29)% ↑ Critical Damage Bonus\nBoots  ·  30% ↑ Movement Speed",
+  "MarketCategory": "Essences",
+  "Icon": "corruptedessencehysteria"
+ },
+ {
+  "Name": "Essence of Delirium",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "corruptedessencedelirium"
+ },
+ {
+  "Name": "Essence of Horror",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nGloves or Boots  ·  60% ↑ effect of Socketed Augment Items",
+  "MarketCategory": "Essences",
+  "Icon": "corruptedessencehorror"
+ },
+ {
+  "Name": "Essence of Insanity",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "corruptedessenceinsanity"
+ },
+ {
+  "Name": "Essence of the Abyss",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "abyssalessence"
+ },
+ {
+  "Name": "Essence of the Breach",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nJewellery  ·  +20% Maximum Quality",
+  "MarketCategory": "Essences",
+  "Icon": "breachessence"
+ },
+ {
+  "Name": "Essence of the Sanguar",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "sanguaressence"
+ },
+ {
+  "Name": "Lesser Essence of Insulation",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(11—15)% Fire res.",
+  "MarketCategory": "Essences",
+  "Icon": "fireresistanceessencelesser"
+ },
+ {
+  "Name": "Essence of Insulation",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(21—25)% Fire res.",
+  "MarketCategory": "Essences",
+  "Icon": "fireresistanceessence"
+ },
+ {
+  "Name": "Greater Essence of Insulation",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(31—35)% Fire res.",
+  "MarketCategory": "Essences",
+  "Icon": "greaterfireresistanceessence"
+ },
+ {
+  "Name": "Perfect Essence of Insulation",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "fireresistanceessenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Thawing",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(11—15)% Cold res.",
+  "MarketCategory": "Essences",
+  "Icon": "coldresistanceessencelesser"
+ },
+ {
+  "Name": "Essence of Thawing",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(21—25)% Cold res.",
+  "MarketCategory": "Essences",
+  "Icon": "coldresistanceessence"
+ },
+ {
+  "Name": "Greater Essence of Thawing",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(31—35)% Cold res.",
+  "MarketCategory": "Essences",
+  "Icon": "greatercoldresistanceessence"
+ },
+ {
+  "Name": "Perfect Essence of Thawing",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "coldresistanceessenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Grounding",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(11—15)% Lightning res.",
+  "MarketCategory": "Essences",
+  "Icon": "lightningresistanceessencelesser"
+ },
+ {
+  "Name": "Essence of Grounding",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(21—25)% Lightning res.",
+  "MarketCategory": "Essences",
+  "Icon": "lightningresistanceessence"
+ },
+ {
+  "Name": "Greater Essence of Grounding",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nArmour, Belt or Jewellery  ·  +(31—35)% Lightning res.",
+  "MarketCategory": "Essences",
+  "Icon": "greaterlightningresistanceessence"
+ },
+ {
+  "Name": "Perfect Essence of Grounding",
+  "Group": "Essence",
+  "Effect": "",
+  "MarketCategory": "Essences",
+  "Icon": "lightningresistanceessenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Alacrity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nFocus or Wand  ·  (13—15)% ↑ Cast Speed\nStaff  ·  (19—23)% ↑ Cast Speed",
+  "MarketCategory": "Essences",
+  "Icon": "speedcasteressencelesser"
+ },
+ {
+  "Name": "Essence of Alacrity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nFocus or Wand  ·  (16—18)% ↑ Cast Speed\nStaff  ·  (24—28)% ↑ Cast Speed",
+  "MarketCategory": "Essences",
+  "Icon": "speedcasteressence"
+ },
+ {
+  "Name": "Greater Essence of Alacrity",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nFocus or Wand  ·  (22—24)% ↑ Cast Speed\nStaff  ·  (34—37)% ↑ Cast Speed",
+  "MarketCategory": "Essences",
+  "Icon": "greaterspeedcasteressence"
+ },
+ {
+  "Name": "Perfect Essence of Alacrity",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nFocus or Wand  ·  (18—20)% ↑ Mana Cost Efficiency\nStaff  ·  (28—32)% ↑ Mana Cost Efficiency",
+  "MarketCategory": "Essences",
+  "Icon": "speedcasteressenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Opulence",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBoots, Gloves, Helmet or Jewellery  ·  (6—10)% ↑ Rarity of Items found",
+  "MarketCategory": "Essences",
+  "Icon": "rarityresistanceessencelesser"
+ },
+ {
+  "Name": "Essence of Opulence",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBoots, Gloves, Helmet or Jewellery  ·  (11—14)% ↑ Rarity of Items found",
+  "MarketCategory": "Essences",
+  "Icon": "rarityresistanceessence"
+ },
+ {
+  "Name": "Greater Essence of Opulence",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nBoots, Gloves, Helmet or Jewellery  ·  (15—18)% ↑ Rarity of Items found",
+  "MarketCategory": "Essences",
+  "Icon": "greaterrarityresistanceessence"
+ },
+ {
+  "Name": "Perfect Essence of Opulence",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nGloves  ·  (10—15)% ↑ Quantity of Gold Dropped by Slain Enemies",
+  "MarketCategory": "Essences",
+  "Icon": "rarityresistanceessenceperfect"
+ },
+ {
+  "Name": "Lesser Essence of Command",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nSceptre  ·  Allies in your Presence deal (35—44)% ↑ Damage",
+  "MarketCategory": "Essences",
+  "Icon": "allyessencelesser"
+ },
+ {
+  "Name": "Essence of Command",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nSceptre  ·  Allies in your Presence deal (55—64)% ↑ Damage",
+  "MarketCategory": "Essences",
+  "Icon": "allyessence"
+ },
+ {
+  "Name": "Greater Essence of Command",
+  "Group": "Essence",
+  "Effect": "Magic → Rare · guaranteed modifier\\nSceptre  ·  Allies in your Presence deal (75—89)% ↑ Damage",
+  "MarketCategory": "Essences",
+  "Icon": "greaterallyessence"
+ },
+ {
+  "Name": "Perfect Essence of Command",
+  "Group": "Essence",
+  "Effect": "Rare · replaces a random modifier\\nSceptre  ·  Aura Skills have (15—20)% ↑ Magnitudes",
+  "MarketCategory": "Essences",
+  "Icon": "allyessenceperfect"
+ },
+ {
+  "Name": "Breach Splinter",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Breach",
+  "Icon": "breachstonesplinter"
+ },
+ {
+  "Name": "Simulacrum Splinter",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "deliriumsplinter"
+ },
+ {
+  "Name": "Petition Splinter",
+  "Group": "Currency",
+  "Effect": "",
+  "Icon": "db-newritualsplinter"
+ },
+ {
+  "Name": "Runic Splinter",
+  "Group": "Currency",
+  "Effect": "",
+  "Icon": "db-expeditionsplinter"
+ },
+ {
+  "Name": "Sanguar Oil",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Forgemarks",
+  "Icon": "sanguaroil"
+ },
+ {
+  "Name": "Flesh Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves Life modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystlife"
+ },
+ {
+  "Name": "Neural Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves Mana modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystmana"
+ },
+ {
+  "Name": "Carapace Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves defence modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystdefences"
+ },
+ {
+  "Name": "Desert Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +7–11 Fire Damage\nWand or Staff  ·  14% extra Fire Damage\nArmour  ·  +14% Fire res.",
+  "MarketCategory": "Runes",
+  "Icon": "firerune"
+ },
+ {
+  "Name": "Glacial Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +6–10 Cold Damage\nWand or Staff  ·  14% extra Cold Damage\nArmour  ·  +14% Cold res.",
+  "MarketCategory": "Runes",
+  "Icon": "coldrune"
+ },
+ {
+  "Name": "Storm Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +1–20 Lightning Damage\nWand or Staff  ·  14% extra Lightning Damage\nArmour  ·  +14% Lightning res.",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrune"
+ },
+ {
+  "Name": "Iron Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  16% ↑ phys. damage\nWand or Staff  ·  40% ↑ Spell Damage\nArmour  ·  16% ↑ local defences",
+  "MarketCategory": "Runes",
+  "Icon": "enhancerune"
+ },
+ {
+  "Name": "Body Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 6% of phys. damage as Life\nWand or Staff  ·  +45 max ES\nArmour  ·  +60 max Life",
+  "MarketCategory": "Runes",
+  "Icon": "liferune"
+ },
+ {
+  "Name": "Mind Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 6% of phys. damage as Mana\nWand or Staff  ·  +60 max Mana\nArmour  ·  +30 max Mana",
+  "MarketCategory": "Runes",
+  "Icon": "manarune"
+ },
+ {
+  "Name": "Rebirth Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  25 Life per enemy killed\nWand or Staff  ·  8% ↑ ES Recharge Rate",
+  "MarketCategory": "Runes",
+  "Icon": "liferecoveryrune"
+ },
+ {
+  "Name": "Inspiration Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  20 Mana per enemy killed\nWand or Staff  ·  25% ↑ Mana Regeneration Rate\nArmour  ·  15% ↑ Mana Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "manarecoveryrune"
+ },
+ {
+  "Name": "Stone Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Causes 30% ↑ Stun Buildup\nWand or Staff  ·  Add 12% of maximum ES your Stun Threshold\nArmour  ·  +80 Stun and Ailment Threshold",
+  "MarketCategory": "Runes",
+  "Icon": "stunrune"
+ },
+ {
+  "Name": "Vision Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +90 Accuracy Rating\nWand or Staff  ·  20% ↑ Critical Hit Chance for Spells\nArmour  ·  12% ↑ Life and Mana Recovery from Flasks",
+  "Icon": "db-accuracyrune"
+ },
+ {
+  "Name": "Lesser Desert Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +4–6 Fire Damage\nWand or Staff  ·  12% extra Fire Damage\nArmour  ·  +10% Fire res.",
+  "MarketCategory": "Runes",
+  "Icon": "firerunetier1"
+ },
+ {
+  "Name": "Lesser Glacial Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +3–5 Cold Damage\nWand or Staff  ·  12% extra Cold Damage\nArmour  ·  +10% Cold res.",
+  "MarketCategory": "Runes",
+  "Icon": "coldrunetier1"
+ },
+ {
+  "Name": "Lesser Storm Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +1–10 Lightning Damage\nWand or Staff  ·  12% extra Lightning Damage\nArmour  ·  +10% Lightning res.",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunetier1"
+ },
+ {
+  "Name": "Lesser Iron Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  14% ↑ phys. damage\nWand or Staff  ·  25% ↑ Spell Damage\nArmour  ·  14% ↑ local defences",
+  "MarketCategory": "Runes",
+  "Icon": "enhancerunetier1"
+ },
+ {
+  "Name": "Lesser Body Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 5% of phys. damage as Life\nWand or Staff  ·  +30 max ES\nArmour  ·  +30 max Life",
+  "MarketCategory": "Runes",
+  "Icon": "liferunetier1"
+ },
+ {
+  "Name": "Lesser Mind Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 5% of phys. damage as Mana\nWand or Staff  ·  +45 max Mana\nArmour  ·  +20 max Mana",
+  "MarketCategory": "Runes",
+  "Icon": "manarunetier1"
+ },
+ {
+  "Name": "Lesser Rebirth Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  15 Life per enemy killed\nWand or Staff  ·  6% ↑ ES Recharge Rate",
+  "MarketCategory": "Runes",
+  "Icon": "liferecoveryrunetier1"
+ },
+ {
+  "Name": "Lesser Inspiration Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  10 Mana per enemy killed\nWand or Staff  ·  20% ↑ Mana Regeneration Rate\nArmour  ·  12% ↑ Mana Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "manarecoveryrunetier1"
+ },
+ {
+  "Name": "Lesser Stone Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Causes 20% ↑ Stun Buildup\nWand or Staff  ·  Add 10% of maximum ES your Stun Threshold\nArmour  ·  +50 Stun and Ailment Threshold",
+  "MarketCategory": "Runes",
+  "Icon": "stunrunetier1"
+ },
+ {
+  "Name": "Lesser Vision Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +60 Accuracy Rating\nWand or Staff  ·  16% ↑ Critical Hit Chance for Spells\nArmour  ·  8% ↑ Life and Mana Recovery from Flasks",
+  "Icon": "db-accuracyrunetier1"
+ },
+ {
+  "Name": "Greater Desert Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +13–16 Fire Damage\nWand or Staff  ·  16% extra Fire Damage\nArmour  ·  +18% Fire res.",
+  "MarketCategory": "Runes",
+  "Icon": "firerunetier2"
+ },
+ {
+  "Name": "Greater Glacial Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +9–15 Cold Damage\nWand or Staff  ·  16% extra Cold Damage\nArmour  ·  +18% Cold res.",
+  "MarketCategory": "Runes",
+  "Icon": "coldrunetier2"
+ },
+ {
+  "Name": "Greater Storm Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +1–30 Lightning Damage\nWand or Staff  ·  16% extra Lightning Damage\nArmour  ·  +18% Lightning res.",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunetier2"
+ },
+ {
+  "Name": "Greater Iron Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  18% ↑ phys. damage\nWand or Staff  ·  50% ↑ Spell Damage\nArmour  ·  18% ↑ local defences",
+  "MarketCategory": "Runes",
+  "Icon": "enhancerunetier2"
+ },
+ {
+  "Name": "Greater Body Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 7% of phys. damage as Life\nWand or Staff  ·  +60 max ES\nArmour  ·  +75 max Life",
+  "MarketCategory": "Runes",
+  "Icon": "liferunetier2"
+ },
+ {
+  "Name": "Greater Mind Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 7% of phys. damage as Mana\nWand or Staff  ·  +75 max Mana\nArmour  ·  +40 max Mana",
+  "MarketCategory": "Runes",
+  "Icon": "manarunetier2"
+ },
+ {
+  "Name": "Greater Rebirth Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  35 Life per enemy killed\nWand or Staff  ·  10% ↑ ES Recharge Rate",
+  "MarketCategory": "Runes",
+  "Icon": "liferecoveryrunetier2"
+ },
+ {
+  "Name": "Greater Inspiration Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  30 Mana per enemy killed\nWand or Staff  ·  30% ↑ Mana Regeneration Rate\nArmour  ·  18% ↑ Mana Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "manarecoveryrunetier2"
+ },
+ {
+  "Name": "Greater Stone Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Causes 40% ↑ Stun Buildup\nWand or Staff  ·  Add 14% of maximum ES your Stun Threshold\nArmour  ·  +110 Stun and Ailment Threshold",
+  "MarketCategory": "Runes",
+  "Icon": "stunrunetier2"
+ },
+ {
+  "Name": "Greater Vision Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +120 Accuracy Rating\nWand or Staff  ·  24% ↑ Critical Hit Chance for Spells\nArmour  ·  16% ↑ Life and Mana Recovery from Flasks",
+  "Icon": "db-accuracyrunetier2"
+ },
+ {
+  "Name": "Perfect Desert Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +17–20 Fire Damage\nWand or Staff  ·  18% extra Fire Damage\nArmour  ·  +22% Fire res.",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunefire"
+ },
+ {
+  "Name": "Perfect Glacial Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +16–20 Cold Damage\nWand or Staff  ·  18% extra Cold Damage\nArmour  ·  +22% Cold res.",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunecold"
+ },
+ {
+  "Name": "Perfect Storm Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +1–40 Lightning Damage\nWand or Staff  ·  18% extra Lightning Damage\nArmour  ·  +22% Lightning res.",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunelightning"
+ },
+ {
+  "Name": "Perfect Iron Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  20% ↑ phys. damage\nWand or Staff  ·  60% ↑ Spell Damage\nArmour  ·  20% ↑ local defences",
+  "MarketCategory": "Runes",
+  "Icon": "perfectruneenhance"
+ },
+ {
+  "Name": "Perfect Body Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 8% of phys. damage as Life\nWand or Staff  ·  +75 max ES\nArmour  ·  +90 max Life",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunelife"
+ },
+ {
+  "Name": "Perfect Mind Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Leeches 8% of phys. damage as Mana\nWand or Staff  ·  +90 max Mana\nArmour  ·  +50 max Mana",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunemana"
+ },
+ {
+  "Name": "Perfect Rebirth Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  45 Life per enemy killed\nWand or Staff  ·  12% ↑ ES Recharge Rate",
+  "MarketCategory": "Runes",
+  "Icon": "perfectruneliferecovery"
+ },
+ {
+  "Name": "Perfect Inspiration Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  40 Mana per enemy killed\nWand or Staff  ·  35% ↑ Mana Regeneration Rate\nArmour  ·  21% ↑ Mana Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunemanarecovery"
+ },
+ {
+  "Name": "Perfect Stone Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Causes 50% ↑ Stun Buildup\nWand or Staff  ·  Add 16% of maximum ES your Stun Threshold\nArmour  ·  +140 Stun and Ailment Threshold",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunestun"
+ },
+ {
+  "Name": "Perfect Vision Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +150 Accuracy Rating\nWand or Staff  ·  28% ↑ Critical Hit Chance for Spells\nArmour  ·  20% ↑ Life and Mana Recovery from Flasks",
+  "Icon": "db-perfectruneaccuracy"
+ },
+ {
+  "Name": "Lesser Robust Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +6 Strength",
+  "MarketCategory": "Runes",
+  "Icon": "strengthrunetier1"
+ },
+ {
+  "Name": "Robust Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +9 Strength",
+  "MarketCategory": "Runes",
+  "Icon": "strengthrune"
+ },
+ {
+  "Name": "Greater Robust Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +12 Strength",
+  "MarketCategory": "Runes",
+  "Icon": "strengthrunetier3"
+ },
+ {
+  "Name": "Perfect Robust Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +15 Strength",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunestrength"
+ },
+ {
+  "Name": "Lesser Adept Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +6 Dexterity",
+  "MarketCategory": "Runes",
+  "Icon": "dexrunetier1"
+ },
+ {
+  "Name": "Adept Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +9 Dexterity",
+  "MarketCategory": "Runes",
+  "Icon": "dexrune"
+ },
+ {
+  "Name": "Greater Adept Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +12 Dexterity",
+  "MarketCategory": "Runes",
+  "Icon": "dexrunetier3"
+ },
+ {
+  "Name": "Perfect Adept Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +15 Dexterity",
+  "MarketCategory": "Runes",
+  "Icon": "perfectrunedexterity"
+ },
+ {
+  "Name": "Lesser Resolve Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +6 Intelligence",
+  "MarketCategory": "Runes",
+  "Icon": "intrunetier1"
+ },
+ {
+  "Name": "Resolve Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +9 Intelligence",
+  "MarketCategory": "Runes",
+  "Icon": "intrune"
+ },
+ {
+  "Name": "Greater Resolve Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +12 Intelligence",
+  "MarketCategory": "Runes",
+  "Icon": "intrunetier3"
+ },
+ {
+  "Name": "Perfect Resolve Rune",
+  "Group": "Rune",
+  "Effect": "All Equipment  ·  +15 Intelligence",
+  "MarketCategory": "Runes",
+  "Icon": "perfectruneintelligence"
+ },
+ {
+  "Name": "Lesser Tempered Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +3–4 phys. damage\nArmour  ·  6–9 Physical Thorns damage",
+  "Icon": "db-phydmgrunetier1"
+ },
+ {
+  "Name": "Tempered Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +6–9 phys. damage\nArmour  ·  14–21 Physical Thorns damage",
+  "Icon": "db-phydmgrune"
+ },
+ {
+  "Name": "Greater Tempered Rune",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +9–12 phys. damage\nArmour  ·  31–52 Physical Thorns damage",
+  "Icon": "db-phydmgrunetier3"
+ },
+ {
+  "Name": "Masterwork Rune",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "upgraderune"
+ },
+ {
+  "Name": "Lesser Ward Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  +15 max Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "addedwardlesser"
+ },
+ {
+  "Name": "Ward Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  +20 max Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "addedwardnormal"
+ },
+ {
+  "Name": "Greater Ward Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  +25 max Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "addedwardgreater"
+ },
+ {
+  "Name": "Perfect Ward Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  +30 max Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "addedwardperfect"
+ },
+ {
+  "Name": "Lesser Charging Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  8% ↑ Runic Ward Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "wardregenerationlesser"
+ },
+ {
+  "Name": "Charging Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  12% ↑ Runic Ward Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "wardregenerationnormal"
+ },
+ {
+  "Name": "Greater Charging Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  16% ↑ Runic Ward Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "wardregenerationgreater"
+ },
+ {
+  "Name": "Perfect Charging Rune",
+  "Group": "Rune",
+  "Effect": "Armour  ·  20% ↑ Runic Ward Regeneration Rate",
+  "MarketCategory": "Runes",
+  "Icon": "wardregenerationperfect"
+ },
+ {
+  "Name": "Runeseeker's Call Runic Fork",
+  "Group": "Rune",
+  "Effect": "",
+  "Icon": "db-runicdiviner"
+ },
+ {
+  "Name": "Greater Rune of Leadership",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Minions 10% of their phys. damage as Extra Lightning Damage\nArmour  ·  Minions take 10% of phys. damage as Lightning Damage",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunespecial1"
+ },
+ {
+  "Name": "Greater Rune of Tithing",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Meta Skills gain 10% ↑ Energy\nArmour  ·  1–100 Lightning Thorns damage",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunespecial2"
+ },
+ {
+  "Name": "Greater Rune of Alacrity",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  8% ↑ Skill Speed\nArmour  ·  Debuffs on you expire 8% faster",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunespecial3"
+ },
+ {
+  "Name": "Greater Rune of Nobility",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Attacks with this Weapon have 10% chance inflict Exposure\nArmour  ·  10% reduced effect of Shock on you",
+  "MarketCategory": "Runes",
+  "Icon": "lightningrunespecial4"
+ },
+ {
+  "Name": "Hedgewitch Assandra's Rune of Wisdom",
+  "Group": "Rune",
+  "Effect": "Wand or Staff  ·  +1 Level of all Spell Skills",
+  "MarketCategory": "Runes",
+  "Icon": "newrune1"
+ },
+ {
+  "Name": "Saqawal's Rune of the Sky",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  5% extra Damage of all Elements\nWand or Staff  ·  7% extra Damage of all Elements",
+  "MarketCategory": "Runes",
+  "Icon": "newrune2"
+ },
+ {
+  "Name": "Fenumus' Rune of Agony",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  13% extra Chaos Damage\nWand or Staff  ·  13% extra Chaos Damage",
+  "MarketCategory": "Runes",
+  "Icon": "newrune3"
+ },
+ {
+  "Name": "Farrul's Rune of Grace",
+  "Group": "Rune",
+  "Effect": "Boots  ·  8% ↑ Deflection Rating while moving",
+  "MarketCategory": "Runes",
+  "Icon": "newrune4"
+ },
+ {
+  "Name": "Farrul's Rune of the Chase",
+  "Group": "Rune",
+  "Effect": "Boots  ·  5% ↑ Movement Speed",
+  "MarketCategory": "Runes",
+  "Icon": "newrune5"
+ },
+ {
+  "Name": "Craiceann's Rune of Warding",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  50% reduced effect of Curses on you",
+  "MarketCategory": "Runes",
+  "Icon": "newrune6"
+ },
+ {
+  "Name": "Saqawal's Rune of Memory",
+  "Group": "Rune",
+  "Effect": "Helmets  ·  2% ↑ Experience gain",
+  "MarketCategory": "Runes",
+  "Icon": "newrune7"
+ },
+ {
+  "Name": "Saqawal's Rune of Erosion",
+  "Group": "Rune",
+  "Effect": "Helmets  ·  25% ↑ Exposure Effect",
+  "MarketCategory": "Runes",
+  "Icon": "newrune8"
+ },
+ {
+  "Name": "Farrul's Rune of the Hunt",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  50% ↑ Attack Damage against Rare or Unique Enemies",
+  "MarketCategory": "Runes",
+  "Icon": "newrune9"
+ },
+ {
+  "Name": "Craiceann's Rune of Recovery",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  30% ↑ ES Recharge Rate",
+  "MarketCategory": "Runes",
+  "Icon": "newrune10"
+ },
+ {
+  "Name": "Courtesan Mannan's Rune of Cruelty",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  20% ↑ Magnitude of Damaging Ailments you inflict",
+  "MarketCategory": "Runes",
+  "Icon": "newrune11"
+ },
+ {
+  "Name": "Thane Grannell's Rune of Mastery",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  30% ↑ Magnitude of Non-Damaging Ailments you inflict",
+  "MarketCategory": "Runes",
+  "Icon": "newrune12"
+ },
+ {
+  "Name": "Fenumus' Rune of Spinning",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  8% ↑ Cast Speed",
+  "MarketCategory": "Runes",
+  "Icon": "newrune13"
+ },
+ {
+  "Name": "Countess Seske's Rune of Archery",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "newrune14"
+ },
+ {
+  "Name": "Thane Girt's Rune of Wildness",
+  "Group": "Rune",
+  "Effect": "Wand or Staff  ·  25% chance for Spell Skills fire 2 additional Projectiles",
+  "MarketCategory": "Runes",
+  "Icon": "newrune15"
+ },
+ {
+  "Name": "Fenumus' Rune of Draining",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  20% ↑ Withered Magnitude",
+  "MarketCategory": "Runes",
+  "Icon": "newrune16"
+ },
+ {
+  "Name": "Thane Myrk's Rune of Summer",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +23–34 Fire Damage Attacks against Ignited Enemies",
+  "MarketCategory": "Runes",
+  "Icon": "newrune17"
+ },
+ {
+  "Name": "Lady Hestra's Rune of Winter",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +19–28 Cold Damage against Chilled Enemies",
+  "MarketCategory": "Runes",
+  "Icon": "newrune18"
+ },
+ {
+  "Name": "Thane Leld's Rune of Spring",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  +1–60 Lightning Damage against Shocked Enemies",
+  "MarketCategory": "Runes",
+  "Icon": "newrune19"
+ },
+ {
+  "Name": "The Greatwolf's Rune of Claws",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  +5–12 phys. damage Attacks",
+  "MarketCategory": "Runes",
+  "Icon": "newrune20"
+ },
+ {
+  "Name": "The Greatwolf's Rune of Willpower",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "newrune21"
+ },
+ {
+  "Name": "Emergent Vigour",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "expeditionreligionancientaugment"
+ },
+ {
+  "Name": "Emergent Possibility",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "expeditionscienceancientaugment"
+ },
+ {
+  "Name": "Emergent Protection",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "expeditionvalorancientaugment"
+ },
+ {
+  "Name": "Emergent Instinct",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "expeditionwarancientaugment"
+ },
+ {
+  "Name": "Warding Rune of Reinforcement",
+  "Group": "Rune",
+  "Effect": "Armour  ·  20% ↑ Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward1"
+ },
+ {
+  "Name": "Warding Rune of Protection",
+  "Group": "Rune",
+  "Effect": "Armour  ·  Every 4 seconds, gain Guard equal 20% of maximum Runic Ward for 2 seconds",
+  "MarketCategory": "Runes",
+  "Icon": "runicward2"
+ },
+ {
+  "Name": "Warding Rune of Disintegration",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  Attacks Break Armour equal 15% of maximum Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward3"
+ },
+ {
+  "Name": "Warding Rune of Desperation",
+  "Group": "Rune",
+  "Effect": "Wand or Staff  ·  Spell damage Penetrates 25% of enemy Elemental res.s while on Low Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward4"
+ },
+ {
+  "Name": "Warding Rune of Symbiosis",
+  "Group": "Rune",
+  "Effect": "Boots  ·  1% ↑ ES Recharge Rate per 30 maximum Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward8"
+ },
+ {
+  "Name": "Warding Rune of Courage",
+  "Group": "Rune",
+  "Effect": "Helmets  ·  25% ↑ Armour and Evasion Rating while on Low Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward9"
+ },
+ {
+  "Name": "Warding Rune of Stability",
+  "Group": "Rune",
+  "Effect": "Shields  ·  +4 Stun Threshold per 10 maximum Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward10"
+ },
+ {
+  "Name": "Warding Rune of Glancing",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  +3 Deflection Rating per 10 maximum Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward13"
+ },
+ {
+  "Name": "Warding Rune of Heart",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  5% of maximum Life as Extra maximum Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward14"
+ },
+ {
+  "Name": "Warding Rune of Nourishment",
+  "Group": "Rune",
+  "Effect": "Armour  ·  15% Life Recovery from Flasks also applies Runic Ward",
+  "MarketCategory": "Runes",
+  "Icon": "runicward15"
+ },
+ {
+  "Name": "Warding Rune of Annihilation",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "runicward16"
+ },
+ {
+  "Name": "Warding Rune of Armature",
+  "Group": "Rune",
+  "Effect": "Martial Weapon  ·  maximum Runic Ward equal 15% of this Weapon's maximum damage",
+  "MarketCategory": "Runes",
+  "Icon": "runicward18"
+ },
+ {
+  "Name": "Warding Rune of Obsession",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "runicward19"
+ },
+ {
+  "Name": "Warding Rune of Equinox",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "runicward20"
+ },
+ {
+  "Name": "Warding Rune of Salvaging",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "runicward21"
+ },
+ {
+  "Name": "Warding Rune of Bodyguards",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "runicward23"
+ },
+ {
+  "Name": "Warding Rune of Hollowing",
+  "Group": "Rune",
+  "Effect": "Caster Weapon  ·  15% of maximum Life as Extra maximum Runic Ward, 15% less maximum Life",
+  "MarketCategory": "Runes",
+  "Icon": "runicward24"
+ },
+ {
+  "Name": "Passion of Aldur",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "elementalconversionrunefire"
+ },
+ {
+  "Name": "Breath of Aldur",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "elementalconversionrunecold"
+ },
+ {
+  "Name": "Ire of Aldur",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "elementalconversionrunelightning"
+ },
+ {
+  "Name": "Betrayal of Aldur",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "elementalconversionrunechaos"
+ },
+ {
+  "Name": "Ancient Rune of Splinters",
+  "Group": "Rune",
+  "Effect": "Bows  ·  Bow Attacks have +50% Surpassing chance fire an additional Projectile",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune1"
+ },
+ {
+  "Name": "Ancient Rune of Dueling",
+  "Group": "Rune",
+  "Effect": "Parrying Shields  ·  30% ↑ Parried Debuff Magnitude",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune2"
+ },
+ {
+  "Name": "Ancient Rune of the Titan",
+  "Group": "Rune",
+  "Effect": "Two Hand Maces  ·  10% Surpassing chance for Slam Skills you use yourself cause an Aftershock",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune3"
+ },
+ {
+  "Name": "Ancient Rune of Shattering",
+  "Group": "Rune",
+  "Effect": "One Hand Maces  ·  40% ↑ effect of Fully Broken Armour",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune4"
+ },
+ {
+  "Name": "Ancient Rune of Prowess",
+  "Group": "Rune",
+  "Effect": "Spears  ·  30% chance when you gain a Charge gain an additional Charge",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune5"
+ },
+ {
+  "Name": "Ancient Rune of Control",
+  "Group": "Rune",
+  "Effect": "Quarterstaves  ·  50% ↑ Immobilisation Buildup",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune6"
+ },
+ {
+  "Name": "Ancient Rune of Discovery",
+  "Group": "Rune",
+  "Effect": "Staves  ·  30% chance create an additional Remnant",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune7"
+ },
+ {
+  "Name": "Ancient Rune of Decay",
+  "Group": "Rune",
+  "Effect": "Wands  ·  25% ↑ Withered Magnitude",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune8"
+ },
+ {
+  "Name": "Ancient Rune of Witchcraft",
+  "Group": "Rune",
+  "Effect": "Foci  ·  40% ↑ Area of Effect of Curses",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune9"
+ },
+ {
+  "Name": "Ancient Rune of the Horde",
+  "Group": "Rune",
+  "Effect": "Sceptres  ·  Minions have 8% ↑ Attack and Cast Speed",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune10"
+ },
+ {
+  "Name": "Ancient Rune of Animosity",
+  "Group": "Rune",
+  "Effect": "Talismans  ·  2 Druidic Prowess when you Heavy Stun a Rare or Unique Enemy",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune11"
+ },
+ {
+  "Name": "Ancient Rune of Detonation",
+  "Group": "Rune",
+  "Effect": "Crossbows  ·  Grenades have 10% chance activate a second time",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune12"
+ },
+ {
+  "Name": "Ancient Rune of Retaliation",
+  "Group": "Rune",
+  "Effect": "Shields  ·  8% ↑ Attack Speed if you have Blocked Recently",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune13"
+ },
+ {
+  "Name": "Rune of Vitality",
+  "Group": "Rune",
+  "Effect": "Weapon  ·  +80 max Life\nShields  ·  Recover 15 Life when you Block",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune1"
+ },
+ {
+  "Name": "Rune of the Hunt",
+  "Group": "Rune",
+  "Effect": "Boots  ·  8% ↑ Movement Speed while Sprinting\nSceptres  ·  Companions deal 30% ↑ Damage",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune2"
+ },
+ {
+  "Name": "Rune of Liberation",
+  "Group": "Rune",
+  "Effect": "Weapon  ·  +1 Charm Slots\nBoots  ·  +0.3 metres Dodge Roll distance",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune3"
+ },
+ {
+  "Name": "Rune of Culmination",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  50% chance build an additional Combo on Hit",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune4"
+ },
+ {
+  "Name": "Rune of Renown",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  50% ↑ Glory generation",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune5"
+ },
+ {
+  "Name": "Rune of Accumulation",
+  "Group": "Rune",
+  "Effect": "Gloves  ·  3 Life per Enemy Hit with Attacks, Gain 1 Mana per Enemy Hit with Attacks",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune6"
+ },
+ {
+  "Name": "Rune of Foundations",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  +30 Armour, +30 Evasion Rating, +10 max ES",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune7"
+ },
+ {
+  "Name": "Rune of the Prism",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  -10% all Maximum Elemental res.s, +20% all Elemental res.s",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune8"
+ },
+ {
+  "Name": "Rune of the Blossom",
+  "Group": "Rune",
+  "Effect": "Body Armours  ·  +50 Spirit, -1 Spirit per 2 Levels",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune9"
+ },
+ {
+  "Name": "Rune of Consistency",
+  "Group": "Rune",
+  "Effect": "Helmets  ·  200% ↑ Critical Hit Chance, You have no Critical Damage Bonus\nCaster Weapon  ·  50% ↑ Spell Damage while your Companion is in your Presence",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune10"
+ },
+ {
+  "Name": "Rune of Reach",
+  "Group": "Rune",
+  "Effect": "Helmets  ·  Remnants you create have 15% ↑ effect",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune11"
+ },
+ {
+  "Name": "Rune of Vital Flame",
+  "Group": "Rune",
+  "Effect": "One Hand Mace, Two Hand Mace or Talisman  ·  +13–16 Fire Damage, 15% of Skill Mana Costs Converted Life Costs",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune12"
+ },
+ {
+  "Name": "Rune of Confrontation",
+  "Group": "Rune",
+  "Effect": "Quarterstaff or Spear  ·  4 Rage on Melee Hit, -10 Maximum Rage",
+  "MarketCategory": "Runes",
+  "Icon": "earlymythicrune13"
+ },
+ {
+  "Name": "Ancient Rune of Extraction",
+  "Group": "Rune",
+  "Effect": "Daggers  ·  30% Surpassing chance extract an additional Impale",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune1"
+ },
+ {
+  "Name": "Ancient Rune of Blades",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune2"
+ },
+ {
+  "Name": "Ancient Rune of Mechanism",
+  "Group": "Rune",
+  "Effect": "Traps  ·  Traps have 15% Surpassing Chance Rearm",
+  "MarketCategory": "Runes",
+  "Icon": "endgamerune3"
+ },
+ {
+  "Name": "Serle's Triumph",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprune2"
+ },
+ {
+  "Name": "Cadigan's Epiphany",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprune3"
+ },
+ {
+  "Name": "Astrid's Creativity",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprune1"
+ },
+ {
+  "Name": "Uhtred's Sidereus",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunetime"
+ },
+ {
+  "Name": "Kolr's Hunt",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunedex"
+ },
+ {
+  "Name": "Vorana's Carnage",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunephysical"
+ },
+ {
+  "Name": "Thrud's Might",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunefire"
+ },
+ {
+  "Name": "Medved's Tending",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunecold"
+ },
+ {
+  "Name": "Katla's Gloom",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarprunechaos"
+ },
+ {
+  "Name": "Aldur's Legacy",
+  "Group": "Rune",
+  "Effect": "",
+  "MarketCategory": "Runes",
+  "Icon": "gamewarpruneunique"
+ },
+ {
+  "Name": "Hayoxi's Soul Core of Heatproofing",
+  "Group": "SoulCore",
+  "Effect": "Helmets  ·  +40% of Armour also applies Cold Damage",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoreice"
+ },
+ {
+  "Name": "Zalatl's Soul Core of Insulation",
+  "Group": "SoulCore",
+  "Effect": "Boots  ·  +40% of Armour also applies Lightning Damage",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorelightning"
+ },
+ {
+  "Name": "Topotante's Soul Core of Dampening",
+  "Group": "SoulCore",
+  "Effect": "Gloves  ·  +40% of Armour also applies Fire Damage",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorefire"
+ },
+ {
+  "Name": "Atmohua's Soul Core of Retreat",
+  "Group": "SoulCore",
+  "Effect": "Body Armours  ·  40% ↑ ES from Equipped Focus\nFoci  ·  30% ↑ ES from Equipped Body Armour",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoreenergyshield"
+ },
+ {
+  "Name": "Quipolatl's Soul Core of Flow",
+  "Group": "SoulCore",
+  "Effect": "Helmets  ·  8% ↑ Skill Effect Duration, 8% ↑ Cooldown Recovery Rate",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoretimecooldown"
+ },
+ {
+  "Name": "Tzamoto's Soul Core of Ferocity",
+  "Group": "SoulCore",
+  "Effect": "Helmets  ·  +4 Maximum Rage",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorerage"
+ },
+ {
+  "Name": "Uromoti's Soul Core of Attenuation",
+  "Group": "SoulCore",
+  "Effect": "Boots  ·  20% ↑ Curse Duration, 20% ↑ Poison Duration",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorecurses2"
+ },
+ {
+  "Name": "Opiloti's Soul Core of Assault",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  50% chance when you gain a Frenzy Charge gain an additional Frenzy Charge\nWand or Staff  ·  50% chance when you gain a Frenzy Charge gain an additional Frenzy Charge",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorefrenzycharge"
+ },
+ {
+  "Name": "Guatelitzi's Soul Core of Endurance",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  50% chance when you gain an Endurance Charge gain an additional Endurance Charge\nWand or Staff  ·  50% chance when you gain an Endurance Charge gain an additional Endurance Charge",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoreendurancecharge"
+ },
+ {
+  "Name": "Xopec's Soul Core of Power",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  50% chance when you gain a Power Charge gain an additional Power Charge\nWand or Staff  ·  50% chance when you gain a Power Charge gain an additional Power Charge",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorepowercharge"
+ },
+ {
+  "Name": "Estazunti's Soul Core of Convalescence",
+  "Group": "SoulCore",
+  "Effect": "Boots  ·  15% ↑ speed of Recoup Effects",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoretimeslow"
+ },
+ {
+  "Name": "Tacati's Soul Core of Affliction",
+  "Group": "SoulCore",
+  "Effect": "Helmets  ·  Enemies you Curse have -5% Chaos res.",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorechaos1"
+ },
+ {
+  "Name": "Cholotl's Soul Core of War",
+  "Group": "SoulCore",
+  "Effect": "Bows  ·  Projectiles have 20% chance Chain an additional time from terrain",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoreprojectile"
+ },
+ {
+  "Name": "Citaqualotl's Soul Core of Foulness",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  +19–29 Chaos damage",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcorechaos2"
+ },
+ {
+  "Name": "Xipocado's Soul Core of Dominion",
+  "Group": "SoulCore",
+  "Effect": "Wand or Staff  ·  Minions deal 40% ↑ Damage with Command Skills\nSceptres  ·  Minions deal 40% ↑ Damage with Command Skills",
+  "MarketCategory": "SoulCores",
+  "Icon": "newsoulcoreminion"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Automation",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Totem Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoretotems"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Malediction",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Curse Skills",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorecurses"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Targeting",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Mark Skills",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoremarks"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Rallying",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Warcry Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorewarcries"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Radiance",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Herald Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoreheralds"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Severing",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Strike Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorestrikes"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Rippling",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Nova Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorenovas"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Quaking",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Slam Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoreslams"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Munitions",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Grenade Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoregrenades"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Snares",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Hazard Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorehazards"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Abundance",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Plant Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcoreplants"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Squalls",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Wind Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorewind"
+ },
+ {
+  "Name": "Jiquani's Soul Core of Thundering",
+  "Group": "SoulCore",
+  "Effect": "Weapon  ·  +1 Level of all Storm Skill Gems",
+  "MarketCategory": "SoulCores",
+  "Icon": "raresoulcorestorms"
+ },
+ {
+  "Name": "Atziri's Soul Core of Devotion",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcorespecialhelmet"
+ },
+ {
+  "Name": "Atziri's Soul Core of Vitality",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcorespecialbodyarmour"
+ },
+ {
+  "Name": "Atziri's Soul Core of Alacrity",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcorespecialgloves"
+ },
+ {
+  "Name": "Atziri's Soul Core of Inoculation",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcorespecialboots"
+ },
+ {
+  "Name": "Soul Core of Vizoma",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  +150 Accuracy Rating\nWand or Staff  ·  20% ↑ Critical Hit Chance for Spells",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorevision"
+ },
+ {
+  "Name": "Soul Core of Tacati",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  25% ↑ Magnitude of Poison you inflict\nArmour  ·  +13% Chaos res.",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorechaos"
+ },
+ {
+  "Name": "Soul Core of Opiloti",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  40% ↑ Magnitude of Bleeding you inflict\nHelmets  ·  25% ↑ Pin Duration",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorephysical"
+ },
+ {
+  "Name": "Soul Core of Jiquani",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Recover 5% of maximum Life on Kill\nBody Armours  ·  5% ↑ maximum Life",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorelife"
+ },
+ {
+  "Name": "Soul Core of Zalatl",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Recover 4% of maximum Mana on Kill\nHelmets  ·  5% ↑ maximum Mana",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcoremana"
+ },
+ {
+  "Name": "Soul Core of Citaqualotl",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  40% ↑ Elemental Damage with Attacks\nArmour  ·  +6% all Elemental res.s",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcoreelementalresist"
+ },
+ {
+  "Name": "Soul Core of Puhuarte",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  40% ↑ Ignite Magnitude\nGloves  ·  +2% Maximum Fire res.",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorefire"
+ },
+ {
+  "Name": "Soul Core of Tzamoto",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  60% ↑ Freeze Buildup\nHelmets  ·  +2% Maximum Cold res.",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorecold"
+ },
+ {
+  "Name": "Soul Core of Xopec",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  25% ↑ Magnitude of Shock you inflict\nBoots  ·  +2% Maximum Lightning res.",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorelightning"
+ },
+ {
+  "Name": "Soul Core of Azcapa",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  +15 Spirit\nGloves  ·  10% ↑ Quantity of Gold Dropped by Slain Enemies",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorewealthrarity"
+ },
+ {
+  "Name": "Soul Core of Topotante",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Attacks with this Weapon Penetrate 25% Elemental res.s",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcoretrielement"
+ },
+ {
+  "Name": "Soul Core of Quipolatl",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  5% ↑ Attack Speed",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorespeed"
+ },
+ {
+  "Name": "Soul Core of Ticaba",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  +5% Critical Damage Bonus",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorecrit"
+ },
+ {
+  "Name": "Soul Core of Atmohua",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Convert 40% of Requirements Strength\nArmour  ·  Convert 40% of Requirements Strength",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcorestrength"
+ },
+ {
+  "Name": "Soul Core of Cholotl",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Convert 40% of Requirements Dexterity\nArmour  ·  Convert 40% of Requirements Dexterity",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcoredex"
+ },
+ {
+  "Name": "Soul Core of Zantipi",
+  "Group": "SoulCore",
+  "Effect": "Martial Weapon  ·  Convert 40% of Requirements Intelligence\nArmour  ·  Convert 40% of Requirements Intelligence",
+  "MarketCategory": "SoulCores",
+  "Icon": "greatersoulcoreint"
+ },
+ {
+  "Name": "Omen of Refreshment",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens1blue"
+ },
+ {
+  "Name": "Omen of Resurgence",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens2blue"
+ },
+ {
+  "Name": "Omen of Amelioration",
+  "Group": "Omen",
+  "Effect": "Reduces experience loss on death by 75%.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens3blue"
+ },
+ {
+  "Name": "Omen of Whittling",
+  "Group": "Omen",
+  "Effect": "The next Chaos Orb targets the lowest-level modifier.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens1dark"
+ },
+ {
+  "Name": "Omen of Sinistral Erasure",
+  "Group": "Omen",
+  "Effect": "Restricts erasure to prefixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens2dark"
+ },
+ {
+  "Name": "Omen of Dextral Erasure",
+  "Group": "Omen",
+  "Effect": "Restricts erasure to suffixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens3dark"
+ },
+ {
+  "Name": "Omen of Sinistral Alchemy",
+  "Group": "Omen",
+  "Effect": "Restricts alchemy to prefixes.",
+  "Icon": "db-voodooomens1green"
+ },
+ {
+  "Name": "Omen of Dextral Alchemy",
+  "Group": "Omen",
+  "Effect": "Restricts alchemy to suffixes.",
+  "Icon": "db-voodooomens2green"
+ },
+ {
+  "Name": "Omen of Sinistral Coronation",
+  "Group": "Omen",
+  "Effect": "Restricts coronation to prefixes.",
+  "Icon": "db-voodooomens1red"
+ },
+ {
+  "Name": "Omen of Dextral Coronation",
+  "Group": "Omen",
+  "Effect": "Restricts coronation to suffixes.",
+  "Icon": "db-voodooomens2red"
+ },
+ {
+  "Name": "Omen of Corruption",
+  "Group": "Omen",
+  "Effect": "",
+  "Icon": "db-voodooomens3red"
+ },
+ {
+  "Name": "Omen of Greater Exaltation",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens1yellow"
+ },
+ {
+  "Name": "Omen of Sinistral Exaltation",
+  "Group": "Omen",
+  "Effect": "Restricts exaltation to prefixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens2yellow"
+ },
+ {
+  "Name": "Omen of Dextral Exaltation",
+  "Group": "Omen",
+  "Effect": "Restricts exaltation to suffixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens3yellow"
+ },
+ {
+  "Name": "Omen of Greater Annulment",
+  "Group": "Omen",
+  "Effect": "The next annulment removes two modifiers.",
+  "Icon": "db-voodooomens1purple"
+ },
+ {
+  "Name": "Omen of Sinistral Annulment",
+  "Group": "Omen",
+  "Effect": "Restricts annulment to prefixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens2purple"
+ },
+ {
+  "Name": "Omen of Dextral Annulment",
+  "Group": "Omen",
+  "Effect": "Restricts annulment to suffixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens3purple"
+ },
+ {
+  "Name": "Omen of Answered Prayers",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens4blue"
+ },
+ {
+  "Name": "Omen of Secret Compartments",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens4dark"
+ },
+ {
+  "Name": "Omen of the Hunt",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens4green"
+ },
+ {
+  "Name": "Omen of Reinforcements",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "voodooomens4purple"
+ },
+ {
+  "Name": "Omen of Homogenising Exaltation",
+  "Group": "Omen",
+  "Effect": "",
+  "Icon": "db-omenonexaltaddexistingmodtype"
+ },
+ {
+  "Name": "Omen of Homogenising Coronation",
+  "Group": "Omen",
+  "Effect": "",
+  "Icon": "db-omenonregaladdexistingmodtype"
+ },
+ {
+  "Name": "Omen of Gambling",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omengamblenogoldcost"
+ },
+ {
+  "Name": "Omen of Bartering",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omensellvendorrandomise"
+ },
+ {
+  "Name": "Omen of Recombination",
+  "Group": "Omen",
+  "Effect": "",
+  "Icon": "db-omensellvendorrandomise"
+ },
+ {
+  "Name": "Omen of the Blessed",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenondivinererollimplicits"
+ },
+ {
+  "Name": "Omen of Chaotic Rarity",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonchaosmapitemrarity"
+ },
+ {
+  "Name": "Omen of Chaotic Quantity",
+  "Group": "Omen",
+  "Effect": "",
+  "Icon": "db-omenonchaosmappacksize"
+ },
+ {
+  "Name": "Omen of Chaotic Monsters",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonchaosmapitemquantity"
+ },
+ {
+  "Name": "Omen of Chaotic Effectiveness",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonchaosmapmonstereffectiveness"
+ },
+ {
+  "Name": "Omen of Chance",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonchancenotdestroy"
+ },
+ {
+  "Name": "Omen of the Ancients",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonchanceancientorb"
+ },
+ {
+  "Name": "Omen of Sanctification",
+  "Group": "Omen",
+  "Effect": "The next Divine Orb sanctifies a rare item.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenondivinesanctify"
+ },
+ {
+  "Name": "Omen of Dextral Crystallisation",
+  "Group": "Omen",
+  "Effect": "Restricts crystallisation to suffixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonperfectessencesuffix"
+ },
+ {
+  "Name": "Omen of Sinistral Crystallisation",
+  "Group": "Omen",
+  "Effect": "Restricts crystallisation to prefixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonperfectessenceprefix"
+ },
+ {
+  "Name": "Omen of Catalysing Exaltation",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonexaltconsumequality"
+ },
+ {
+  "Name": "Omen of Abyssal Echoes",
+  "Group": "Omen",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssrerolloptions"
+ },
+ {
+  "Name": "Omen of the Sovereign",
+  "Group": "Omen",
+  "Effect": "Weapon or jewellery desecration guarantees an Ulaman modifier.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssguarenteedlichtypemod1"
+ },
+ {
+  "Name": "Omen of the Liege",
+  "Group": "Omen",
+  "Effect": "Weapon or jewellery desecration guarantees an Amanamu modifier.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssguarenteedlichtypemod2"
+ },
+ {
+  "Name": "Omen of the Blackblooded",
+  "Group": "Omen",
+  "Effect": "Weapon or jewellery desecration guarantees a Kurgal modifier.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssguarenteedlichtypemod3"
+ },
+ {
+  "Name": "Omen of Putrefaction",
+  "Group": "Omen",
+  "Effect": "Replaces every modifier with up to six unrevealed modifiers and corrupts the item.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssveilallandcorrupt"
+ },
+ {
+  "Name": "Omen of Light",
+  "Group": "Omen",
+  "Effect": "The next annulment targets a desecrated modifier.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonannulremoveabyssmod"
+ },
+ {
+  "Name": "Omen of Sinistral Necromancy",
+  "Group": "Omen",
+  "Effect": "Restricts necromancy to prefixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssaddprefixes"
+ },
+ {
+  "Name": "Omen of Dextral Necromancy",
+  "Group": "Omen",
+  "Effect": "Restricts necromancy to suffixes.",
+  "MarketCategory": "Ritual",
+  "Icon": "omenonabyssaddsuffixes"
+ },
+ {
+  "Name": "Uul-Netol's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves physical modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystphysical"
+ },
+ {
+  "Name": "Xoph's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves fire modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystfire"
+ },
+ {
+  "Name": "Tul's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves cold modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystcold"
+ },
+ {
+  "Name": "Esh's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves lightning modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystlightning"
+ },
+ {
+  "Name": "Chayula's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves chaos modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystchaos"
+ },
+ {
+  "Name": "Reaver Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves attack modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystattack"
+ },
+ {
+  "Name": "Sibilant Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves caster modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystcaster"
+ },
+ {
+  "Name": "Skittering Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves speed modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystspeed"
+ },
+ {
+  "Name": "Adaptive Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves attribute modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystattribute"
+ },
+ {
+  "Name": "Necrotic Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves minion modifiers on a ring or amulet.",
+  "MarketCategory": "Breach",
+  "Icon": "breachcatalystnecrotic"
+ },
+ {
+  "Name": "Refined Flesh Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves Life modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystlife"
+ },
+ {
+  "Name": "Refined Neural Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves Mana modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystmana"
+ },
+ {
+  "Name": "Refined Carapace Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves defence modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystdefences"
+ },
+ {
+  "Name": "Refined Uul-Netol's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves physical modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystphysical"
+ },
+ {
+  "Name": "Refined Xoph's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves fire modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystfire"
+ },
+ {
+  "Name": "Refined Tul's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves cold modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystcold"
+ },
+ {
+  "Name": "Refined Esh's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves lightning modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystlightning"
+ },
+ {
+  "Name": "Refined Chayula's Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves chaos modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystchaos"
+ },
+ {
+  "Name": "Refined Reaver Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves attack modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystattack"
+ },
+ {
+  "Name": "Refined Sibilant Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves caster modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystcaster"
+ },
+ {
+  "Name": "Refined Skittering Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves speed modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystspeed"
+ },
+ {
+  "Name": "Refined Adaptive Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves attribute modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystattribute"
+ },
+ {
+  "Name": "Refined Necrotic Catalyst",
+  "Group": "Catalyst",
+  "Effect": "Improves minion modifiers on a jewel.",
+  "MarketCategory": "Breach",
+  "Icon": "jewelcatalystnecrotic"
+ },
+ {
+  "Name": "Amanamu's Gaze",
+  "Group": "Abyss",
+  "Effect": "",
+  "MarketCategory": "Abyss",
+  "Icon": "amanamusgaze"
+ },
+ {
+  "Name": "An Audience with the King",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "voodookingeffigy"
+ },
+ {
+  "Name": "Ancient Crisis Fragment",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "pinnaclekey1"
+ },
+ {
+  "Name": "Azmeri Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeyazmeri"
+ },
+ {
+  "Name": "Bat Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolofbat"
+ },
+ {
+  "Name": "Bear Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablebear"
+ },
+ {
+  "Name": "Boar Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketableboar"
+ },
+ {
+  "Name": "Breachlord Sac",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "breachlordsac"
+ },
+ {
+  "Name": "Breachstone",
+  "Group": "Breach",
+  "Effect": "",
+  "MarketCategory": "Breach",
+  "Icon": "breachstone"
+ },
+ {
+  "Name": "Call of the Shadows",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "ritualeffigypieces"
+ },
+ {
+  "Name": "Carved Cunning",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualambushpredators"
+ },
+ {
+  "Name": "Carved Majesty",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualmajesticbeasts"
+ },
+ {
+  "Name": "Carved Mischief",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualmischievouscreatures"
+ },
+ {
+  "Name": "Carved Tenacity",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualtenaciousbeasts"
+ },
+ {
+  "Name": "Cat Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablecat"
+ },
+ {
+  "Name": "Citaqualotl's Thesis",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcoresacrifice"
+ },
+ {
+  "Name": "Cowardly Fate",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "trialmasterkey1"
+ },
+ {
+  "Name": "Deadly Fate",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "trialmasterkey2"
+ },
+ {
+  "Name": "Expedition Logbook",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditionlogbook5"
+ },
+ {
+  "Name": "Faded Crisis Fragment",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "pinnaclekey2"
+ },
+ {
+  "Name": "Fox Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablefox"
+ },
+ {
+  "Name": "Guatelitzi's Thesis",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcoreblood"
+ },
+ {
+  "Name": "Hawk Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablehawk"
+ },
+ {
+  "Name": "Head of the King",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "kingofthemisthead"
+ },
+ {
+  "Name": "Idol of Alira",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idoloalira"
+ },
+ {
+  "Name": "Idol of Eeshta",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketableowlspecial"
+ },
+ {
+  "Name": "Idol of Egrin",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablecatspecial"
+ },
+ {
+  "Name": "Idol of Eramir",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idoloferamir"
+ },
+ {
+  "Name": "Idol of Greust",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolofgreust"
+ },
+ {
+  "Name": "Idol of Grold",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablebearspecial"
+ },
+ {
+  "Name": "Idol of Kraityn",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolokraityn"
+ },
+ {
+  "Name": "Idol of Maxarius",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablestagspecial"
+ },
+ {
+  "Name": "Idol of Oak",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolofoak"
+ },
+ {
+  "Name": "Idol of Ralakesh",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablemonkeyspecial"
+ },
+ {
+  "Name": "Idol of Silk",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolofsilk"
+ },
+ {
+  "Name": "Idol of Sirrius",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablewolfspecial"
+ },
+ {
+  "Name": "Idol of Thruldana",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablesnakespecial"
+ },
+ {
+  "Name": "Idol of Yeena",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "idolofyeena"
+ },
+ {
+  "Name": "Idol of the Martyr",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualcorruptedidol2"
+ },
+ {
+  "Name": "Idol of the Pharisee",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualcorruptedidol3"
+ },
+ {
+  "Name": "Idol of the Sycophant",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "ritualcorruptedidol1"
+ },
+ {
+  "Name": "Jiquani's Thesis",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcoresoul"
+ },
+ {
+  "Name": "Kulemak's Invitation",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "kulemaksinvitation"
+ },
+ {
+  "Name": "Kurgal's Gaze",
+  "Group": "Abyss",
+  "Effect": "",
+  "MarketCategory": "Abyss",
+  "Icon": "kurgalsgaze"
+ },
+ {
+  "Name": "Medved's Saga",
+  "Group": "Ritual",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "specialexpeditionpage3"
+ },
+ {
+  "Name": "Olroth's Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeyexpedition"
+ },
+ {
+  "Name": "Olroth's Saga",
+  "Group": "Ritual",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "specialexpeditionpage1"
+ },
+ {
+  "Name": "Origin Core",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "precursorseedeggcombined"
+ },
+ {
+  "Name": "Origin Cradle",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "precursoregg"
+ },
+ {
+  "Name": "Origin Spark",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "precursorseed"
+ },
+ {
+  "Name": "Owl Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketableowl"
+ },
+ {
+  "Name": "Ox Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketableox"
+ },
+ {
+  "Name": "Panther Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablepanther"
+ },
+ {
+  "Name": "Primate Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablemonkey"
+ },
+ {
+  "Name": "Quipolatl's Thesis",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "soulcorescience"
+ },
+ {
+  "Name": "Rabbit Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablerabbit"
+ },
+ {
+  "Name": "Raven's Reflection",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "tangamazukey"
+ },
+ {
+  "Name": "Raven-Touched Shard",
+  "Group": "SoulCore",
+  "Effect": "",
+  "MarketCategory": "SoulCores",
+  "Icon": "deliriumendgamesocketable"
+ },
+ {
+  "Name": "Ritualistic Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeyritual"
+ },
+ {
+  "Name": "Sevira's First Signet",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "sevirasfirstsignet"
+ },
+ {
+  "Name": "Sevira's Second Signet",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "sevirassecondsignet"
+ },
+ {
+  "Name": "Sevira's Third Signet",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "sevirasthirdsignet"
+ },
+ {
+  "Name": "Shattered Triskelion",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "damagedkalguurantriskellion"
+ },
+ {
+  "Name": "Simulacrum",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "deliriumfragment"
+ },
+ {
+  "Name": "Snake Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablesnake"
+ },
+ {
+  "Name": "Stag Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablestag"
+ },
+ {
+  "Name": "Stoat Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablestoat"
+ },
+ {
+  "Name": "Tangmazu's Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeydelirium"
+ },
+ {
+  "Name": "Tecrod's Gaze",
+  "Group": "Abyss",
+  "Effect": "",
+  "MarketCategory": "Abyss",
+  "Icon": "tecrodsgaze"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 13)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 15)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 16)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 17)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 18)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 19)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "Thaumaturgic Flux (Level 20)",
+  "Group": "Expedition",
+  "Effect": "",
+  "MarketCategory": "Expedition",
+  "Icon": "expeditiongemcurrency"
+ },
+ {
+  "Name": "The Arbiter's Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeypinnacle"
+ },
+ {
+  "Name": "The Trialmaster's Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeyultimatum"
+ },
+ {
+  "Name": "The Triskelion Reforged",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "kalguurantriskellion"
+ },
+ {
+  "Name": "Twilight Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeyworld"
+ },
+ {
+  "Name": "Uhtred's Saga",
+  "Group": "Ritual",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "specialexpeditionpage4"
+ },
+ {
+  "Name": "Ulaman's Gaze",
+  "Group": "Abyss",
+  "Effect": "",
+  "MarketCategory": "Abyss",
+  "Icon": "ulamansgaze"
+ },
+ {
+  "Name": "Vaal Siphoner",
+  "Group": "Currency",
+  "Effect": "",
+  "MarketCategory": "Currency",
+  "Icon": "incursionvaalsiphoner"
+ },
+ {
+  "Name": "Victorious Fate",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "trialmasterkey3"
+ },
+ {
+  "Name": "Vorana's Saga",
+  "Group": "Ritual",
+  "Effect": "",
+  "MarketCategory": "Ritual",
+  "Icon": "specialexpeditionpage2"
+ },
+ {
+  "Name": "Weathered Crisis Fragment",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "pinnaclekey3"
+ },
+ {
+  "Name": "Wolf Idol",
+  "Group": "Idol",
+  "Effect": "",
+  "MarketCategory": "Idols",
+  "Icon": "azmerisocketablewolf"
+ },
+ {
+  "Name": "Xesht's Reliquary Key",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeybreach"
+ },
+ {
+  "Name": "Zarokh's Reliquary Key: Against the Darkness",
+  "Group": "Fragment",
+  "Effect": "",
+  "MarketCategory": "Fragments",
+  "Icon": "twilightorderreliquarykeysanctum2"
+ }
+]

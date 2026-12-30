@@ -21,6 +21,7 @@ internal sealed partial class CommunityRulesWindow : Window
     private readonly HighlightRuleStore _store;
     private CommunityRuleEditorDraft _draft;
 
+    private readonly CraftingItems.Market? _craftMarket;
     private readonly string _league;
 
     private readonly PseudoStats? _pseudoStats;
@@ -50,13 +51,14 @@ internal sealed partial class CommunityRulesWindow : Window
     private static readonly Choice[] Types=Choices(o=>!o.IsGroup);
     private static readonly Choice[] GroupTypes=Choices(o=>o.GroupPicker);
     private static readonly Choice[] LogicalTypes=Choices(o=>o.Shape==RuleShape.Conditions);
-    public CommunityRulesWindow(HighlightRuleStore store, GameCatalogs gameCatalogs, TradePricingClient pricing, PriceCheckSettings settings,RuleActivity activity,SearchRuleSeed? seed=null,CommunityUpdates? updates=null,TradeMappings? tradeMappings=null)
+    public CommunityRulesWindow(HighlightRuleStore store, GameCatalogs gameCatalogs, TradePricingClient pricing, PriceCheckSettings settings,RuleActivity activity,SearchRuleSeed? seed=null,CommunityUpdates? updates=null,TradeMappings? tradeMappings=null,PoeNinjaReferenceClient? economy=null)
     {
         _store = store; _activity=activity; _listing=settings.Listing;
         _gameCatalogs=gameCatalogs; _tradeMappings=tradeMappings;
         _catalog=gameCatalogs.Trade; _pseudoStats=gameCatalogs.Pseudo;
         var league=settings.League;
         _league=league;
+        if(economy!=null)_craftMarket=new(economy,league,settings.MarketCurrency);
         _baseCatalog=gameCatalogs.Bases;
         var load=store.Load();
         _loadedPersonal=load.IsPersonal;

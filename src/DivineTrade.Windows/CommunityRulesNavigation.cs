@@ -45,7 +45,7 @@ internal sealed partial class CommunityRulesWindow
         var category=String(rule["category"]);
         RuleCopy.Category(_copy,category);
         RuleCopy.Text(_copy,new HighlightMatch(RuleId(rule),String(rule["title"]),"",[])
-            { Category=category,Reason=String(rule["reason"]) });
+            { Category=category,Reason=String(rule["reason"]) },market:_craftMarket,preview:true);
         RuleCopy.Guides(_copy,category,_draft.LinkedGuides(RuleId(rule)));
         RuleCopy.Credit(_copy,_draft.Creators.FirstOrDefault(c=>c.Id==String(rule["creatorId"])));
     }

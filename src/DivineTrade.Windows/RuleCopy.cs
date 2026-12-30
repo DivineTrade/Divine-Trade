@@ -21,24 +21,45 @@ internal static class RuleCopy
             var definition=HighlightCategories.Find(category);
             if(definition!=null)
             {
-                panel.Children.Add(CategoryVisual.Caption(definition,15));
-                Line(panel,definition.Info,"PopupMuted",12,5);
+                var caption=CategoryVisual.Caption(definition,15);
+                caption.ToolTip=new TextBlock {Text=definition.Info,MaxWidth=290,TextWrapping=TextWrapping.Wrap};
+                panel.Children.Add(caption);
                 if(definition.Risk is {Length:>0} risk)Line(panel,"⚠ "+risk,"Warning",11.5,6);
             }
     }
 
-    internal static void Text(Panel panel, HighlightMatch match, bool first=true)
+    internal static void Text(Panel panel, HighlightMatch match, bool first=true,CraftingItems.Market? market=null,bool preview=false)
     {
-                var heading=Line(panel,"Rule: "+match.Label,"PopupText",13,first?12:0);
+                var heading=Line(panel,match.Label,"PopupText",13,first?12:0);
                 heading.FontWeight=FontWeights.SemiBold;
                 var reason=RuleText.HighlightCopy(match).Reason;
-                if(reason!=match.Label)
+                var (intro,steps)=RuleText.Recipe(reason,match.Category);
+                reason=intro;
+                if(reason.Length>0 && reason!=match.Label)
                 {
                     var main=Line(panel,"","PopupText",12,4);
-                    RuleLinks.Render(main,reason);
+                    RuleLinks.Render(main,reason,market);
                     if(!string.IsNullOrWhiteSpace(match.Hint) && !match.Hint.StartsWith(reason,StringComparison.Ordinal))
                         main.ToolTip=match.Hint;
                 }
+                if(steps.Length==0)return;
+                var body=new StackPanel();
+                Line(body,"You can sell this item as is or try the following craft. Results are not guaranteed.","PopupMuted",12,5);
+                var rows=steps.Split('\n',System.StringSplitOptions.TrimEntries|System.StringSplitOptions.RemoveEmptyEntries);
+                int number=0;
+                foreach(var row in rows)
+                {
+                    var value=System.Text.RegularExpressions.Regex.Replace(row,@"^\d+[.)]\s*","");
+                    var line=new DockPanel {Margin=new Thickness(0,8,0,0)};
+                    var index=Line(line,(++number).ToString(),"Gold",13,0);
+                    index.Width=24;index.FontWeight=FontWeights.Bold;
+                    var text=Line(line,"",value.StartsWith("Optional",System.StringComparison.OrdinalIgnoreCase)?"PopupMuted":"PopupText",12,0);
+                    text.LineHeight=19;
+                    RuleLinks.Render(text,value,market);
+                    body.Children.Add(line);
+                }
+                panel.Children.Add(new Expander {Header=$"Crafting recipe · {number} "+(number==1?"step":"steps"),
+                    Foreground=ItemPresentation.Ink("Gold"),Content=body,IsExpanded=preview,Margin=new Thickness(0,10,0,5)});
     }
     internal static void Credit(Panel panel,RuleCreator? creator)
     {
