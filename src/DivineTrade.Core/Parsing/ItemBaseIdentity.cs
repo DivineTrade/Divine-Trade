@@ -39,13 +39,13 @@ internal static class ItemBaseIdentity
     {
         bool magic = item.Rarity.Equals("Magic", StringComparison.OrdinalIgnoreCase);
         var candidate = magic ? AdvancedMagicBase(item) : item.BaseType;
-        if (magic && catalog is not null && (EndgamePricing.IsTablet(item) || EndgamePricing.IsWaystone(item)))
+        if (magic && catalog is not null && (EndgamePricing.IsTablet(item) || EndgamePricing.IsWaystone(item) || EndgamePricing.IsRelic(item)))
         {
-            string category = EndgamePricing.IsTablet(item) ? "Precursor Tablets" : "Waystones";
+            string category = EndgamePricing.IsTablet(item) ? "Precursor Tablets" : EndgamePricing.IsWaystone(item) ? "Waystones" : item.ItemClass;
             var known = catalog.Bases(category);
             if (candidate is not null && known.Contains(candidate, StringComparer.OrdinalIgnoreCase))
                 return known.Single(b => b.Equals(candidate, StringComparison.OrdinalIgnoreCase));
-            // Tablet and Waystone names contain a catalogued full base token.
+            // Rolled endgame names contain a catalogued full base token.
             // Require one distinct full token, never a partial word or a guess.
             var hits = known.Where(b => System.Text.RegularExpressions.Regex.IsMatch(item.Name,
                 @"(?<!\S)" + System.Text.RegularExpressions.Regex.Escape(b) + @"(?!\S)",

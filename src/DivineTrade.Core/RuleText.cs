@@ -62,10 +62,16 @@ public static class RuleText
         var nodes=RuleOperators.Descendants(when,positiveOnly:true).ToArray();
         string Pick(string key)=>nodes.Select(n=>n[key] as JsonArray).FirstOrDefault(a=>a?.Count==1)?[0]?.ToString()??"";
         var basis=new[]{Pick("uniqueName"),Pick("baseType"),Pick("itemClass")}.FirstOrDefault(x=>x.Length>0);
-        var head=(Pick("rarity")+" "+basis).Trim();
-        var mods=nodes.Select(n=>n["tradeStat"]?["id"]?.ToString()??"").Where(s=>s.Length>0).Select(s=>TradeStatCatalog.DisplayTextForId(catalog,s)).Distinct().ToArray();
-        if(mods.Length==0)return "";
-        var name=(head.Length>0?head+" · ":"")+string.Join(" + ",mods);
+        var head=basis ?? Pick("rarity");
+        var mods=nodes.Where(n=>n["tradeStat"] is JsonObject)
+            .Select(n=>TradeStatCatalog.DisplayTextForId(catalog,n["tradeStat"]!["id"]?.ToString()??"")+
+                (n["tradeStat"]!["min"] is {} min?" ≥ "+min:n["tradeStat"]!["max"] is {} max?" ≤ "+max:""))
+            .Where(s=>s.Length>0).Distinct().ToArray();
+        var name=head;
+        if(mods.Length>0)
+            name+=(head.Length>0?" · ":"")+mods[0]+(mods.Length>1?$" +{mods.Length-1}":"");
+        if(name.Length==0)
+            name=HighlightCategories.Find(rule["category"]?.ToString()??"")?.Label??"New rule";
         return name.Length<=120?name:name[..119].TrimEnd()+"…";
     }
 }

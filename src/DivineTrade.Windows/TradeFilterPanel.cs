@@ -81,7 +81,7 @@ internal sealed partial class TradeFilterPanel : UserControl
     public event Action? LiveSearchStarting;
     public event Action<SearchRuleSeed>? CreateRule;
     private readonly InspectionSearches _searches=new(History);
-    private readonly TextBlock _ruleCaption=new(){Text="Create rule"};
+    private readonly TextBlock _ruleCaption=new(){Text="Import search to rules"};
     private readonly Button _createRule,_mute;
     public event Action<bool>? BaseModeChanged;
     public bool BaseMode=>_baseMode;
@@ -175,12 +175,12 @@ internal sealed partial class TradeFilterPanel : UserControl
         live.Background = Ink("Gold"); live.Foreground = Ink("Surface"); live.FontWeight = FontWeights.SemiBold;
         DockPanel.SetDock(live, Dock.Right); bottom.Children.Add(live);
         History.Configure(_defaults().SaveSearchHistory);
-        _createRule=Button("Create rule",()=>{
+        _createRule=Button("Import search to rules",()=>{
             CancelPendingAutoSearch();
             try { CreateRule?.Invoke(new(_item,Draft()) { BaseComparison=_baseMode }); }
             catch(Exception ex) when(ex is InvalidDataException or ArgumentException or InvalidOperationException)
             { _message.Visibility=Visibility.Visible; _message.Foreground=Ink("Warning"); _message.Text=ex.Message; }
-        },"Create a Community rule");
+        },"Import this search into the rule editor");
         _createRule.Content=_ruleCaption;
         _mute=Button("×",()=>{
             var draft=Draft();

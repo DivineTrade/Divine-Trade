@@ -26,7 +26,7 @@ public sealed class InspectionDefaults
     private bool State(string value) => item.States.Contains(value,StringComparer.OrdinalIgnoreCase);
     private bool Unidentified => State("Unidentified");
     private bool Unique => kind == InspectionKind.Unique;
-    private bool Relic => item.ItemClass is "Relics" or "Sanctified Relics" or "Sanctum Relics";
+    private bool Relic => EndgamePricing.IsRelic(item) || item.ItemClass == "Sanctum Relics";
     private bool Flask => item.ItemClass.EndsWith("Flasks",StringComparison.Ordinal);
     private bool Charm => item.ItemClass == "Charms";
     private bool Jewel => item.ItemClass == "Jewels";

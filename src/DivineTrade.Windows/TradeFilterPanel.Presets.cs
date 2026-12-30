@@ -80,7 +80,7 @@ internal sealed partial class TradeFilterPanel : UserControl
                 bool rolled = _baseRarity.SelectedItem as string != "normal";
                 // Avoid impossible normal-item searches without leaving a
                 // visibly checked constraint out of the generated query.
-                foreach (var editor in _baseEditors.Where(e=>BaseItemSearch.RequiresRolledRarity(e.Row,e.Group)))
+                foreach (var editor in _baseEditors.Where(e=>BaseItemSearch.RequiresRolledRarity(e.Row,e.Group,_item)))
                 {
                     if (!rolled) editor.Selected.IsChecked=false;
                     editor.Selected.IsEnabled=rolled;

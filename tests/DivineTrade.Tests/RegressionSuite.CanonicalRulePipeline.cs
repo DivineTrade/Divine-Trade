@@ -11,9 +11,38 @@ internal sealed partial class RegressionSuite
 
 
 
+        Test("Trade flags preserve grouped exclusions and invert identified",()=>{
+            var root=JsonNode.Parse("""[{"not":{"state":["Unidentified","Corrupted","Mirrored"]}}]""")!.AsArray();
+            var group=root[0]!.AsObject();
+            CommunityRuleEditorDraft.SetTradeFlag(root,group,"identified","false");
+            Equal("Unidentified",root[1]!["state"]![0]!.GetValue<string>());
+            CommunityRuleEditorDraft.SetTradeFlag(root,group,"corrupted","any");
+            Equal("Mirrored",group["not"]!["state"]![0]!.GetValue<string>());
+            CommunityRuleEditorDraft.SetTradeFlag(root,root[1]!.AsObject(),"identified","true");
+            Equal("Unidentified",root[1]!["not"]!["state"]![0]!.GetValue<string>());
+            CommunityRuleEditorDraft.SetTradeFlag(root,group,"mirrored","any");
+            Equal(1,root.Count);
+        });
+
         Test("canonical-only highlights reject v1 documents", () => {
             Throws<InvalidDataException>(() => ParseRules("""{"schemaVersion":1,"rules":[]}"""));
             Equal(2, ParseRules(CommunityPackText()).SchemaVersion);
+        });
+
+        Test("Rule editor generates bounded names and can test before writing the explanation",()=>{
+            var draft=new CommunityRuleEditorDraft(CommunityPackText(),CommunityPackText());
+            foreach(var r in draft.Rules)
+            {
+                var name=RuleText.Name(r,testTradeCatalog);
+                Equal(true,name.Length is >0 and <=120);
+                Equal(false,name.Contains(".stat_"));
+            }
+            var rule=draft.Rules.First(r=>r["title"]!.ToString()=="Chernobog's Gamba");
+            Equal("Chernobog's Pillar",RuleText.Name(rule,testTradeCatalog));
+            rule["reason"]="";rule["enabled"]=false;
+            HighlightRules.Parse(draft.TestSnapshot(rule["id"]!.ToString()));
+            Equal(false,(bool)rule["enabled"]!);
+            Equal("",rule["reason"]!.ToString());
         });
 
         Test("Current bundle starts without update warnings and recognizes clipboard fixtures",()=>InTemp(dir=>{

@@ -166,13 +166,14 @@ public sealed record SearchRuleSeed(ParsedItem Item, TradeDraft Draft)
         }
         var id=editor.AddRule(Draft.League);
         var rule=editor.Rules.Single(r=>(string?)r["id"]==id);
-        rule["title"]="Search · "+Item.ItemClass;
+
         rule["category"]=BaseComparison && InspectionLayout.Kind(Item)==InspectionKind.Equipment
             ? "crafting-base"
             : conditions.Any(x=>x.ContainsKey("tradeStat") || x.ContainsKey("uniqueName"))?"sniping-item":"crafting-base";
         rule["reason"]="Personal search criteria. Check similar listings.";
         static JsonObject All(IEnumerable<JsonObject> nodes)=>new(){["all"]=new JsonArray(nodes.ToArray())};
         rule["when"]=conditions.Count<=16?All(conditions):All(conditions.Chunk(16).Select(group=>All(group)));
+        rule["title"]=RuleText.Name(rule,catalog);
         omitted=missing.Distinct().ToArray();
         return id;
     }

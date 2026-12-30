@@ -166,7 +166,7 @@ public sealed class InspectionPresets
             for(int i=0;i<prepared.Count;i++)
             {
                 var row=prepared[i];
-                if(BaseItemSearch.RequiresRolledRarity(row.Choice.Row,row.Group))
+                if(BaseItemSearch.RequiresRolledRarity(row.Choice.Row,row.Group,Item))
                     prepared[i]=row with {Choice=row.Choice with {Selected=false}};
             }
         return new(ReadOnly(prepared),Properties(plan,rows,true),

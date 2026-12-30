@@ -17,137 +17,229 @@ namespace DivineTrade.Windows;
 
 internal sealed partial class CommunityRulesWindow : Window
 {
-    private ComboBox GroupPicker(Action<string> add)
+    // Source labels come from the catalog. In particular rune.* is Augment.
+    private FrameworkElement? StatFlair(string group)
     {
-        ComboBox? picker=null;
-        picker=ChoiceField(GroupTypes.Prepend(new Choice("","+ Stat group")).ToArray(),"",kind=>{
-            if(kind.Length==0)return;
-            picker!.SelectedValue="";
-            Run(()=>add(kind));
-        });
-        picker.Width=154;picker.Margin=new Thickness(5,0,0,4);
-        return picker;
+        var color=group.ToLowerInvariant() switch
+        {
+            "pseudo"=>"#202220", "implicit"=>"#5F5E20", "fractured"=>"#A3956C",
+            "crafted"=>"#005BB9", "enchant"=>"#8B569C", "augment"=>"#444444",
+            "desecrated"=>"#8A9F54", "sanctum"=>"#71603D", _=>null
+        };
+        if(color==null)return null;
+        var badge=Label(group.ToUpperInvariant(),9);
+        badge.FontStyle=FontStyles.Italic;
+        badge.FontWeight=FontWeights.SemiBold;
+        badge.Foreground=Brushes.White;
+        return new Border{Child=badge,Background=(Brush)new BrushConverter().ConvertFromString(color)!,
+            VerticalAlignment=VerticalAlignment.Center,Padding=new Thickness(4,3,4,3),Margin=new Thickness(1,0,5,0)};
+    }
+
+    private FrameworkElement StatOption(TradeStat match)
+    {
+        var row=new DockPanel();
+        if(StatFlair(match.Group) is {} badge)row.Children.Add(badge);
+        var label=Label("",12);
+        var name=_catalog!.EditorText(match.Id);
+        var highlight=new SolidColorBrush(Color.FromRgb(196,166,123));
+        int offset=0;
+        foreach(System.Text.RegularExpressions.Match keyword in System.Text.RegularExpressions.Regex.Matches(name,
+            @"\b(?:Cold|Fire|Lightning|Chaos|Physical|Elemental|Resistance|Resistances|Life|Mana|Energy Shield|Armour|Evasion|Damage|Strength|Dexterity|Intelligence)\b"))
+        {
+            label.Inlines.Add(name[offset..keyword.Index]);
+            label.Inlines.Add(new System.Windows.Documents.Run(keyword.Value){Foreground=highlight,FontWeight=FontWeights.SemiBold});
+            offset=keyword.Index+keyword.Length;
+        }
+        label.Inlines.Add(name[offset..]);
+        row.Children.Add(label);
+        return row;
     }
 
     // Editable stat name with an anchored suggestion popup. Only selecting an entry
     // changes the canonical ID; typing never stores a display string as a stat ID.
-    private TextBox StatSearchField(JsonObject stat)
+    private DockPanel StatSearchField(JsonObject stat,Action<string>? add=null)
     {
         var currentId = String(stat["id"]);
-        var field = TextField(TradeStatCatalog.DisplayTextForId(_catalog,currentId), 400, _ => { });
+        string Display(string id)=>_catalog?.EditorText(id)??TradeStatCatalog.DisplayTextForId(null,id);
+        var host=new DockPanel();
+        var flair=new ContentControl();
+        void Badge(string id)=>flair.Content=StatFlair(_catalog?.EditorGroup(id)??"");
+        Badge(currentId);
+        host.Children.Add(flair);
+        var field = TextField(add==null?Display(currentId):"", 400, _ => { });
+        field.FontSize=11;
         field.ToolTip = "Type a modifier name, or use ~ for fuzzy matching (e.g. ~to resistance).";
-        field.MinWidth = 160;
+        field.MinWidth = 80;
+        if(add!=null)field.Tag="+ Add Stat Filter";
         var results = new ListBox { MaxHeight = 260, MinWidth = 340,
             Background = Ink("Panel"), Foreground = Ink("PopupText"),
             BorderBrush = Ink("Gold"), BorderThickness = new Thickness(1) };
-        var popup = new Popup { PlacementTarget = field, Placement = PlacementMode.Bottom,
-            StaysOpen = false, AllowsTransparency = true, Child = results };
+        ScrollViewer.SetHorizontalScrollBarVisibility(results,ScrollBarVisibility.Disabled);
+        var popup = new Popup { PlacementTarget = host, Placement = PlacementMode.Bottom,
+            StaysOpen = true, AllowsTransparency = true, Child = results };
+        // Open after the initiating click is released. Let the list receive
+        // normal mouse input, including scrollbar drags, without popup capture.
         bool applying = false;
+        void CloseOutside(object sender,MouseButtonEventArgs e)
+        {
+            if(!host.IsMouseOver && !results.IsMouseOver)popup.IsOpen=false;
+        }
+        void DeactivatedOutside(object? sender,EventArgs e)=>popup.IsOpen=false;
+        void CloseOnFocusOutside(object sender,KeyboardFocusChangedEventArgs e)
+        {
+            if(!host.IsKeyboardFocusWithin && !results.IsKeyboardFocusWithin &&
+                !host.IsMouseOver && !results.IsMouseOver)popup.IsOpen=false;
+        }
+        popup.Opened+=(_,_)=>{
+            PreviewMouseDown+=CloseOutside;
+            Deactivated+=DeactivatedOutside;
+            GotKeyboardFocus+=CloseOnFocusOutside;
+        };
+        popup.Closed+=(_,_)=>{
+            PreviewMouseDown-=CloseOutside;
+            Deactivated-=DeactivatedOutside;
+            GotKeyboardFocus-=CloseOnFocusOutside;
+        };
         void Apply(TradeStat choice)
         {
+            if(add!=null){popup.IsOpen=false;Run(()=>add(choice.Id));return;}
             applying = true;
             stat["id"] = choice.Id;
             if(choice.Id.StartsWith("pseudo.",StringComparison.Ordinal))
                 foreach(var fieldName in new[]{"kind","source","minTier","maxTier"})stat.Remove(fieldName);
-            field.Text = TradeStatCatalog.DisplayTextForId(_catalog,choice.Id);
+            Badge(choice.Id);
+            field.Text = Display(choice.Id);
             field.CaretIndex = field.Text.Length;
             popup.IsOpen = false;
             applying = false;
             Changed();
-            if(ReferenceEquals(_editingNode,stat.Parent))RenderConditions();
+            if(add==null && _statEditor!=null && stat.Parent is JsonObject entry &&
+                _statEditor.Groups.Any(group=>_statEditor.Filters(group).Contains(entry)))
+            {
+                _editingNode=null;
+                RenderConditions();
+            }
+            else if(ReferenceEquals(_editingNode,stat.Parent))RenderConditions();
         }
         void Search()
         {
             if (applying || _catalog is null) return;
             var query = field.Text;
-            var matches = _catalog.SearchForEditor(query, 70,id=>StatCapabilities.For(id,_catalog,_pseudoStats).Local);
+            bool Include(string id)=>StatCapabilities.For(id,_catalog,_pseudoStats).Local;
+            results.Width=Math.Max(340,host.ActualWidth);
             results.Items.Clear();
-            foreach (var match in matches)
+            var style=(Style)Application.Current.FindResource("TradeStatOption");
+            foreach(var group in _catalog.EditorGroups(query,Include))
             {
-                var label = TradeStatCatalog.DisplayTextForId(_catalog,match.Id);
-                results.Items.Add(new ListBoxItem { Content = label,
-                    Tag = match, ToolTip = label });
+                results.Items.Add(new ListBoxItem{
+                    Content=Label(group.Key.ToUpperInvariant(),11,"PopupMuted"),
+                    Background=Brushes.Black,Padding=new Thickness(9,5,4,5),
+                    IsEnabled=false,Focusable=false,IsHitTestVisible=false
+                });
+                foreach(var match in group)
+                {
+                    results.Items.Add(new ListBoxItem{Content=StatOption(match),Tag=match,
+                        Style=style,
+                        ToolTip=TradeStatCatalog.DisplayTextForId(_catalog,match.Id)});
+                }
             }
-            popup.IsOpen = results.Items.Count > 0 && field.IsKeyboardFocusWithin;
+            if(results.Items.Count==0)
+                results.Items.Add(new ListBoxItem{Content=Label("No matching modifiers",12,"PopupMuted"),
+                    IsEnabled=false,Focusable=false,IsHitTestVisible=false});
+            results.ScrollIntoView(results.Items[0]);
+            popup.IsOpen=field.IsKeyboardFocusWithin;
         }
-        field.GotKeyboardFocus += (_, _) => { field.SelectAll(); };
-        if (string.IsNullOrEmpty(currentId))
+        field.GotKeyboardFocus += (_, _) => {
+            field.SelectAll();
+            if(add!=null && Mouse.LeftButton==MouseButtonState.Released)Search();
+        };
+        field.AddHandler(UIElement.PreviewMouseLeftButtonUpEvent,new MouseButtonEventHandler((_,_)=>{
+            if(!popup.IsOpen)
+            {
+                field.Focus();
+                field.SelectAll();
+                Search();
+            }
+        }),true);
+        results.PreviewKeyDown+=(_,e)=>{
+            if(e.Key==Key.Escape){field.Focus();popup.IsOpen=false;e.Handled=true;}
+            else if(e.Key==Key.Enter && results.SelectedItem is ListBoxItem {Tag:TradeStat statChoice})
+            {e.Handled=true;Apply(statChoice);}
+        };
+        if (add==null && string.IsNullOrEmpty(currentId))
             field.Loaded += (_, _) => { field.Focus(); field.SelectAll(); };
         field.TextChanged += (_, _) => Search();
+        popup.Closed+=(_,_)=>{
+            if(applying)return;
+            applying=true;
+            field.Text=add==null?Display(String(stat["id"])):"";
+            applying=false;
+        };
         field.PreviewKeyDown += (_, e) =>
         {
-            if (e.Key == Key.Down && popup.IsOpen)
+            if (e.Key is Key.Down or Key.Up && popup.IsOpen)
             {
-                results.SelectedIndex = Math.Min(results.Items.Count - 1, results.SelectedIndex + 1);
-                e.Handled = true;
-            }
-            else if (e.Key == Key.Up && popup.IsOpen)
-            {
-                results.SelectedIndex = Math.Max(0, results.SelectedIndex - 1);
-                e.Handled = true;
+                int step=e.Key==Key.Down?1:-1;
+                int start=results.SelectedIndex<0 && step<0?results.Items.Count:results.SelectedIndex;
+                for(int i=start+step;i>=0 && i<results.Items.Count;i+=step)
+                {
+                    if(results.Items[i] is not ListBoxItem {Tag:TradeStat})continue;
+                    results.SelectedIndex=i;
+                    results.ScrollIntoView(results.Items[i]);
+                    break;
+                }
+                e.Handled=true;
             }
             else if (e.Key == Key.Enter && popup.IsOpen && results.Items.Count > 0)
             {
-                if ((results.SelectedItem ?? results.Items[0]) is ListBoxItem { Tag: TradeStat selected }) Apply(selected);
-                e.Handled = true;
+                var choice=results.SelectedItem??results.Items.OfType<ListBoxItem>().FirstOrDefault(i=>i.Tag is TradeStat);
+                if(choice is ListBoxItem {Tag:TradeStat selected})Apply(selected);
+                e.Handled=true;
             }
             else if (e.Key == Key.Escape && popup.IsOpen) { popup.IsOpen = false; e.Handled = true; }
         };
-        results.PreviewMouseLeftButtonUp += (_, _) =>
+        results.PreviewMouseLeftButtonUp += (_, e) =>
         {
-            if (results.SelectedItem is ListBoxItem { Tag: TradeStat selected }) Apply(selected);
+            if(ItemsControl.ContainerFromElement(results,e.OriginalSource as DependencyObject) is ListBoxItem {Tag:TradeStat selected})
+            {
+                e.Handled=true;
+                Apply(selected);
+            }
         };
         field.LostKeyboardFocus += (_, _) =>
         {
             // Do not leave an uncommitted display string masquerading as a canonical ID.
-            if (!popup.IsOpen && field.Text != TradeStatCatalog.DisplayTextForId(_catalog,String(stat["id"])))
-                field.Text = TradeStatCatalog.DisplayTextForId(_catalog,String(stat["id"]));
+            if(add!=null){if(!popup.IsOpen)field.Clear();return;}
+            if (!popup.IsOpen && field.Text != Display(String(stat["id"])))
+                field.Text = Display(String(stat["id"]));
         };
         field.Unloaded += (_, _) => popup.IsOpen = false;
-        return field;
+        host.IsVisibleChanged+=(_,_)=>{if(!host.IsVisible)popup.IsOpen=false;};
+        host.Children.Add(popup);
+        host.Children.Add(field);
+        return host;
     }
 
 
-    private void AddRootCondition(JsonObject rule,string kind)
-    {
-        var root=rule["when"]!.AsObject();
-        var child=kind=="tradeStat"?NewCanonicalStat():CommunityRuleEditorDraft.NewCondition(kind);
-        if(child is null)return;
-        string op=RuleOperators.Of(root).Key;
-        if(op=="all")
-        {
-            var children=root[op]!.AsArray();
-            if(children.Count>=RuleOperators.MaxChildren)throw new InvalidDataException($"This group already contains {RuleOperators.MaxChildren} conditions. Add inside a subgroup.");
-            children.Add(child);
-        }
-        else
-        {
-            if(RuleOperators.Height(root)>=RuleOperators.MaxDepth)throw new InvalidDataException("Maximum nesting reached. Add inside a group.");
-            rule["when"]=new JsonObject { ["all"]=new JsonArray(root.DeepClone(),child) };
-        }
-        _editingNode=kind=="tradeStat"?null:child;RenderConditions();Changed();
-    }
-
+    private readonly StackPanel _items=new();
+    private StackPanel _destination=null!;
     private void RenderConditions()
     {
-        _conditions.Children.Clear();_conditionSummaries.Clear();
+        _identity.Children.Clear();_items.Children.Clear();_conditions.Children.Clear();_conditionSummaries.Clear();
         var rule=Selected();if(rule is null)return;
         var when=rule["when"]!.AsObject();
-        _collapsedGroups.RemoveWhere(group => group.Parent is null && !ReferenceEquals(group,when));
-        if(when["all"] is JsonArray {Count:0})
-        {
-            _conditions.Children.Add(Label("Add a condition above to start, or import a search.",12,"Gold"));
-            return;
-        }
+        _collapsedGroups.RemoveWhere(group => group.Parent is null && !ReferenceEquals(group,when) && _statEditor?.Groups.Contains(group)!=true);
         // The root AND is a storage-level conjunction, not an editable trade-stat group.
         // Trade stat groups are always siblings, matching the official trade UI.
         if (when["all"] is JsonArray topLevel)
         {
-            for (int i=0;i<topLevel.Count;i++)
+            var fixedRows=RenderTradeFields(topLevel);
+            RenderStatGroups(topLevel);
+            foreach(var node in topLevel.OfType<JsonObject>())
             {
-                int index=i;
-                AppendCondition(topLevel[i]!.AsObject(),n=>topLevel[index]=n,
-                    ()=>{topLevel.RemoveAt(index);_editingNode=null;RenderConditions();Changed();},1);
+                if(fixedRows.Contains(node) || node.ContainsKey("tradeStat") || TradeGroupEditor.IsGroup(node))continue;
+                AppendCondition(node,n=>topLevel[topLevel.IndexOf(node)]=n,
+                    ()=>{topLevel.Remove(node);_editingNode=null;RenderConditions();Changed();},1);
             }
         }
         else AppendCondition(when,n=>rule["when"]=n,null,1);
@@ -159,15 +251,18 @@ internal sealed partial class CommunityRulesWindow : Window
     {
         var definition=RuleOperators.Of(node);
         string op=definition.Key;
+        if(depth==1)
+            _destination=RuleOperators.Descendants(node).Any(n=>n.ContainsKey("tradeStat") || RuleOperators.Of(n).Shape==RuleShape.StatGroup)?_conditions:_items;
         bool group=definition.IsGroup;
         bool expanded=ReferenceEquals(_editingNode,node);
         bool open=!group || !_collapsedGroups.Contains(node);
         double indent=(depth-1)*12;
         var row=new Grid();
-        row.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(126) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(op=="tradeStat"?0:100) });
         row.ColumnDefinitions.Add(new ColumnDefinition());
         row.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(20) });
         var type=Label(definition.Label,12,group?"Gold":"PopupMuted");
+        if(op=="tradeStat")type.Visibility=Visibility.Collapsed;
         if(group)type.FontWeight=FontWeights.SemiBold;
         row.Children.Add(type);
         if (op == "tradeStat")
@@ -228,14 +323,14 @@ internal sealed partial class CommunityRulesWindow : Window
             line.Children.Add(row);
         }
         else line.Children.Add(button);
-        _conditions.Children.Add(line);
+        _destination.Children.Add(line);
         // Render group children immediately after the group header. Keeping the
         // expanded group's toolbar ahead of its children pushed all stat rows
         // below the editor and made imported rules appear empty.
         if(expanded && !group)
         {
             var editor=EditCondition(node,replace,remove,depth);
-            editor.Margin=new Thickness(indent+8,1,0,7);_conditions.Children.Add(editor);
+            editor.Margin=new Thickness(indent+8,1,0,7);_destination.Children.Add(editor);
         }
         if(open && RuleOperators.ChildArray(node) is {} children)
         {
@@ -258,7 +353,7 @@ internal sealed partial class CommunityRulesWindow : Window
                 else actions.Children.Add(ChoiceField(Types.Prepend(new Choice("","+ Add condition")).ToArray(),"",kind=>{
                     if(kind.Length>0)Run(()=>Add(kind));
                 }));
-                _conditions.Children.Add(actions);
+                _destination.Children.Add(actions);
             }
         }
         else if(definition.Shape==RuleShape.Negation && open)AppendCondition(node[op]!.AsObject(),n=>node[op]=n,null,depth+1);
@@ -266,12 +361,12 @@ internal sealed partial class CommunityRulesWindow : Window
         {
             var editButton=ActionButton(expanded ? "Hide group editor" : "Edit group",()=>{_editingNode=expanded?null:node;RenderConditions();});
             editButton.Margin=new Thickness(indent+8,1,0,3);
-            _conditions.Children.Add(editButton);
+            _destination.Children.Add(editButton);
         }
         if(expanded && group && open)
         {
             var editor=EditCondition(node,replace,remove,depth);
-            editor.Margin=new Thickness(indent+8,1,0,7);_conditions.Children.Add(editor);
+            editor.Margin=new Thickness(indent+8,1,0,7);_destination.Children.Add(editor);
         }
     }
 
@@ -359,16 +454,21 @@ internal sealed partial class CommunityRulesWindow : Window
                 readableName.FontWeight = FontWeights.SemiBold;
                 body.Children.Add(readableName);
                 Bounds(body,stat,"Minimum","Maximum","min","max",false);
-                if(statId.StartsWith("pseudo.",StringComparison.Ordinal))break;
-                ModBounds(body,stat);
-                var kinds=RuleOperators.AffixKinds.Prepend("");
-                var sources=RuleOperators.StatSources.Prepend("");
-                body.Children.Add(Labeled("Affix",ChoiceField(kinds.Select(k=>new Choice(k,k==""?"Any":k)).ToArray(),String(stat["kind"]),v=>Optional(stat,"kind",v))));
-                body.Children.Add(Labeled("Source",ChoiceField(sources.Select(k=>new Choice(k,k==""?"Any":k)).ToArray(),String(stat["source"]),v=>Optional(stat,"source",v))));
+                ModifierOptions(body,stat);
                 break;
             }
         }
         return frame;
+    }
+
+    private void ModifierOptions(StackPanel body,JsonObject stat)
+    {
+        if(String(stat["id"]).StartsWith("pseudo.",StringComparison.Ordinal))return;
+        ModBounds(body,stat);
+        var kinds=RuleOperators.AffixKinds.Prepend("");
+        var sources=RuleOperators.StatSources.Prepend("");
+        body.Children.Add(Labeled("Affix",ChoiceField(kinds.Select(k=>new Choice(k,k==""?"Any":k)).ToArray(),String(stat["kind"]),v=>Optional(stat,"kind",v))));
+        body.Children.Add(Labeled("Source",ChoiceField(sources.Select(k=>new Choice(k,k==""?"Any":k)).ToArray(),String(stat["source"]),v=>Optional(stat,"source",v))));
     }
 
     private static StackPanel Labeled(string title,FrameworkElement control)

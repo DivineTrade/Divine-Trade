@@ -3,6 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Input;
 using DivineTrade.Windows;
 using DivineTrade.Core;
 
@@ -15,8 +16,17 @@ internal static class Program
         InspectorSettings.UseIsolatedProfile(profile);
         try
         {
+            // The smoke executable hosts WPF, but DivineTrade owns the application
+            // pack URIs. Set this before WPF resolves its first resource.
+            Application.ResourceAssembly = typeof(App).Assembly;
             var app=new App();
             app.InitializeComponent();
+            foreach (var category in HighlightCategories.All.Values)
+            {
+                var art = CategoryVisual.Artwork(category);
+                Check(art.Width > 0 && art.Height > 0, $"Empty category artwork: {category.Id}");
+            }
+            Console.WriteLine($"PASS WPF: loaded artwork for {HighlightCategories.All.Count} categories.");
             var feedback = new UpdateWindow();
             feedback.Render("Checking for updates…", "Hide");
             feedback.Show();
@@ -30,6 +40,90 @@ internal static class Program
             primary.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Check(clicked && primary.IsVisible, "Ready action unavailable.");
             feedback.Close();
+            using var pricing=new TradePricingClient(Path.Combine(profile,"budget.json"));
+            var pack=new HighlightRuleStore(Path.Combine(AppContext.BaseDirectory,"data","community-rules.json"),Path.Combine(profile,"personal.json"));
+            var rules=new CommunityRulesWindow(pack,GameCatalogs.Default,pricing,new PriceCheckSettings("Standard"),new RuleActivity(Path.Combine(profile,"activity.jsonl")));
+            rules.Show();
+            void ClickRuleButton(string caption)
+            {
+                rules.UpdateLayout();
+                var button=Descendants(rules).OfType<Button>().First(b=>b.IsVisible &&
+                    (b.Content as string==caption || b.Content is StackPanel p && p.Children.OfType<TextBlock>().Any(t=>t.Text==caption)));
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            }
+            ClickRuleButton("All rules");
+            foreach(var caption in new[]{"Edit","Price Check","Duplicate","Share…","+ New rule"})
+                Check(Descendants(rules).OfType<Button>().Count(b=>b.IsVisible && Equals(b.Content,caption))==1,"Missing or duplicate browser action "+caption);
+            var ruleRow=Descendants(rules).OfType<Button>().First(b=>b.IsVisible &&
+                b.Content is TextBlock && b.ToolTip is string hint && hint.Contains(" matches · "));
+            ruleRow.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"Edit")),"Single click should stay in the rule browser.");
+            MouseButtonEventArgs DoubleClick(MouseButton button)=>new(Mouse.PrimaryDevice,0,button)
+                {RoutedEvent=Control.PreviewMouseDoubleClickEvent};
+            ruleRow.RaiseEvent(DoubleClick(MouseButton.Right));
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"Edit")),"Right double click should not open the editor.");
+            var doubleClick=DoubleClick(MouseButton.Left);
+            ruleRow.RaiseEvent(doubleClick);
+            rules.UpdateLayout();
+            Check(doubleClick.Handled && Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"← Rules")),
+                "Left double click should open the selected rule in edit mode.");
+            var labels=Descendants(rules).OfType<TextBlock>().Where(t=>t.IsVisible).Select(t=>t.Text).ToArray();
+            foreach(var label in new[]{"TYPE FILTERS","EQUIPMENT FILTERS","ENDGAME FILTERS","MISCELLANEOUS","Item Level","Identified","Corrupted"})
+                Check(labels.Contains(label),"Missing trade field "+label);
+            var min=Descendants(rules).OfType<TextBox>().First(t=>t.IsVisible && t.ToolTip as string=="Item Level min");
+            ClickRuleButton("Clear");
+            rules.UpdateLayout();
+            Check(!Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && b.ToolTip as string is "Remove stat group" or "Remove stat filter"),"Clear left stat filters behind.");
+            min=Descendants(rules).OfType<TextBox>().First(t=>t.IsVisible && t.ToolTip as string=="Item Level min");
+            Check(min.Text=="","Clear left an item level.");
+            ClickRuleButton("Undo clear");
+            Button[] GroupDeletes()=>Descendants(rules).OfType<Button>().Where(b=>b.IsVisible && b.ToolTip as string=="Remove stat group").ToArray();
+            var dropdown=Descendants(rules).OfType<System.Windows.Controls.Primitives.Popup>().First(p=>p.PlacementTarget is DockPanel host && Equals(host.ToolTip,"Add stat filter"));
+            Check(dropdown.StaysOpen,"Stat picker must not capture the initiating mouse click.");
+            var field=Descendants(dropdown.PlacementTarget!).OfType<TextBox>().Single();
+            field.Focus();
+            field.Text="cold resistance";
+            Check(dropdown.IsOpen,"Stat search did not open.");
+            dropdown.IsOpen=false;
+            var initialDeletes=GroupDeletes().Length;
+            Check(Descendants(rules).OfType<Button>().Count(b=>b.IsVisible && b.ToolTip as string=="Clear stat filters")==1,"Missing first group clear action.");
+            Check(initialDeletes+1==Descendants(rules).OfType<Button>().Count(b=>b.IsVisible && b.ToolTip as string=="Edit stat group type"),"The first group must be protected.");
+            var addGroup=Descendants(rules).OfType<ComboBox>().Single(b=>b.IsVisible && b.ToolTip as string=="Add stat group");
+            addGroup.SelectedValue="count";
+            rules.UpdateLayout();
+            Check(GroupDeletes().Length==initialDeletes+1,"Missing group delete action.");
+            var edit=Descendants(rules).OfType<Button>().Last(b=>b.IsVisible && b.ToolTip as string=="Edit stat group type");
+            edit.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            rules.UpdateLayout();
+            var picker=Descendants(rules).OfType<ComboBox>().Single(b=>b.IsVisible && b.ToolTip as string=="Stat group type");
+            picker.SelectedValue="weightedSum";
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<TextBlock>().Any(t=>t.IsVisible && t.Text=="WEIGHTED SUM"),"Group conversion failed.");
+            GroupDeletes().Last().RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            rules.UpdateLayout();
+            Check(GroupDeletes().Length==initialDeletes,"Wrong group removed.");
+            var next=Descendants(rules).OfType<Button>().Single(b=>b.IsVisible && Equals(b.Content,"Price Check →"));
+            next.ApplyTemplate();
+            Check(Descendants(next).OfType<TextBlock>().Any(t=>Equals(t.Foreground,next.Foreground)),"Primary button caption contrast.");
+            ClickRuleButton("Price Check →");
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"Search listings")),"Missing pricing action");
+            Check(!Descendants(rules).OfType<TextBox>().Any(t=>t.IsVisible && Equals(t.ToolTip,"Item Level min")),"Search filters visible in pricing step");
+            Check(!Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"Clear")),"Clear must be search-only");
+            ClickRuleButton("Context & Preview →");
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<TextBlock>().Any(t=>t.IsVisible && t.Text=="Live preview"),"Missing preview heading.");
+            Check(Descendants(rules).OfType<TextBlock>().Any(t=>t.IsVisible && t.Text=="Guides (optional)"),"Missing direct guides section");
+            Check(Descendants(rules).OfType<ComboBox>().Any(t=>t.IsVisible && System.Windows.Automation.AutomationProperties.GetName(t)=="Contributor"),"Contributor must always be visible");
+            ClickRuleButton("Search");
+            rules.UpdateLayout();
+            Check(Descendants(rules).OfType<TextBox>().Any(t=>t.IsVisible && Equals(t.ToolTip,"Item Level min")),"Search did not restore");
+            ClickRuleButton("← Rules");
+            ClickRuleButton("← Overview");
+            rules.Close();
+            Console.WriteLine("PASS WPF: rules overview, browser, search, preview and back.");
             var window=new MainWindow {Width=465,MaxHeight=900,ShowActivated=false};
             try
             {
@@ -80,6 +174,17 @@ internal static class Program
                 Check(scroll.ViewportHeight>0 && window.ActualHeight>220,"Inspector did not grow again.");
                 CheckRows(panel);
                 Console.WriteLine("PASS WPF: no-rule tablet, compact/expanded rows, clipped viewport recovery.");
+
+                string urn=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"fixtures","enlivening-urn-relic.txt"));
+                Check(window.TryInspect(urn,"UI smoke test"),"Relic inspection failed.");
+                InspectorViewport.Fit(window);
+                window.UpdateLayout();
+                Check(title.Text=="Urn Relic","Relic base identity missing.");
+                var relicDraft=((TradeFilterPanel)panel.Content).Draft();
+                var relicStats=relicDraft.Choices.Where(c=>c.Row.Field==TradeField.ExactStat).ToArray();
+                Check(relicStats.Length==2 && relicStats.All(c=>c.TradeId.StartsWith("sanctum.")),"Relic filters unresolved or help text leaked.");
+                Check(relicDraft.Choices.Any(c=>c.Selected && c.Row.Field==TradeField.BaseType && c.Option=="Urn Relic"),"Relic exact base missing.");
+                Console.WriteLine("PASS WPF: Relic exact base and selectable Sanctum stats.");
 
                 string gloves=File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"fixtures","kraken-fingers-crafted-desecrated.txt"));
                 Check(window.TryInspect(gloves,"UI smoke test"),"Equipment inspection failed.");

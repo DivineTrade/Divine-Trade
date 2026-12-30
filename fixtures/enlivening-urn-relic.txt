@@ -1,0 +1,12 @@
+Item Class: Relics
+Rarity: Magic
+Enlivening Urn Relic of Merit
+--------
+Item Level: 81
+--------
+{ Prefix Modifier "Enlivening" (Tier: 3) }
+17(16-20)% increased Honour restored
+{ Suffix Modifier "of Merit" (Tier: 1) }
++20(20-22)% to Honour Resistance
+--------
+Place this item on the Relic Altar at the start of the Trial of the Sekhemas

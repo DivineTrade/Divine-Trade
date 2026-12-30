@@ -46,27 +46,27 @@ public static class BaseItemSearch
 
     // Retain every supported original affix as a candidate, but never confuse
     // a fractured, desecrated or crafted stat with its comparable explicit ID.
-    private static string? ModifierPrefix(TradeFilterRow row, ModifierGroup? group)
+    private static string? ModifierPrefix(TradeFilterRow row, ModifierGroup? group, ParsedItem? item)
     {
         if (row.Field != TradeField.ExactStat || group is null ||
             group is { IsAdvanced: true, Kind: ModifierKind.Unknown } ||
             group.Kind is ModifierKind.Rune or ModifierKind.Unique) return null;
-        var prefix = TradeStatCatalog.SourcePrefix(CanonicalStatResolver.CandidateKind(group), group.Source);
+        var prefix = TradeStatCatalog.SourcePrefix(CanonicalStatResolver.CandidateKind(group), group.Source, item);
         return prefix is "explicit." or "implicit." or "fractured." or "desecrated." or
             "crafted." or "enchant." or "sanctum." or "bonded." ? prefix : null;
     }
 
     public static bool IncludesModifier(ParsedItem item, TradeFilterRow row, ModifierGroup? group) =>
-        ModifierPrefix(row, group) is not null &&
+        ModifierPrefix(row, group, item) is not null &&
         (!IsUnrevealedUnique(item) || PersistentModifier(row, group));
 
-    public static bool RequiresRolledRarity(TradeFilterRow row, ModifierGroup? group) =>
+    public static bool RequiresRolledRarity(TradeFilterRow row, ModifierGroup? group, ParsedItem? item = null) =>
         row.Field == TradeField.PseudoStat && row.Key.StartsWith("pseudo:empty-", StringComparison.Ordinal) ||
-        ModifierPrefix(row, group) is "explicit." or "fractured." or "desecrated." or "crafted." or "sanctum.";
+        ModifierPrefix(row, group, item) is "explicit." or "fractured." or "desecrated." or "crafted." or "sanctum.";
 
-    public static bool HasExactSource(TradeFilterChoice choice, ModifierGroup? group)
+    public static bool HasExactSource(TradeFilterChoice choice, ModifierGroup? group, ParsedItem? item = null)
     {
-        var prefix = ModifierPrefix(choice.Row, group);
+        var prefix = ModifierPrefix(choice.Row, group, item);
         if (prefix is null) return false;
         if (IsAnointment(choice.Row, group)) return IsAnointmentId(choice.TradeId);
         bool Valid(string id) => TradeFilters.IsSupportedStatId(id, false) && id.StartsWith(prefix, StringComparison.Ordinal);
@@ -83,8 +83,8 @@ public static class BaseItemSearch
     // In a fractured base prioritize the fracture over replaceable rolls.
     public static bool DefaultModifier(ParsedItem item, TradeFilterChoice choice, ModifierGroup? group, int maxTier)
     {
-        if (!IncludesModifier(item, choice.Row, group) || !HasExactSource(choice, group)) return false;
-        var prefix = ModifierPrefix(choice.Row, group);
+        if (!IncludesModifier(item, choice.Row, group) || !HasExactSource(choice, group, item)) return false;
+        var prefix = ModifierPrefix(choice.Row, group, item);
         return prefix switch
         {
             "fractured." or "enchant." => true,
@@ -192,9 +192,9 @@ public static class BaseItemSearch
             if (!IncludesModifier(item,choice.Row,group)) continue;
             if (choice.Selected)
             {
-                if (rarity == "normal" && RequiresRolledRarity(choice.Row,group))
+                if (rarity == "normal" && RequiresRolledRarity(choice.Row,group,item))
                     throw new InvalidDataException("Select magic, rare or non-unique rarity for this rolled modifier: " + choice.Row.Label);
-                if (!HasExactSource(choice,group))
+                if (!HasExactSource(choice,group,item))
                     throw new InvalidDataException("Base stat requires the official ID for its original source: " + choice.Row.Label);
             }
             rows.Add(choice);

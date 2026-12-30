@@ -30,9 +30,6 @@ public partial class MainWindow
             panel.Children.Add(DialogLayout.Heading("Ready for your first price check?"));
             void Note(string text) => panel.Children.Add(new TextBlock { Text=text, TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,5,0,4) });
             Note("In PoE 2, hover an item and press Ctrl+D. Find DivineTrade in the Windows tray when the overlay is hidden.");
-            var name = new TextBox { Text=current.ContributorName, MaxLength=50 };
-            Note("Nickname (optional) · credited on new rules you share");
-            panel.Children.Add(name);
             var league = new ComboBox { IsEditable=true, IsTextSearchEnabled=false, ItemsSource=_tradeLeagues.Choices(current.League), Text=current.League };
             Note("League"); panel.Children.Add(league);
             var listing = new ComboBox { ItemsSource=PriceCheckSettings.ListingLabels, SelectedIndex=Array.IndexOf(PriceCheckSettings.ListingValues,current.Listing) };
@@ -66,24 +63,14 @@ public partial class MainWindow
                 if (!int.TryParse(minimum.Text,out var percent) || percent is <1 or >100 || listing.SelectedIndex<0)
                 { status.Text="Choose a listing status and a percentage from 1 to 100."; return; }
                 var next = current with {
-                    ContributorKey=name.Text.Trim().Length==0 ? null : name.Text.Trim()==current.ContributorName ? current.ContributorKey ?? Guid.NewGuid() : Guid.NewGuid(),
                     AutoUpdateApp=updates?.IsChecked ?? current.AutoUpdateApp, AutoUpdateRules=rules.IsChecked==true,
-                    SetupComplete=true, ContributorName=name.Text.Trim(), League=league.Text.Trim(),
+                    SetupComplete=true, League=league.Text.Trim(),
                     Listing=PriceCheckSettings.ListingValues[listing.SelectedIndex],
                     ManualMinimumPercent=percent, SaveSearchHistory=history.IsChecked==true
                 };
-                if (!next.IsValid()) { status.Text="Check your league and nickname."; return; }
+                if (!next.IsValid()) { status.Text="Check your settings and league."; return; }
                 try
                 {
-                    if (next.ContributorKey is {} key && key!=current.ContributorKey)
-                    {
-                        var draft=new CommunityRuleEditorDraft(_highlightStore.EditorText(),_highlightStore.DefaultText());
-                        if (System.Linq.Enumerable.Any(draft.Creators,c=>c.Name.Equals(next.ContributorName,StringComparison.OrdinalIgnoreCase)))
-                        {
-                            status.Text="This nickname is already listed. Pick another or leave it blank and choose the existing profile in the editor.";
-                            return;
-                        }
-                    }
                     next.Save(PriceCheckSettings.FilePath);
                     _priceSettings=next;
                     UpdatePreferencesChanged();

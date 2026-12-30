@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/DivineTrade.Windows/DivineTrade.Windows.csproj" />
+    <Content Include="../../fixtures/enlivening-urn-relic.txt" Link="fixtures/enlivening-urn-relic.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../fixtures/delirium-tablet.txt" Link="fixtures/delirium-tablet.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../fixtures/kraken-fingers-crafted-desecrated.txt" Link="fixtures/kraken-fingers-crafted-desecrated.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

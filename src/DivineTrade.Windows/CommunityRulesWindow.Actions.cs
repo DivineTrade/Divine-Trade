@@ -28,15 +28,11 @@ internal sealed partial class CommunityRulesWindow : Window
             return;
         }
         var analysis=_gameCatalogs.Analyze(item,_tradeMappings);
-        var snapshot=_draft.ValidatedText();
+        var snapshot=Selected() is {} testing?_draft.TestSnapshot(RuleId(testing)):_draft.ValidatedText();
         if(Selected() is {} selected)
         {
             // Preview even disabled drafts without changing the saved or editable state.
-            var pack=JsonNode.Parse(snapshot)!.AsObject();
-            var candidate=pack["rules"]!.AsArray().Single(r=>(string?)r!["id"]==RuleId(selected))!.AsObject();
-            candidate["enabled"]=true;
-            candidate["reviewStatus"]="personal";
-            var found=HighlightRules.Parse(pack.ToJsonString()).Evaluate(analysis,_league).Matches.Any(m=>m.Id==RuleId(selected));
+            var found=HighlightRules.Parse(snapshot).Evaluate(analysis,_league).Matches.Any(m=>m.Id==RuleId(selected));
             string outcome=found?"Matches this item.":"No match. Check the base, rolls, item state and active period.";
             MessageBox.Show(this,InspectionLayout.Title(item)+"\n"+String(selected["title"])+"\n\n"+outcome+
                 "\n\nPreview only. The enabled setting and local counters are unchanged.","Test selected rule",MessageBoxButton.OK,MessageBoxImage.Information);
@@ -68,11 +64,11 @@ internal sealed partial class CommunityRulesWindow : Window
         var host=new DockPanel {Margin=DialogLayout.Inset};
         window.Content=host;
         var proposal=RuleProposal.Create(json);
-        var author=_draft.Creators.FirstOrDefault(c=>c.Id==String(rule["creatorId"]))?.Name;
+        var author=_draft.Creators.FirstOrDefault(c=>c.Id==String(rule["creatorId"]))?.DisplayName;
         var intro=Label(String(rule["title"])+" · "+(string.IsNullOrEmpty(author)?"Anonymous":author)+"\n\n"+
             String(rule["reason"])+"\n\n"+(proposal==null
             ? "This rule is too large for a browser link. Save the file and attach it in Discord."
-            : "GitHub opens a public issue draft with this rule, its sources and linked profiles. Review it and click Create. No GitHub account? Save the file and attach it in Discord."),14);
+            : "GitHub opens a public issue draft with this rule, its sources and linked profiles. Contributor attribution is not authenticated. Review it and click Create. No GitHub account? Save the file and attach it in Discord."),14);
         intro.TextWrapping=TextWrapping.Wrap;
         intro.Margin=new Thickness(0,0,0,10);DockPanel.SetDock(intro,Dock.Top);host.Children.Add(intro);
         var bar=new WrapPanel {Margin=new Thickness(0,10,0,0)};
@@ -135,12 +131,12 @@ internal sealed partial class CommunityRulesWindow : Window
         var offset=_detailScroll.VerticalOffset;
         _initialText=saved;
         draft.ContributorKey=_draft.ContributorKey;
-        draft.DefaultContributor=_draft.DefaultContributor;
         _draft=draft;
         _loadedPersonal=load.IsPersonal;
         _loadWarning=load.Warning;
         _resetRequested=false;
-        if(_selected is {} id)OpenRule(id);
+        _fresh.Clear();_automatic.Clear();
+        if(_selected is {} id){_remember=id;ChooseCategory(_scope);}
         else if(_category!=null || _creating || _back.Visibility==Visibility.Visible)
             ChooseCategory(_category,_creating);
         else Overview();

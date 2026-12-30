@@ -1,15 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
-using System.Windows.Input;
 using System.Windows.Media;
 using DivineTrade.Core;
 
@@ -17,6 +13,89 @@ namespace DivineTrade.Windows;
 
 internal sealed partial class CommunityRulesWindow : Window
 {
+    private FrameworkElement? _searchPage,_pricePage,_infoPage;
+    private readonly Button _clear;
+    private Action? _clearSearch,_undoClear;
+    private readonly Button[] _steps=new Button[3];
+    private readonly Border[] _stepConnectors=new Border[2];
+    private static readonly string[] StepNames=["Search","Price Check","Context & Preview"];
+
+    private FrameworkElement StepMark(string caption,int number,bool active,bool complete)
+    {
+        var row=new StackPanel{HorizontalAlignment=HorizontalAlignment.Center};
+        var numeral=Label(complete?"✓":number.ToString(),15);
+        numeral.FontWeight=FontWeights.SemiBold;
+        numeral.Foreground=Ink(active||complete?"Surface":"PopupMuted");
+        numeral.HorizontalAlignment=HorizontalAlignment.Center;
+        numeral.VerticalAlignment=VerticalAlignment.Center;
+        var circle=new Border{Width=34,Height=34,CornerRadius=new CornerRadius(17),
+            BorderBrush=Ink(active||complete?"Gold":"Frame"),BorderThickness=new Thickness(1),
+            Background=active||complete?Ink("Gold"):Ink("Surface"),Child=numeral};
+        var ring=new Border{Width=42,Height=42,CornerRadius=new CornerRadius(21),
+            BorderBrush=active?Ink("Gold"):Brushes.Transparent,BorderThickness=new Thickness(2),
+            Child=circle,HorizontalAlignment=HorizontalAlignment.Center};
+        row.Children.Add(ring);
+        var label=Label(caption,14,active?"Gold":complete?"PopupText":"PopupMuted");
+        label.FontWeight=active?FontWeights.Bold:FontWeights.Normal;
+        label.Margin=new Thickness(0,7,0,0);
+        label.HorizontalAlignment=HorizontalAlignment.Center;
+        row.Children.Add(label);
+        return row;
+    }
+    private void Step(int step)
+    {
+        _step=step;
+        _searchPage!.Visibility=step==0?Visibility.Visible:Visibility.Collapsed;
+        _pricePage!.Visibility=step==1?Visibility.Visible:Visibility.Collapsed;
+        _infoPage!.Visibility=step==2?Visibility.Visible:Visibility.Collapsed;
+        for(int i=0;i<3;i++)_steps[i].Content=StepMark(StepNames[i],i+1,step==i,step>i);
+        for(int i=0;i<2;i++)_stepConnectors[i].Background=Ink(step>i?"Gold":"Frame");
+        _detailScroll.ScrollToTop();
+        Changed();
+    }
+
+    private FrameworkElement StepNavigation()
+    {
+        var grid=new Grid{MaxWidth=660,HorizontalAlignment=HorizontalAlignment.Stretch,Margin=new Thickness(0,14,0,22)};
+        for(int i=0;i<6;i++)grid.ColumnDefinitions.Add(new ColumnDefinition());
+        for(int i=0;i<2;i++)
+        {
+            var connector=_stepConnectors[i]=new Border{Height=2,VerticalAlignment=VerticalAlignment.Top,
+                Margin=new Thickness(25,23,25,0),IsHitTestVisible=false};
+            Grid.SetColumn(connector,1+i*2);Grid.SetColumnSpan(connector,2);grid.Children.Add(connector);
+        }
+        for(int i=0;i<3;i++)
+        {
+            int step=i;
+            var tab=_steps[i]=ActionButton(StepNames[i],()=>Step(step));
+            tab.Style=(Style)Application.Current.FindResource("RuleStepButton");
+            tab.Margin=new Thickness(0);
+            tab.HorizontalAlignment=HorizontalAlignment.Stretch;
+            System.Windows.Automation.AutomationProperties.SetName(tab,StepNames[i]);
+            Grid.SetColumn(tab,i*2);Grid.SetColumnSpan(tab,2);grid.Children.Add(tab);
+        }
+        return grid;
+    }
+
+    private Grid Columns(FrameworkElement left,FrameworkElement right,bool trade=false)
+    {
+        var grid=new Grid {Margin=new Thickness(0,0,trade?18:0,0)};
+        grid.ColumnDefinitions.Add(new ColumnDefinition());
+        grid.ColumnDefinitions.Add(new ColumnDefinition());
+        grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        grid.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+        grid.Children.Add(left);grid.Children.Add(right);
+        grid.SizeChanged+=(_,_)=>{
+            bool narrow=grid.ActualWidth<860;
+            Grid.SetColumnSpan(left,narrow?2:1);
+            Grid.SetColumn(right,narrow?0:1);Grid.SetColumnSpan(right,narrow?2:1);
+            Grid.SetRow(right,narrow?1:0);
+            right.Margin=narrow?new Thickness(0,14,0,0):new Thickness(trade?22:12,0,0,0);
+            if(trade)left.Margin=new Thickness(0,0,narrow?0:22,0);
+        };
+        return grid;
+    }
+
     private void RenderDetails()
     {
         _collapsedGroups.Clear();
@@ -34,42 +113,15 @@ internal sealed partial class CommunityRulesWindow : Window
         var enabled=new CheckBox {Content="Enable this rule",IsChecked=(bool?)rule["enabled"]==true,
             Style=(Style)Application.Current.FindResource("CompactCheck"),Margin=new Thickness(0,8,0,4)};
         enabled.Click+=(_,_)=>{rule["enabled"]=enabled.IsChecked==true;Changed();};
-        _details.Children.Add(enabled);
-        Help("Only enabled rules highlight items. Test a new rule before enabling it. Save applies your changes.");
-        Section("1   Describe the rule","Choose the highlight category and give the rule a short, recognizable name.");
-
-        var titleRow=new DockPanel { Margin=new Thickness(0,0,0,6) };
+        _navigation.Children.Add(StepNavigation());
+        _navigation.Children.Add(new Border{Height=1,Background=Ink("Rule"),Margin=new Thickness(0,0,0,18)});
+        var details=new StackPanel();
+        details.Children.Add(enabled);
         var actions=new WrapPanel { HorizontalAlignment=HorizontalAlignment.Right };
         var reset=ActionButton("Reset rule",()=>{if(Confirm("Restore this rule's bundled default?")){_draft.ResetRule(id);_editingNode=null;Refresh();}});
         reset.IsEnabled=_draft.HasDefault(id); actions.Children.Add(reset);
 
 
-        var meta=new Grid();
-        meta.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(2,GridUnitType.Star) });
-        meta.ColumnDefinitions.Add(new ColumnDefinition { Width=new GridLength(1,GridUnitType.Star) });
-        var title=TextField(String(rule["title"]),120,s=>{rule["title"]=s; Changed();});
-        title.TextAlignment=TextAlignment.Left;
-        title.HorizontalContentAlignment=HorizontalAlignment.Left;
-        var generate=ActionButton("↺",()=>{
-            var value=RuleText.Name(rule, _catalog);
-            if(string.IsNullOrWhiteSpace(value)){Notice("Add a modifier first.",true);return;}
-            title.Text=value[..Math.Min(value.Length,120)];
-        });
-        generate.ToolTip="Generate a name once from the current conditions. This replaces the rule name.";
-        System.Windows.Automation.AutomationProperties.SetName(generate,"Generate name from modifiers");
-        var nameRow=new DockPanel();
-        DockPanel.SetDock(generate,Dock.Right);nameRow.Children.Add(generate);nameRow.Children.Add(title);
-        var name=Labeled("Rule name *",nameRow);
-        System.Windows.Automation.AutomationProperties.SetName(title,"Rule name");
-        var captions=new List<string>();
-        if(rule["createdAt"]!=null)captions.Add("Created "+String(rule["createdAt"]));
-        if((bool?)rule["enabled"]!=true)captions.Add("Disabled");
-        if(String(rule["reviewStatus"])=="candidate")captions.Add("Unreviewed suggestion");
-        captions.Add(HighlightCategories.Find(String(rule["category"]))?.Info??"");
-        var info=Label(string.Join(" · ",captions),10,"PopupMuted");
-        info.TextWrapping=TextWrapping.NoWrap;info.TextTrimming=TextTrimming.CharacterEllipsis;
-        info.ToolTip=info.Text;info.VerticalAlignment=VerticalAlignment.Center;
-        titleRow.Children.Add(info);
         var selector=new ComboBox();
         foreach(var c in HighlightCategories.All.Values)
         {
@@ -81,17 +133,13 @@ internal sealed partial class CommunityRulesWindow : Window
             if(selector.SelectedItem is ComboBoxItem {Tag:string key} && key!=String(rule["category"]))
                 Run(()=>{rule["category"]=key;OpenRule(id);});
         };
-        var category=Labeled("Category",selector);
-        Grid.SetColumn(category,1);meta.Children.Add(name);meta.Children.Add(category);_details.Children.Add(meta);
-        _details.Children.Add(titleRow);
-        var preview=Label("",12,"PopupText");
-        preview.TextWrapping=TextWrapping.Wrap;
-        preview.Margin=new Thickness(88,3,0,6);
-        void Preview(string text)
-        {
-            preview.Visibility=RuleLinks.Render(preview,text)?Visibility.Visible:Visibility.Collapsed;
-        }
-        Help("Explain why the item deserves a second look and which rolls to compare. For a wiki link, use [name](URL).");
+        var search=new StackPanel();
+        _searchPage=search;
+        var market=new DockPanel{Margin=new Thickness(0,0,0,12)};
+        var context=Label(_league+"   ·   "+PriceCheckSettings.ListingLabel(_listing),12,"PopupMuted");
+
+        selector.MaxWidth=300;selector.HorizontalAlignment=HorizontalAlignment.Left;
+        market.Children.Add(selector);search.Children.Add(market);
         var reason=String(rule["reason"]);
         if(String(rule["category"])=="chancing-base")
         {
@@ -104,81 +152,21 @@ internal sealed partial class CommunityRulesWindow : Window
                 var selected=(e.OriginalSource as TextBox)?.Text.Trim()??picker.Text.Trim();
                 if(selected.Length>100 || selected.IndexOfAny(['[',']'])>=0)selected="";
                 var value=selected.Length==0?"":selected==target && reason.Contains("](",StringComparison.Ordinal)?reason:RuleText.Chance(selected);
-                rule["reason"]=value;Preview(RuleText.ChanceDescription(value));Changed();
+                rule["reason"]=value;Changed();
             }));
-            Field(_details,"Unique target *",picker);
-            Preview(RuleText.ChanceDescription(target.Length>0 && !reason.Contains("](")?RuleText.Chance(target):reason));
-            if(target.Length==0)_details.Children.Add(Label("Select the unique outcome to replace the current explanation.",11,"PopupMuted"));
+            Field(details,"Unique target",picker);
         }
         else
         {
-            var explanation=TextField(reason,400,s=>{rule["reason"]=s;Preview(s);Changed();},true);
+            var explanation=TextField(reason,400,s=>{rule["reason"]=s;Changed();},true);
             explanation.ToolTip="Wiki link syntax: [Astramentis](https://www.poe2wiki.net/wiki/Astramentis)";
-            // Show a live character count below the explanation input.
-            var explanationArea=new StackPanel();
-            explanationArea.Children.Add(explanation);
-            var count=Label($"{explanation.Text.Length}/400",11,"PopupMuted");
-            count.HorizontalAlignment=HorizontalAlignment.Right;
-            count.Margin=new Thickness(0,3,0,0);
-            explanation.TextChanged+=(_,_)=>count.Text=$"{explanation.Text.Length}/400";
-            explanation.LostFocus+=(_,_)=>
-            {
-                var trimmed=explanation.Text.Trim();
-                if(trimmed!=explanation.Text)explanation.Text=trimmed;
-            };
-            explanationArea.Children.Add(count);
-            FieldContent(_details,"Explanation *",explanationArea);
-            Preview(reason);
+            explanation.MinHeight=94;
+            explanation.TextAlignment=TextAlignment.Left;
+            explanation.VerticalContentAlignment=VerticalAlignment.Top;
+            explanation.AcceptsReturn=true;
+            explanation.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+            details.Children.Add(Labeled("Why is it valuable?",explanation));
         }
-        _details.Children.Add(preview);
-        var settings=new StackPanel {Margin=new Thickness(6,5,0,6)};
-        CreatorField(rule,settings);
-        settings.Children.Add(Label("Optional guides",14,"Gold"));
-        var guides=_draft.Guides;
-        if(guides.Length>0)
-        {
-            var ids=(rule["strategyIds"] as JsonArray)?.Select(String).ToHashSet()??new HashSet<string>();
-            if(rule["strategyId"]!=null)ids.Add(String(rule["strategyId"]));
-            var linked=Label("",12,"PopupMuted");
-            void UpdateLinks()=>linked.Text=string.Join("\n",guides.Where(g=>ids.Contains(g.Id)).Select(g=>"• "+g.Label));
-            UpdateLinks();
-            settings.Children.Add(linked);
-            var choices=new StackPanel();
-            var group=new Expander { Header=$"Choose guides · {ids.Count} linked",Content=new ScrollViewer {Content=choices,MaxHeight=155,VerticalScrollBarVisibility=ScrollBarVisibility.Auto},Foreground=Ink("PopupText") };
-            foreach(var guide in guides)
-            {
-                var check=new CheckBox { Content=guide.Label,ToolTip=guide.Url,IsChecked=ids.Contains(guide.Id),
-                    Style=(Style)Application.Current.FindResource("CompactCheck"),Margin=new Thickness(4) };
-                check.Click+=(_,_)=>{
-                    if(check.IsChecked==true && ids.Count>=16){check.IsChecked=false;Notice("Select up to 16 guides.",true);return;}
-                    if(check.IsChecked==true)ids.Add(guide.Id);else ids.Remove(guide.Id);
-                    rule.Remove("strategyId");
-                    if(ids.Count==0)rule.Remove("strategyIds");
-                    else rule["strategyIds"]=JsonSerializer.SerializeToNode(guides.Where(g=>ids.Contains(g.Id)).Select(g=>g.Id));
-                    UpdateLinks();
-                    group.Header=$"Choose guides · {ids.Count} linked";
-                    Changed();
-                };
-                choices.Children.Add(check);
-            }
-            settings.Children.Add(group);
-        }
-        var newGuide=new StackPanel();
-        var guideName=TextField("",120,_=>{});
-        var guideUrl=TextField("",500,_=>{});
-        newGuide.Children.Add(Label("Use a descriptive title and a link to the relevant strategy. Select the guide author if known.",11,"PopupMuted"));
-        Field(newGuide,"Title",guideName);
-        Field(newGuide,"URL",guideUrl);
-        string author="";
-        Field(newGuide,"Guide author",ChoiceField(_draft.Creators.Select(c=>new Choice(c.Id,c.DisplayName))
-            .Prepend(new Choice("","Unassigned")).ToArray(),"",s=>author=s));
-        newGuide.Children.Add(Label("Use an HTTPS link to YouTube or Maxroll.",11,"PopupMuted"));
-        newGuide.Children.Add(ActionButton("Add and link guide",()=>{
-            _draft.AddGuide(id,guideName.Text,guideUrl.Text,author);
-            _editingNode=null;
-            Refresh();
-        }));
-        settings.Children.Add(new Expander {Header="+ Link a new guide",Content=newGuide,Foreground=Ink("PopupText")});
         var ruleSound=new CheckBox
         {
             Style=(Style)Application.Current.FindResource("CompactCheck"),
@@ -196,58 +184,75 @@ internal sealed partial class CommunityRulesWindow : Window
             if(ruleSound.IsChecked==true)_previewAudio.Play();
         }));
         feedback.Children.Add(ruleSound);
-        Section("2   Match conditions *","Import an official compressed PoE 2 link or build your own conditions. You can edit imported filters.");
-        var modes=new WrapPanel();
-        var import=new RadioButton {Content="Import search",Foreground=Ink("PopupText"),Margin=new Thickness(0,4,20,6)};
-        var custom=new RadioButton {Content="Create custom rule",Foreground=Ink("PopupText"),IsChecked=true,Margin=new Thickness(0,4,0,6)};
-        modes.Children.Add(import);modes.Children.Add(custom);_details.Children.Add(modes);
-        var fromLink=new StackPanel {Visibility=Visibility.Collapsed};
+        var fromLink=new DockPanel();
         var url=TextField("",12000,_=>{});
+        _undoClear=null;
+        _clearSearch=()=>{
+            if(_undoClear is {} restore)
+            {
+                _undoClear=null;
+                restore();
+            }
+            else
+            {
+                var previous=rule["when"]!;
+                var previousTitle=String(rule["title"]);
+                var previousEditor=_statEditor;
+                var previousUrl=url.Text;
+                bool automatic=_automatic.Contains(id);
+                rule["when"]=new JsonObject{["all"]=new JsonArray()};
+                url.Clear();
+                _undoClear=()=>{
+                    rule["when"]=previous;
+                    rule["title"]=previousTitle;
+                    _statEditor=previousEditor;
+                    if(!automatic)_automatic.Remove(id);
+                    url.Text=previousUrl;
+                };
+            }
+            _editingNode=null;
+            _collapsedGroups.Clear();
+            _foldedSections.Clear();
+            RenderConditions();
+            Changed();
+            _detailScroll.ScrollToTop();
+        };
         url.TextAlignment=TextAlignment.Left;
-        fromLink.Children.Add(Label("Paste the full trade search URL. Short IDs cannot be decoded offline. Tests use your current league and listing settings.",12,"PopupMuted"));
-        fromLink.Children.Add(url);
-        fromLink.Children.Add(ActionButton("Import search",()=>{
+        url.Tag="Paste a full trade search URL";
+        url.ToolTip="Compressed trade URL required. Short IDs cannot be decoded offline.";
+        var import=ActionButton("Import search",()=>{
             var when=RuleSearchImport.Parse(url.Text,_catalog??throw new InvalidDataException("Trade stat catalog unavailable."),_pseudoStats);
             if(!Confirm("Replace the current conditions with this search? Your description and credits will stay unchanged."))return;
             rule["when"]=when;
             _editingNode=null;
-            custom.IsChecked=true;
+            _automatic.Add(id);
             RenderConditions();Changed();
-        }));
-        _details.Children.Add(fromLink);
-        var builder=new StackPanel();
-        _details.Children.Add(builder);
-        void Mode()
-        {
-            builder.Visibility=custom.IsChecked==true?Visibility.Visible:Visibility.Collapsed;
-            fromLink.Visibility=import.IsChecked==true?Visibility.Visible:Visibility.Collapsed;
-        }
-        import.Checked+=(_,_)=>Mode();custom.Checked+=(_,_)=>Mode();
-        builder.Children.Add(Label("AND requires every condition. COUNT sets a minimum. Select a row to edit it. Min and Max are inclusive. Leave a bound empty for an open range.",12,"PopupMuted"));
-        var conditionHeader=new DockPanel { Margin=new Thickness(0,0,0,4) };
-        var groupPicker=GroupPicker(kind=>AddRootCondition(rule,kind));
-        DockPanel.SetDock(groupPicker,Dock.Right);conditionHeader.Children.Add(groupPicker);
-        ComboBox? add=null;
-        add=ChoiceField(Types.Prepend(new Choice("","+ Condition")).ToArray(),"",kind=>
-        {
-            if(kind.Length==0)return;
-            add!.SelectedValue="";
-            Run(()=>AddRootCondition(rule,kind));
         });
-        add.Width=148;add.Margin=new Thickness(0,0,0,4);
-        add.ToolTip="Add a condition to the root group.";DockPanel.SetDock(add,Dock.Right);conditionHeader.Children.Add(add);
-        conditionHeader.Children.Add(Label("Conditions",14,"Gold"));builder.Children.Add(conditionHeader);
-        builder.Children.Add(_conditions);
-        Section("3   Test your rule immediately","Search checks unsaved conditions. Trade opens the website. Expand a check to see up to ten asking prices from each of the last five in-app checks.");
-        _details.Children.Add(_testActions);
-        _details.Children.Add(_activityLine);
-        _details.Children.Add(_history);
-        Section("4   Credit & guides","All credits and guides are optional. You can credit the rule contributor and guide authors separately.");
-        _details.Children.Add(settings);
-        Section("5   When to highlight *","New rules use the current league. Choose Always for every league, or limit the rule to a specific league or its opening days.");
-        ValidityField(rule);
-        Help("Category animation is automatic. Global settings apply to live alerts. Preview uses the Sound checkbox and does not count as a match.");
-        _details.Children.Add(feedback);
+        DockPanel.SetDock(import,Dock.Right);fromLink.Children.Add(import);fromLink.Children.Add(url);
+        search.Children.Add(Columns(_identity,fromLink,true));
+        var types=new StackPanel();
+        var stats=new StackPanel();
+        types.Children.Add(_items);
+        stats.Children.Add(_conditions);
+        search.Children.Add(Columns(types,stats,true));
+        var price=new StackPanel();
+        _pricePage=price;
+        price.Children.Add(DialogLayout.Heading("Market listings"));
+        context.Margin=new Thickness(0,0,0,12);
+        price.Children.Add(context);
+        _testActions.Margin=new Thickness(0,0,0,8);
+        price.Children.Add(_testActions);
+        price.Children.Add(_activityLine);
+        price.Children.Add(_history);
+        details.Children.Add(feedback);
+        var settings=new StackPanel{Margin=new Thickness(0,14,0,0)};
+        ValidityField(rule,settings);
+        details.Children.Add(settings);
+        var credits=new StackPanel{Margin=new Thickness(0,18,0,0)};
+        credits.Children.Add(DialogLayout.Heading("Contributor"));
+        CreatorField(rule,credits);
+        details.Children.Add(credits);
+        GuideField(rule,details);
         var deleteRule=ActionButton("Delete rule…",()=>{
             var nameToDelete=String(rule["title"]).Trim();
             if(nameToDelete.Length==0)nameToDelete=id;
@@ -264,68 +269,26 @@ internal sealed partial class CommunityRulesWindow : Window
         deleteRule.Margin=new Thickness(0,12,0,8);
         deleteRule.ToolTip="Delete locally after confirmation and Save.";
         actions.Children.Add(deleteRule);
-        _details.Children.Add(new Expander {Header="Danger zone",Content=actions,Margin=new Thickness(0,15,0,5),Foreground=deleteRule.Foreground});
+        details.Children.Add(new Expander {Header="Reset or delete",Content=actions,Margin=new Thickness(0,15,0,5),Foreground=deleteRule.Foreground});
+        _details.Children.Add(search);
+        _details.Children.Add(price);
+        var preview=new StackPanel();
+        preview.Children.Add(DialogLayout.Heading("Live preview"));
+        var hint=Label("As shown in the item inspector",12,"PopupMuted");
+        hint.Margin=new Thickness(0,0,0,10);
+        preview.Children.Add(hint);
+        preview.Children.Add(new Border{Background=Ink("PopupSurface"),BorderBrush=Ink("Frame"),
+            BorderThickness=new Thickness(1),Padding=new Thickness(12),Child=_copy});
+        _infoPage=Columns(details,preview,true);
+        _details.Children.Add(_infoPage);
         RenderConditions();
+        Step(0);
     }
 
     private static JsonObject NewCanonicalStat() =>
         new() { ["tradeStat"] = new JsonObject { ["id"] = "" } };
 
-    private void CreatorField(JsonObject rule,Panel settings)
-    {
-        var creators=_draft.Creators.ToArray();
-        string selected=String(rule["creatorId"]);
-        var row=new DockPanel();
-        var form=new StackPanel {Visibility=Visibility.Collapsed,Margin=new Thickness(0,0,0,6)};
-        void Edit(RuleCreator? previous)
-        {
-            form.Children.Clear();
-            form.Visibility=Visibility.Visible;
-            var name=TextField(previous?.Name??"",50,_=>{});
-            Field(form,"Name",name);
-            var credential=TextField(previous?.Credential??"",100,_=>{});
-            credential.ToolTip="Optional short description of your experience or specialty, e.g. Expedition farming guides.";
-            Field(form,"Credential",credential);
-            var urls=new Dictionary<string,TextBox>();
-            foreach(string platform in RuleCreator.Platforms)
-            {
-                var input=TextField(previous?.Links.GetValueOrDefault(platform)??"",200,_=>{});
-                input.ToolTip="Optional HTTPS profile URL";
-                urls.Add(platform,input);
-                Field(form,platform,input);
-            }
-            var actions=new WrapPanel {Margin=new Thickness(88,0,0,0)};
-            actions.Children.Add(ActionButton(previous==null?"Add and assign":"Update profile",()=>{
-                string id=_draft.SaveCreator(previous?.Id,name.Text,urls.Where(x=>x.Value.Text.Trim().Length>0)
-                    .ToDictionary(x=>x.Key,x=>x.Value.Text.Trim()),credential.Text);
-                rule["creatorId"]=id;
-                Refresh();
-            }));
-            actions.Children.Add(ActionButton("Cancel",()=>form.Visibility=Visibility.Collapsed));
-            form.Children.Add(actions);
-            name.Focus();
-        }
-        var add=ActionButton("+ Profile",()=>Edit(null));
-        var edit=ActionButton("Edit profile",()=>Edit(creators.Single(c=>c.Id==selected)));
-        edit.ToolTip="Updates all rules using this profile.";
-        void Update() => edit.Visibility=selected.StartsWith("local-",StringComparison.Ordinal)?Visibility.Visible:Visibility.Collapsed;
-        Update();
-        foreach(var action in new[]{add,edit}){DockPanel.SetDock(action,Dock.Right);row.Children.Add(action);}
-        var picker=ChoiceField(creators.Select(c=>new Choice(c.Id,c.DisplayName+(c.Id.StartsWith("local-",StringComparison.Ordinal)?" · local":""))).Prepend(new Choice("","Unassigned")).ToArray(),selected,id=>{
-            selected=id;
-            if(id.Length==0)rule.Remove("creatorId");else rule["creatorId"]=id;
-            form.Visibility=Visibility.Collapsed;
-            Update();
-            Changed();
-        });
-        picker.IsTextSearchEnabled=true;
-        picker.ToolTip="Type the first letters to select a creator.";
-        Field(row,"Contributor",picker);
-        settings.Children.Add(row);
-        settings.Children.Add(form);
-    }
-
-    private void ValidityField(JsonObject rule)
+    private void ValidityField(JsonObject rule,Panel settings)
     {
         var period=rule["validity"] as JsonObject;
         var mode=period==null?"always":period["days"]!=null?"days":
@@ -351,7 +314,7 @@ internal sealed partial class CommunityRulesWindow : Window
             league.IsReadOnly=mode=="current";
             timed.Visibility=mode=="days"?Visibility.Visible:Visibility.Collapsed;
         }
-        Field(_details,"Active *",ChoiceField([new("always","Always"),new("current","Current league"),new("league","Specific league"),new("days","First days of a league")],mode,key=>{
+        Field(settings,"Active",ChoiceField([new("always","Always"),new("current","Current league"),new("league","Specific league"),new("days","First days of a league")],mode,key=>{
             mode=key;
             rule.Remove("validity");
             period=null;
@@ -368,6 +331,6 @@ internal sealed partial class CommunityRulesWindow : Window
             }
             Paint();Changed();
         }));
-        Paint();_details.Children.Add(controls);
+        Paint();settings.Children.Add(controls);
     }
 }

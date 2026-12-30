@@ -16,7 +16,10 @@ public static class RuleProposal
         string title=(string)rule["title"]!;
         string reason=(string)rule["reason"]!;
         string summary=(title+" — "+reason).ReplaceLineEndings(" ").Replace("~","-");
-        string body="Please review this DivineTrade rule.\n\n~~~text\n"+summary+
+        using var doc=JsonDocument.Parse(shared);
+        string credit=RuleCreator.Read(doc.RootElement).GetValueOrDefault((string?)rule["creatorId"]??"")?.DisplayName??"Anonymous";
+        credit=credit.ReplaceLineEndings(" ").Replace("~","-");
+        string body="Please review this DivineTrade rule. Contributor attribution is not authenticated.\n\n~~~text\n"+summary+"\nContributor: "+credit+
             "\n~~~\n\n<details><summary>Rule and contributor data</summary>\n\n"+
             Marker+pack.ToJsonString()+"\n~~~\n\n</details>";
         string url=Target+Uri.EscapeDataString("[Rule] "+title.ReplaceLineEndings(" ").Replace("@",""))+

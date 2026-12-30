@@ -172,7 +172,6 @@ public sealed class CommunityRuleEditorDraft
     }
 
     public Guid? ContributorKey { get; set; }
-    public string DefaultContributor { get; set; } = "";
 
     public string AddRule(string? currentLeague=null)
     {
@@ -186,18 +185,8 @@ public sealed class CommunityRuleEditorDraft
             ["evidence"] = new JsonArray(), ["reviewNotes"] = "Personal rule.",
             ["when"] = new JsonObject { ["all"] = new JsonArray(new JsonObject { ["rarity"] = new JsonArray(JsonValue.Create("Magic")) }) }
         };
-        var name=DefaultContributor.Trim();
-        if(name.Length>0)
-        {
-            ContributorKey ??= Guid.NewGuid();
-            var profiles=ReadCreators();
-            var key="local-"+ContributorKey.Value.ToString("N");
-            // Only reuse an explicitly configured local identity, never someone else's display name.
-            if(profiles.ContainsKey(key))rule["creatorId"]=key;
-            else if(!profiles.Values.Any(c=>c.Name.Equals(name,StringComparison.OrdinalIgnoreCase)) &&
-                (_pack["creators"]?.AsArray().Count??0)<100)
-                rule["creatorId"]=SaveCreator(null,name,new Dictionary<string,string>(),newKey:ContributorKey);
-        }
+        // A new local draft has no claimed contributor. An optional
+        // attribution must be chosen explicitly; a local nickname is not identity.
         if(!string.IsNullOrWhiteSpace(currentLeague))
             rule["validity"]=new JsonObject {["league"]=currentLeague.Trim()};
         _pack["rules"]!.AsArray().Add(rule);
@@ -214,11 +203,35 @@ public sealed class CommunityRuleEditorDraft
         _pack["rules"]!.AsArray().Remove(rule);
     }
 
+    public StrategyGuide[] LinkedGuides(string ruleId)
+    {
+        var ids=GuideIds(Find(_pack,ruleId)??throw new InvalidDataException("Select a rule."));
+        return Guides.Where(g=>ids.Contains(g.Id)).ToArray();
+    }
+
+    public void SetGuideLinked(string ruleId,string guideId,bool linked)
+    {
+        var rule=Find(_pack,ruleId)??throw new InvalidDataException("Select a rule.");
+        if(!Guides.Any(g=>g.Id==guideId))throw new InvalidDataException("Unknown guide.");
+        var ids=GuideIds(rule);
+        if(linked)
+        {
+            if(ids.Contains(guideId))return;
+            if(ids.Count>=16)throw new InvalidDataException("Select up to 16 guides.");
+            ids.Add(guideId);
+        }
+        else if(!ids.Remove(guideId))return;
+        rule.Remove("strategyId");
+        if(ids.Count==0)rule.Remove("strategyIds");
+        else rule["strategyIds"]=JsonSerializer.SerializeToNode(ids.Order(StringComparer.Ordinal));
+    }
+
     public void AddGuide(string ruleId,string title,string url,string creatorId)
     {
         var next=Copy(_pack);
         var rule=Find(next,ruleId)??throw new InvalidDataException("Select a rule.");
         var ids=GuideIds(rule);
+        if(ids.Count>=16)throw new InvalidDataException("Select up to 16 guides.");
         var guides=(next["strategies"]??=new JsonArray()).AsArray();
         if(guides.Any(g=>(string?)g!["url"]==url.Trim()))throw new InvalidDataException("This guide already exists. Select it from Guides.");
         var guideId="guide-"+Guid.NewGuid().ToString("N");
@@ -335,6 +348,18 @@ public sealed class CommunityRuleEditorDraft
         return null;
     }
 
+    public string TestSnapshot(string id)
+    {
+        var rule=Find(_pack,id) ?? throw new InvalidDataException("Rule not found.");
+        var copy=Copy(_pack);
+        var test=Copy(rule);
+        if(string.IsNullOrWhiteSpace((string?)test["reason"]))test["reason"]="Preview";
+        test["reviewStatus"]="personal";
+        test["enabled"]=true;
+        copy["rules"]=new JsonArray(test);
+        return copy.ToJsonString();
+    }
+
     public string ValidatedText()
     {
         var copy = Copy(_pack);
@@ -400,7 +425,7 @@ public sealed class CommunityRuleEditorDraft
     // but weights belong only to weighted groups and group bounds are new defaults.
     public static JsonObject ChangeStatGroup(JsonObject node,string next)
     {
-        if(RuleOperators.Of(node).Shape!=RuleShape.StatGroup)
+        if(!TradeGroupEditor.IsGroup(node))
             throw new ArgumentException("Expected a stat group.",nameof(node));
         var target=RuleOperators.Get(next);
         if(!target.GroupPicker) throw new ArgumentException("Unsupported group type.",nameof(next));
@@ -414,6 +439,33 @@ public sealed class CommunityRuleEditorDraft
         if(target.Shape==RuleShape.Conditions)replacement[next]=filters;
         else replacement[next]!["filters"]=filters;
         return replacement;
+    }
+
+    // A negated list excludes each state independently. A positive list is an OR
+    // and must stay in the expression editor.
+    public static void SetTradeFlag(JsonArray conditions, JsonObject? current, string key, string option)
+    {
+        var flag=RuleTradeConverter.State(key,"true") ?? throw new ArgumentException(nameof(key));
+        var state=(flag["not"]??flag)["state"]![0]!.GetValue<string>();
+        var next=option=="any"?null:RuleTradeConverter.State(key,option) ?? throw new ArgumentException(nameof(option));
+        if(current!=null)
+        {
+            var states=(current["not"]??current)["state"]!.AsArray();
+            var value=states.Single(v=>v!.GetValue<string>()==state);
+            if(states.Count==1)
+            {
+                if(next==null)conditions.Remove(current);
+                else conditions[conditions.IndexOf(current)]=next;
+                return;
+            }
+            if(current["not"]==null)throw new InvalidOperationException("Keep alternatives grouped.");
+            if(next?["not"]!=null)return;
+            if(next!=null && conditions.Count>=RuleOperators.MaxChildren)throw new InvalidDataException("This group is full.");
+            states.Remove(value);
+        }
+        if(next==null)return;
+        if(conditions.Count>=RuleOperators.MaxChildren)throw new InvalidDataException("This group is full.");
+        conditions.Add(next);
     }
 
     // Invalid intermediate input is retained as a string, so navigating away

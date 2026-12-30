@@ -38,7 +38,7 @@ public static class CanonicalStatResolver
             // A comparable explicit ID remains useful to ordinary rules. A
             // source-specific rule made from Base item must also match the
             // observed fracture/craft/desecration, not an ordinary lookalike.
-            if (TradeStatCatalog.SourcePrefix(CandidateKind(group),group.Source) is "fractured." or "crafted." or "desecrated.")
+            if (TradeStatCatalog.SourcePrefix(CandidateKind(group),group.Source,item) is "fractured." or "crafted." or "desecrated.")
             {
                 var exactRow=row with { Mapping=null };
                 var exact=Resolve(catalog,exactRow,group,item,matchExactSource:true);
@@ -136,7 +136,7 @@ public static class CanonicalStatResolver
                 var exact=options.Where(o=>!o.Fallback).ToArray();
                 if(exact.Length>0)options=exact;
                 if(options.Length!=1 && !collision.Options.All(o=>o.Source!=null))
-                    return new(null,"No unique context for this stat",catalog.Candidates(template,CandidateKind(group),group?.Source).Select(s=>s.Id).ToArray());
+                    return new(null,"No unique context for this stat",catalog.Candidates(template,CandidateKind(group),group?.Source,item).Select(s=>s.Id).ToArray());
                 if(options.Length==1)
                 {
                     var option=options[0];
@@ -146,12 +146,12 @@ public static class CanonicalStatResolver
                 }
             }
         }
-        var candidates=catalog.Candidates(template,CandidateKind(group),group?.Source);
+        var candidates=catalog.Candidates(template,CandidateKind(group),group?.Source,item);
         bool appliedFallback=false;
         if(rule?.FallbackReplacement is { Length:2 } replacement && candidates.Count==0)
         {
             template=TradeStatCatalog.WithoutSourceTag(template).Replace(replacement[0],replacement[1],StringComparison.OrdinalIgnoreCase);
-            candidates=catalog.Candidates(template,CandidateKind(group),group?.Source);
+            candidates=catalog.Candidates(template,CandidateKind(group),group?.Source,item);
             appliedFallback=true;
         }
         var matches=candidates.Where(s=>TradeFilters.IsSupportedStatId(s.Id,row.Field==TradeField.PseudoStat))

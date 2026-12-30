@@ -65,6 +65,25 @@ public sealed partial class TradeStatCatalog
 
     // Search is presentation-only: callers must persist the selected official ID, never the label.
     // A leading ~ enables token-based fuzzy matching, as on the trade website.
+    public string EditorGroup(string id)=>_byId.GetValueOrDefault(id)?.Group??"";
+    public string EditorText(string id)
+    {
+        var label=DisplayTextForId(this,id);
+        var suffix=" ["+EditorGroup(id)+"]";
+        return label.EndsWith(suffix,StringComparison.OrdinalIgnoreCase)?label[..^suffix.Length]:label;
+    }
+
+    // Limit within each source so a common Explicit match never hides a rarer source.
+    public IEnumerable<IGrouping<string,TradeStat>> EditorGroups(string query,Func<string,bool> include)
+    {
+        bool empty=string.IsNullOrWhiteSpace(query);
+        var matches=empty?_byId.Values.AsEnumerable():SearchForEditor(query,int.MaxValue,include);
+        string[] order=["Pseudo","Explicit","Implicit","Fractured","Crafted","Enchant","Augment","Desecrated","Sanctum"];
+        var grouped=matches.ToLookup(s=>s.Group,StringComparer.OrdinalIgnoreCase);
+        return order.SelectMany(key=>grouped[key].Where(s=>!empty || include(s.Id)).Take(empty?12:70))
+            .GroupBy(s=>s.Group,StringComparer.OrdinalIgnoreCase);
+    }
+
     public IReadOnlyList<TradeStat> SearchForEditor(string query, int limit = 60, Func<string,bool>? include = null)
     {
         var fuzzy = query.TrimStart().StartsWith("~", StringComparison.Ordinal);
@@ -137,17 +156,17 @@ public sealed partial class TradeStatCatalog
     // Never collapse multiple IDs into one just because their text is identical.
     public IReadOnlyList<TradeStat> Candidates(string mod, ModifierKind? kind) => Candidates(mod, kind, null);
 
-    public IReadOnlyList<TradeStat> Candidates(string mod, ModifierKind? kind, string? source)
+    public IReadOnlyList<TradeStat> Candidates(string mod, ModifierKind? kind, string? source, ParsedItem? item = null)
     {
         var matches = Candidates(mod);
-        var prefix = SourcePrefix(kind, source);
+        var prefix = SourcePrefix(kind, source, item);
         if (prefix is not null) return matches.Where(x => x.Id.StartsWith(prefix, StringComparison.Ordinal)).ToArray();
         if (!string.IsNullOrWhiteSpace(source)) return []; // unrecognized source, not ordinary explicit
         return kind is null or ModifierKind.Unknown ? matches : [];
     }
 
     // Shared by exact-source trade resolution and base comparisons.
-    internal static string? SourcePrefix(ModifierKind? kind, string? source)
+    internal static string? SourcePrefix(ModifierKind? kind, string? source, ParsedItem? item = null)
     {
         // Advanced item source takes precedence over prefix/suffix classification.
         // Never silently fall back to another group when the source is known.
@@ -167,9 +186,15 @@ public sealed partial class TradeStatCatalog
             "prefix" or "suffix" => "explicit.",
             _ => null
         };
-        if (sourcePrefix is not null) return sourcePrefix;
+        // The game prints ordinary Relic affixes as Prefix/Suffix, but the
+        // official stat IDs for that entire item category are sanctum.*.
+        // Keep explicitly tagged alternate sources and unknown sources intact.
+        // Never fall back to an unrelated namespace if the catalog lacks an ID.
+        string? Context(string? prefix) => prefix == "explicit." && item is not null && EndgamePricing.IsRelic(item)
+            ? "sanctum." : prefix;
+        if (sourcePrefix is not null) return Context(sourcePrefix);
         if (!string.IsNullOrWhiteSpace(source)) return null;
-        return kind switch
+        return Context(kind switch
         {
             ModifierKind.Prefix or ModifierKind.Suffix or ModifierKind.Explicit => "explicit.",
             ModifierKind.Implicit => "implicit.",
@@ -179,7 +204,7 @@ public sealed partial class TradeStatCatalog
             ModifierKind.Unique => "explicit.",
 
             _ => null
-        };
+        });
     }
     internal static bool IsUnscalable(string text) => Unscalable().IsMatch(Annotation().Replace(text.Trim(), ""));
     internal static string WithoutSourceTag(string text)
@@ -200,7 +225,7 @@ public sealed partial class TradeStatCatalog
     }
     [GeneratedRegex(@"(?<![\d#])[0-9]+(?:\.[0-9]+)?", RegexOptions.CultureInvariant)] private static partial Regex Numeric();
     [GeneratedRegex(@"\+(?=[0-9#])", RegexOptions.CultureInvariant)] private static partial Regex PositiveSign();
-    [GeneratedRegex(@"\s*\((?:explicit|implicit|crafted|enchant|rune|added rune|augment|added augment|fractured|desecrated|sanctified|bonded|socketed|scourge)\)\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex Annotation();
+    [GeneratedRegex(@"\s*\((?:explicit|implicit|crafted|enchant|rune|added rune|augment|added augment|fractured|desecrated|sanctified|sanctum|bonded|socketed|scourge)\)\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex Annotation();
     [GeneratedRegex(@"\s*[—–-]\s*Unscalable Value\s*$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex Unscalable();
     [GeneratedRegex(@"\s+", RegexOptions.CultureInvariant)] private static partial Regex Space();
 }

@@ -47,9 +47,9 @@ Das Beispiel zeigt einen Treffer der gemeinsamen Regel. Trifft zusätzlich die A
 
 ## So entsteht ein Beitrag
 
-**Im Editor** mit Ctrl+Alt+R eine Regel auswählen. Unter „Contributor, guides & alerts“ ein Profil zuordnen und passende Guides markieren. Mit „+ Guide“ einen YouTube- oder Maxroll-Link und den Guide-Autor hinterlegen. „Test clipboard“ prüft den aktuellen Entwurf in der ausgewählten Liga. Save speichert lokal.
+**Im Editor** mit Ctrl+Alt+R eine Regel auswählen. Unter „Context & Preview“ ist der Contributor standardmäßig Anonymous. Bei Bedarf eine nicht authentifizierte Zuordnung explizit auswählen und passende Guides verlinken. Mit „+ Guide“ einen YouTube- oder Maxroll-Link und den Guide-Autor hinterlegen. „Test clipboard“ prüft den aktuellen Entwurf in der ausgewählten Liga. Save speichert lokal.
 
-**Eine Regel teilen** über „Share rule…“. In der Vorschau stehen die Regel, ihre Quellen, verknüpfte Guides und beteiligte lokale Profile. Namen, Links und Notizen vor der Weitergabe prüfen. „Save rule…“ speichert eine Datei für Discord. „Manage packs → Export“ ist weiterhin die vollständige Konfiguration.
+**Eine Regel teilen** über „Share rule…“. In der Vorschau stehen die Regel, ihre Quellen, verknüpfte Guides und beteiligte lokale Profile. Namen, Links und Notizen vor der Weitergabe prüfen. Contributor-Namen sind keine authentifizierten Identitäten. „Save rule…“ speichert eine Datei für Discord. „Manage packs → Export“ ist weiterhin die vollständige Konfiguration.
 
 **Mit GitHub** öffnet „Suggest on GitHub“ einen vorausgefüllten Entwurf. Die Daten gehen beim Öffnen an GitHub und können im Browserverlauf stehen. Das Issue wird erst beim Absenden öffentlich.
 

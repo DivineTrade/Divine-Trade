@@ -18,6 +18,7 @@ public static class EndgamePricing
     internal static bool IsTablet(string itemClass) => itemClass.Equals("Precursor Tablets", StringComparison.OrdinalIgnoreCase) ||
         itemClass.Equals("Tablets", StringComparison.OrdinalIgnoreCase) ||
         itemClass.Equals("Tablet", StringComparison.OrdinalIgnoreCase);
+    public static bool IsRelic(ParsedItem item) => TradeCategories.ForItemClass(item.ItemClass)?.Id == "sanctum.relic";
     public static bool IsWaystone(ParsedItem item) => item.ItemClass.Equals("Waystones", StringComparison.OrdinalIgnoreCase);
     private static readonly HashSet<string> CommodityClasses = new(StringComparer.OrdinalIgnoreCase)
     {

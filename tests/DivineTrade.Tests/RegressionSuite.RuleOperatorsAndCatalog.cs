@@ -8,6 +8,121 @@ internal sealed partial class RegressionSuite
 {
     private void RuleOperatorsAndCatalog()
     {
+        Test("Stat picker separates cold resistance sources and Sanctum stats by official ID",()=>{
+            var catalog=testTradeCatalog;
+            bool Include(string id)=>StatCapabilities.For(id,catalog,GameCatalogs.Default.Pseudo).Local;
+            const string order="Pseudo,Explicit,Implicit,Fractured,Crafted,Enchant,Augment,Desecrated";
+            foreach(var query in new[]{"","cold resistance","~resistance cold"})
+            {
+                var groups=catalog.EditorGroups(query,Include).ToArray();
+                Equal(query==""?order+",Sanctum":order,string.Join(",",groups.Select(g=>g.Key)));
+                foreach(var group in groups)
+                {
+                    Equal(true,group.All(stat=>Include(stat.Id) && catalog.EditorGroup(stat.Id)==group.Key));
+                    Equal(false,catalog.EditorText(group.First().Id).EndsWith(" ["+group.Key+"]"));
+                }
+            }
+            Equal("Augment",catalog.EditorGroup("rune.stat_4220027924"));
+            Equal(catalog.EditorText("explicit.stat_4220027924"),catalog.EditorText("implicit.stat_4220027924"));
+        });
+        Test("Staff alternatives display as COUNT without changing the saved rule or trade branches",()=>{
+            var pack=JsonNode.Parse(CommunityPackText())!;
+            var rule=pack["rules"]!.AsArray().Single(r=>r!["title"]!.GetValue<string>().StartsWith("Rare staff ·"))!;
+            var when=rule["when"]!;
+            var root=when["all"]!.AsArray();
+            var initial=when.ToJsonString();
+            var editor=new TradeGroupEditor(root);
+            Equal("all,count,count",string.Join(",",editor.Groups.Select(g=>TradeGroupEditor.DisplayType(g).Key)));
+            var alternatives=editor.Groups[1];
+            editor.SetGroupBound(alternatives,"min","1");
+            Equal(initial,when.ToJsonString());
+            Equal(3,RuleTradeSearch.Create(JsonSerializer.SerializeToElement(when),testTradeCatalog,"Standard","securable").Length);
+            var filters=editor.Filters(alternatives);
+            foreach(var filter in filters.Skip(1))editor.RemoveFilter(alternatives,filter);
+            Equal(1,editor.Filters(alternatives).Length);
+            Equal(1,RuleTradeSearch.Create(JsonSerializer.SerializeToElement(when),testTradeCatalog,"Standard","securable").Length);
+            Equal(6,editor.Filters(editor.Groups[2]).Length);
+        });
+        Test("Stat-only ORs support edits while mixed item alternatives stay intact",()=>{
+            var root=JsonNode.Parse("""[{"any":[{"any":[{"tradeStat":{"id":"a","min":7}}]},{"tradeStat":{"id":"b"}}]},{"any":[{"itemLevel":{"min":80}},{"tradeStat":{"id":"c"}}]}]""")!.AsArray();
+            var editor=new TradeGroupEditor(root);
+            Equal(1,editor.Groups.Count);
+            var group=editor.Groups[0];
+            var first=editor.Filters(group)[0];
+            editor.SetGroupBound(group,"min","2");
+            Equal(2,(int)group["count"]!["min"]!);
+            Equal(true,editor.Filters(group)[0]==first);
+            Equal(7,(int)first["tradeStat"]!["min"]!);
+            Equal(false,TradeGroupEditor.IsGroup(root[1]!.AsObject()));
+        });
+        Test("First X clears direct stats only, later X removes the group",()=>{
+            var root=JsonNode.Parse("""[{"rarity":["Rare"]},{"tradeStat":{"id":"a"}},{"tradeStat":{"id":"b"}},{"count":{"min":1,"filters":[{"tradeStat":{"id":"c"}}]}}]""")!.AsArray();
+            var editor=new TradeGroupEditor(root);
+            var first=editor.Groups[0];
+            var other=editor.Groups[1];
+            var saved=other.ToJsonString();
+            editor.ClearFirstGroup();
+            editor.ClearFirstGroup();
+            Equal(2,editor.Groups.Count);
+            Equal(true,editor.Groups[0]==first);
+            Equal(0,editor.Filters(first).Length);
+            Equal(2,root.Count);
+            Equal("Rare",(string?)root[0]!["rarity"]![0]);
+            Equal(saved,root[1]!.ToJsonString());
+            editor.RemoveGroup(other);
+            Equal(1,root.Count);
+            Equal(1,editor.Groups.Count);
+            editor.AddFilter(first,"d");
+            Equal(1,editor.Filters(first).Length);
+        });
+        Test("Clear preserves first group type and limits when refilled",()=>{
+            var root=JsonNode.Parse("""[{"weightedSum":{"min":7,"max":20,"filters":[{"tradeStat":{"id":"a"},"weight":2}]}},{"none":{"filters":[{"tradeStat":{"id":"b"}}]}}]""")!.AsArray();
+            var editor=new TradeGroupEditor(root);
+            var first=editor.Groups[0];
+            editor.ClearFirstGroup();
+            Equal(1,root.Count);
+            editor.AddFilter(first,"c");
+            Equal(7,(int)root[0]!["weightedSum"]!["min"]!);
+            Equal(20,(int)root[0]!["weightedSum"]!["max"]!);
+            Equal(1,(int)editor.Filters(first)[0]["weight"]!);
+            Equal(true,root[1]!["none"]!=null);
+        });
+        Test("Trade groups keep item conditions separate and protect the first group",()=>{
+            var root=JsonNode.Parse("""[{"rarity":["Rare"]},{"tradeStat":{"id":"a","min":8}},{"itemLevel":{"min":80}},{"tradeStat":{"id":"b"}}]""")!.AsArray();
+            var original=root.ToJsonString();
+            var editor=new TradeGroupEditor(root);
+            Equal(original,root.ToJsonString());
+            Throws<InvalidOperationException>(()=>editor.RemoveGroup(editor.Groups[0]));
+            editor.ChangeType(editor.Groups[0],"weightedSum");
+            var first=editor.Groups[0];
+            Equal(2,editor.Filters(first).Length);
+            Equal(1,(int)editor.Filters(first)[0]["weight"]!);
+            Equal(8,(int)editor.Filters(first)[0]["tradeStat"]!["min"]!);
+            Equal("Rare",(string?)root[0]!["rarity"]![0]);
+            Equal(80,(int)root[2]!["itemLevel"]!["min"]!);
+            editor.ChangeType(first,"all");
+            Equal(false,editor.Filters(editor.Groups[0])[0].ContainsKey("weight"));
+        });
+        Test("Trade groups attach on selection, detach on last deletion and retain order",()=>{
+            var root=new JsonArray();
+            var editor=new TradeGroupEditor(root);
+            editor.AddGroup("all");
+            editor.AddGroup("count");
+            Equal(0,root.Count);
+            var count=editor.Groups[2];
+            editor.AddFilter(count,"b");
+            editor.AddFilter(editor.Groups[1],"a");
+            Equal(true,root[1]==count);
+            editor.RemoveFilter(count,editor.Filters(count).Single());
+            Equal(1,root.Count);
+            editor.ChangeType(count,"if");
+            editor.AddFilter(editor.Groups[2],"c");
+            Equal(true,root[1]!["if"]!=null);
+            editor.RemoveGroup(editor.Groups[2]);
+            editor.RemoveGroup(editor.Groups[1]);
+            Equal(0,root.Count);
+            Equal(1,editor.Groups.Count);
+        });
         // P1: the external schema remains data-only, while C# owns executable semantics.
         Test("P1: operator registry and published schema agree on all shapes, choices and bounds",()=>{
             using var doc=JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"data","community-rules.schema.json")));

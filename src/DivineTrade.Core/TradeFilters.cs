@@ -73,7 +73,7 @@ public static class TradeFilters
                     {
                         string label = string.Join("\n", group.Lines.Skip(start).Take(len)
                             .Select(l => TradeStatCatalog.WithoutSourceTag(DisplayText(l))));
-                        var candidates = catalog.Candidates(label, group.Kind, group.Source);
+                        var candidates = catalog.Candidates(label, group.Kind, group.Source, item);
                         if (!candidates.Any(stat => stat.Text.Contains('\n') && IsSupportedStatId(stat.Id, false))) continue;
                         multi[$"mod:{g}:{start}"] = len;
                         for (int k = start; k < start + len; k++) multiKeys.Add($"mod:{g}:{k}");
@@ -163,7 +163,7 @@ public static class TradeFilters
                     actual = null;
                 else if (catalog is not null)
                 {
-                    var matched = catalog.Candidates(text, CanonicalStatResolver.CandidateKind(group), group.Source)
+                    var matched = catalog.Candidates(text, CanonicalStatResolver.CandidateKind(group), group.Source, item)
                         .Where(s => IsSupportedStatId(s.Id, false)).ToArray();
                     if (matched.Length > 0)
                     {
@@ -186,7 +186,7 @@ public static class TradeFilters
                            alternative.BaseType!=null && alternative.BaseType!=item.BaseType ||
                            alternative.UniqueName!=null && !(group is {IsAdvanced:true,Kind:ModifierKind.Unique} &&
                                string.IsNullOrEmpty(group.Source) && UniqueInspectionSearch.IsEligible(item) && alternative.UniqueName==item.Name))continue;
-                        var ids=catalog.Candidates(text,CanonicalStatResolver.CandidateKind(group),group.Source).Select(s=>s.Id);
+                        var ids=catalog.Candidates(text,CanonicalStatResolver.CandidateKind(group),group.Source,item).Select(s=>s.Id);
                         if(alternative.Ids.ToHashSet(StringComparer.Ordinal).SetEquals(ids))
                             row=row with {Alternative=alternative};
                     }

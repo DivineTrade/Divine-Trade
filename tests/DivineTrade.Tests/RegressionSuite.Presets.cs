@@ -116,6 +116,64 @@ internal sealed partial class RegressionSuite
             Equal(0,prefix.Evaluate(full).Matches.Count);
             Equal(0,rules.Evaluate(Analyze(raw+"\n--------\nFractured Item"),"Standard").Matches.Count);
         });
+        Test("Relics: canonical base, selectable Sanctum stats and rule roundtrip",()=>{
+            const string honour="sanctum.stat_1583320325", resistance="sanctum.stat_2287831219";
+            var raw=Fixture("enlivening-urn-relic.txt");
+            var analysis=Analyze(raw);
+            Equal("Urn Relic",InspectionLayout.Title(analysis.Item));
+            Equal(2,analysis.Item.Modifiers.Count);
+            Equal(3,analysis.Item.Modifiers[0].Tier);
+            Equal(1,analysis.Item.Modifiers[1].Tier);
+            Equal(17m,analysis.Canonical.Single(c=>c.Id==honour).Value);
+            Equal(20m,analysis.Canonical.Single(c=>c.Id==resistance).Value);
+            var initial=ModsDraft(Presets(analysis));
+            Equal("Urn Relic",initial.Choices.Single(c=>c.Row.Field==TradeField.BaseType && c.Selected).Option);
+            Equal(2,initial.Choices.Count(c=>c.Row.Field==TradeField.ExactStat));
+            Equal(honour,initial.Choices.Single(c=>c.Row.Key=="mod:0:0").TradeId);
+            Equal(resistance,initial.Choices.Single(c=>c.Row.Key=="mod:1:0").TradeId);
+            Equal("17",initial.Choices.Single(c=>c.TradeId==honour).Minimum);
+            Equal("20",initial.Choices.Single(c=>c.TradeId==resistance).Minimum);
+            var draft=initial with {Choices=initial.Choices.Select(c=>c.Row.Field==TradeField.ExactStat?c with {Selected=true,Minimum=c.TradeId==honour?"16":"19"}:c).ToArray()};
+            var link=TradeFilters.Build(draft);
+            Equal(0,link.Warnings.Count);
+            var q=Query(link);
+            Equal("Urn Relic",q.GetProperty("type").GetString());
+            var stats=q.GetProperty("stats")[0].GetProperty("filters").EnumerateArray().ToArray();
+            Equal(2,stats.Length);
+            Equal(16m,stats.Single(f=>f.GetProperty("id").GetString()==honour).GetProperty("value").GetProperty("min").GetDecimal());
+            Equal(19m,stats.Single(f=>f.GetProperty("id").GetString()==resistance).GetProperty("value").GetProperty("min").GetDecimal());
+            var starter=CommunityPackText();
+            var editor=new CommunityRuleEditorDraft(starter,starter);
+            var id=new SearchRuleSeed(analysis.Item,draft).AddTo(editor,out var missing,game.Trade,game.Pseudo);
+            Equal(0,missing.Length);
+            var rule=editor.Rules.Single(r=>(string?)r["id"]==id);
+            Equal(false,rule.ContainsKey("creatorId"));
+            rule["enabled"]=true;
+            Equal(true,ParseRules(editor.ValidatedText()).Evaluate(analysis,"Standard").Matches.Any(m=>m.Id==id));
+            var again=RuleTradeSearch.Create(System.Text.Json.JsonSerializer.SerializeToElement(rule["when"]),game.Trade!,"Standard","securable").Single();
+            Equal(0,TradeFilters.Build(again.Draft).Warnings.Count);
+            Equal(true,again.Draft.Choices.Any(c=>c.TradeId==honour && c.Minimum=="16"));
+            Equal(true,again.Draft.Choices.Any(c=>c.TradeId==resistance && c.Minimum=="19"));
+            Equal(true,game.Trade!.EditorGroups("Honour restored",id=>StatCapabilities.For(id,game.Trade,game.Pseudo).Local)
+                .Any(g=>g.Key=="Sanctum" && g.Any(s=>s.Id==honour)));
+        });
+        Test("All catalogued Relic bases share the same source; basic copies and unknown sources stay safe",()=>{
+            var raw=Fixture("enlivening-urn-relic.txt");
+            foreach(var name in game.Bases.Bases("Relics"))
+            {
+                var relic=Analyze(raw.Replace("Urn Relic",name));
+                Equal(name,relic.Item.CanonicalBaseType);
+                Equal(2,relic.Canonical.Count(c=>c.Id.StartsWith("sanctum.")));
+            }
+            var basic=System.Text.RegularExpressions.Regex.Replace(raw,@"(?m)^\{[^\r\n]+\}\r?\n|\([0-9]+-[0-9]+\)","");
+            var copy=Analyze(basic);
+            Equal("Urn Relic",copy.Item.CanonicalBaseType);
+            Equal(2,copy.Canonical.Count(c=>c.Id.StartsWith("sanctum.")));
+            var wrongClass=Analyze(raw.Replace("Item Class: Relics","Item Class: Rings"));
+            Equal(false,wrongClass.Canonical.Any(c=>c.Id.StartsWith("sanctum.")));
+            var future=Analyze(raw.Replace("Prefix Modifier","Unknown Modifier"));
+            Equal(false,future.Canonical.Any(c=>c.Id=="sanctum.stat_1583320325"));
+        });
         Test("central presets: no-hit Delirium uses actual rolls and supports safe auto-search",()=>{
             var analysis=Analyze(Fixture("delirium-tablet.txt"));
             var presets=Presets(analysis,ParseRules(CommunityPackText()).Evaluate(analysis));

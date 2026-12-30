@@ -225,6 +225,44 @@
       </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value></Setter>
   </Style>
+  <Style x:Key="RulePrimaryButton" TargetType="Button" BasedOn="{StaticResource InspectorButton}">
+    <Setter Property="Background" Value="{StaticResource Gold}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource Gold}"/>
+    <Setter Property="Foreground" Value="{StaticResource Surface}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Padding" Value="18,7"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+              BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="3">
+        <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                   Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#F4D996"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
+        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Background" Value="#C9A963"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter TargetName="Frame" Property="Background" Value="{StaticResource InspectorInput}"/>
+          <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Frame}"/>
+          <Setter Property="Foreground" Value="{StaticResource PopupMuted}"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="RuleStepButton" TargetType="Button" BasedOn="{StaticResource InspectorButton}">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Margin" Value="0"/>
+    <Setter Property="Padding" Value="4,2"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Border x:Name="StepFrame" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="3" Padding="{TemplateBinding Padding}">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="StepFrame" Property="BorderBrush" Value="{StaticResource Gold}"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="StepFrame" Property="Background" Value="{StaticResource Panel}"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
   <Style x:Key="RuleCategoryPill" TargetType="Button" BasedOn="{StaticResource InspectorButton}">
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
       <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
@@ -371,5 +409,24 @@
         </Track>
       </Border>
     </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="TradeStatOption" TargetType="ListBoxItem">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Row" Background="#1E2124" Padding="3,3,4,3" MinHeight="27">
+            <ContentPresenter/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="#45515E"/>
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="#45515E"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
 </ResourceDictionary>

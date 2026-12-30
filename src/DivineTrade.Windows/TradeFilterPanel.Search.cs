@@ -30,7 +30,7 @@ internal sealed partial class TradeFilterPanel : UserControl
     {
         var choice=editor.Choice();
         return TradeFilters.NeedsTradeId(choice) || (_baseMode && choice.Selected &&
-            choice.Row.Field==TradeField.ExactStat && !BaseItemSearch.HasExactSource(choice,editor.Group));
+            choice.Row.Field==TradeField.ExactStat && !BaseItemSearch.HasExactSource(choice,editor.Group,_item));
     }
 
     private void UncheckMissing()

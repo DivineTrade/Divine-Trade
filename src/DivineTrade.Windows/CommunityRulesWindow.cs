@@ -70,7 +70,6 @@ internal sealed partial class CommunityRulesWindow : Window
         catch (InvalidDataException) { _initialText=null; }
         _draft=new CommunityRuleEditorDraft(_initialText??starter,starter);
         _draft.ContributorKey=settings.ContributorKey;
-        _draft.DefaultContributor=settings.ContributorName;
         if(seed!=null)
         {
             _selected=seed.AddTo(_draft,out var skipped,_catalog,_pseudoStats);
@@ -80,14 +79,14 @@ internal sealed partial class CommunityRulesWindow : Window
         }
         Title="DivineTrade · Community rules";
         _previewAudio.Configure(true,settings.HighlightVolumePercent,settings.HighlightSoundPath);
-        Width=1020;Height=740;
+        Width=1020;Height=940;
         void FitMonitor()
         {
             var handle=new System.Windows.Interop.WindowInteropHelper(this).Handle;
             var area=System.Windows.Forms.Screen.FromHandle(handle).WorkingArea;
             var dpi=VisualTreeHelper.GetDpi(this);
             MaxWidth=area.Width*2.0/(3*dpi.DpiScaleX);
-            MaxHeight=area.Height*2.0/(3*dpi.DpiScaleY);
+            MaxHeight=area.Height*.94/dpi.DpiScaleY;
             MinWidth=Math.Min(740,MaxWidth);MinHeight=Math.Min(450,MaxHeight);
         }
         SourceInitialized+=(_,_)=>FitMonitor();
@@ -129,16 +128,26 @@ internal sealed partial class CommunityRulesWindow : Window
             OpenRule(_draft.AddSharedRule(text));
             Notice("Imported as a disabled draft. Review the rule before enabling it.");
         }));
-        tools.Children.Add(_duplicate=ActionButton("Duplicate",Duplicate));
-        tools.Children.Add(_share=ActionButton("Share rule…",Share));
-        tools.Children.Add(_importRule=ActionButton("Add shared rule…",AddShared));
+        tools.Children.Add(_importRule=ActionButton("Import rule…",AddShared));
         library.Children.Add(ActionButton("Test clipboard",TestClipboard));
         library.Children.Add(ActionButton("Import…",Import));
         library.Children.Add(ActionButton("Export…",Export));
         library.Children.Add(ActionButton("Reset defaults",ResetAll));
         DockPanel.SetDock(tools,Dock.Right);
         heading.Children.Add(tools);
-        var back=ActionButton("← Overview",Overview);
+        var back=ActionButton("← Overview",()=>{
+            if(!_editing){ Overview();return; }
+            var active=_selected;
+            if(active!=null && _fresh.Contains(active) && Selected() is {} draft && (string.IsNullOrWhiteSpace(String(draft["reason"])) || draft["when"]?["all"] is JsonArray {Count:0}))
+            {
+                if(!Confirm("Discard this incomplete rule?"))return;
+                _draft.RemoveRule(active);
+                _fresh.Remove(active);
+                active=null;
+            }
+            _remember=active;
+            ChooseCategory(_scope);
+        });
         _back=back;
         DockPanel.SetDock(back,Dock.Left);heading.Children.Add(back);
         heading.Children.Add(_heading=DialogLayout.Heading("Community rules"));
@@ -158,14 +167,30 @@ internal sealed partial class CommunityRulesWindow : Window
                 (query,variant,result)=>_activity.Searched(RuleId(rule),conditions,query,variant,result));
             UpdateActivity();
         }
-        var priceSearch=_searchButton=ActionButton("Search",()=>CheckPrice(false));
+        var priceSearch=_searchButton=ActionButton("Search listings",()=>CheckPrice(false));
         priceSearch.ToolTip="Check current listings for the selected rule, including unsaved edits.";
-        priceSearch.BorderBrush=Ink("Gold"); _testActions.Children.Add(priceSearch);
+        priceSearch.Style=(Style)Application.Current.FindResource("RulePrimaryButton"); _testActions.Children.Add(priceSearch);
         var trade=_tradeButton=ActionButton("Trade ↗",()=>CheckPrice(true));
         trade.ToolTip="Open the selected rule on the official trade site.";
         trade.Margin=new Thickness(0,0,20,4); _testActions.Children.Add(trade);
         _testActions.Children.Add(ActionButton("Test clipboard",TestClipboard));
-        _save=ActionButton("Save",Save); _save.BorderBrush=Ink("Gold"); _save.Padding=new Thickness(18,6,18,6); actions.Children.Add(_save);
+        _new=ActionButton("+ New rule",()=>ChooseCategory(_scope=="mine"?null:_scope,true));
+        _next=ActionButton("Price Check →",()=>Step(Math.Min(2,_step+1)));
+        _editRule=ActionButton("Edit",()=>OpenRule(_selected!));
+        _priceRule=ActionButton("Price Check",()=>{OpenRule(_selected!);Step(1);});
+        _duplicate=ActionButton("Duplicate",Duplicate);
+        _share=ActionButton("Share…",Share);
+        foreach(var action in new[]{_editRule,_priceRule,_duplicate,_share})actions.Children.Add(action);
+        actions.Children.Add(_new);
+        _clear=ActionButton("Clear",()=>_clearSearch?.Invoke());
+        _clear.ToolTip="Clear item filters, stat groups and the import field";
+        actions.Children.Add(_clear);
+        actions.Children.Add(_next);
+        _save=ActionButton("Save",Save); actions.Children.Add(_save);
+        foreach(var cta in new[]{_new,_next,_save})
+        {
+            cta.Style=(Style)Application.Current.FindResource("RulePrimaryButton");
+        }
         DockPanel.SetDock(actions,Dock.Right); footer.Children.Add(actions);
         _message.Foreground=Ink("PopupMuted"); _message.VerticalAlignment=VerticalAlignment.Center;
         var status=new StackPanel();status.Children.Add(_summary);status.Children.Add(_message);footer.Children.Add(status);
@@ -190,7 +215,7 @@ internal sealed partial class CommunityRulesWindow : Window
         Closed+=(_,_)=>{_previewAudio.Dispose();_demo.Stop();};
         Closing+=OnClosing;
         KeyDown+=(_,e)=>{if(e.Key==System.Windows.Input.Key.Escape){e.Handled=true;Close();}};
-        if(seed!=null)OpenRule(_selected!);else Overview();
+        if(seed!=null){_fresh.Add(_selected!);_automatic.Add(_selected!);OpenRule(_selected!);}else Overview();
         if (load.Warning is not null) Notice(load.Warning,true);
     }
 
@@ -231,6 +256,29 @@ internal sealed partial class CommunityRulesWindow : Window
     private bool Confirm(string message)=>MessageBox.Show(this,message,Title,MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
     private void Changed()
     {
+        if(_editing && Selected() is {} current)
+        {
+            bool empty=current["when"]?["all"] is JsonArray {Count:0};
+            _searchButton.IsEnabled=_tradeButton.IsEnabled=!empty;
+            if(!empty || _statEditor?.Groups.Count>1)_undoClear=null;
+            _clear.Content=_undoClear==null?"Clear":"Undo clear";
+            _clear.ToolTip=_undoClear==null?"Clear item filters, stat groups and the import field":"Restore the previous search";
+            if(_originalWhen!=current["when"]?.ToJsonString())_automatic.Add(RuleId(current));
+            if(_automatic.Contains(RuleId(current)))
+                current["title"]=RuleText.Name(current,_catalog);
+            _heading.Text=String(current["title"]);
+            DrawCopy(current);
+        }
+        if(!_editing)_searchButton.IsEnabled=_tradeButton.IsEnabled=true;
+        _new.Visibility=!_creating && !_editing && _draft.CanEdit?Visibility.Visible:Visibility.Collapsed;
+        var browsing=!_editing && !_creating && Selected()!=null;
+        foreach(var action in new[]{_editRule,_priceRule,_duplicate,_share})
+            action.Visibility=browsing?Visibility.Visible:Visibility.Collapsed;
+        _clear.Visibility=_editing && _step==0?Visibility.Visible:Visibility.Collapsed;
+        _next.Visibility=_editing && _step<2?Visibility.Visible:Visibility.Collapsed;
+        _next.Content=_step==0?"Price Check →":"Context & Preview →";
+        _save.Visibility=(_editing?_step==2:_draft.IsDirty||_resetRequested)?Visibility.Visible:Visibility.Collapsed;
+        _summary.Visibility=Visibility.Collapsed;
         UpdateActivity();
         _allRules.IsEnabled=_draft.CanEdit&&_draft.RuleCount>0;
         _allRules.IsChecked=_draft.AllEnabled;
@@ -242,8 +290,8 @@ internal sealed partial class CommunityRulesWindow : Window
         _save.ToolTip=error;
         ToolTipService.SetShowOnDisabled(_save,true);
         _save.IsEnabled=error==null && (_draft.IsDirty||_resetRequested);
-        if(error!=null){Notice(error,true);return;}
-        if(_draft.IsDirty||_resetRequested) Notice("Changes apply on Save.");
+        if(error!=null){Notice(_editing&&_step<2&&error.EndsWith("Add an explanation.")?"":error,true);return;}
+        if(_draft.IsDirty||_resetRequested) Notice("");
         else Notice(_loadWarning??"",_loadWarning is not null);
     }
 

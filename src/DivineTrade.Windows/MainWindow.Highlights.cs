@@ -156,68 +156,25 @@ public partial class MainWindow : Window
                 Line("","Gold",12,9).Inlines.Add(compare);
             }
         }
-        void Credit(RuleCreator? creator)
-        {
-            if(creator==null || (creator.Name.Length==0 && creator.Credential==null && creator.Links.Count==0))return;
-            var caption=Line("","PopupMuted",11,10);
-            if(creator.AuthorName is {} author)
-            {
-                caption.Inlines.Add(new System.Windows.Documents.Run("Contributed by "));
-                caption.Inlines.Add(new System.Windows.Documents.Run(author){FontWeight=FontWeights.SemiBold,
-                    Foreground=ItemPresentation.Ink("PopupText")});
-            }
-            if(creator.Credential is {} credential)
-                caption.Inlines.Add(new System.Windows.Documents.Run((creator.Name.Length==0?"":" · ")+credential));
-            foreach(var social in creator.Links)
-            {
-                if(!RuleCreator.Allowed(social.Key,social.Value))continue;
-                if(caption.Inlines.Count>0)caption.Inlines.Add(new System.Windows.Documents.Run("  "));
-                caption.Inlines.Add(BrowserLinks.Create(social.Key+" ↗",
-                    new ExternalLink(LinkKind.Creator,social.Value,social.Key),ItemPresentation.Ink("Gold"),creator.AuthorName));
-            }
-        }
         foreach(var group in HighlightFeedbackGate.Ordered(_highlights).GroupBy(hit=>hit.Category))
         {
             if(HighlightDetails.Children.Count!=0)Divider();
-            var definition=HighlightCategories.Find(group.Key);
-            if(definition!=null)
-            {
-                HighlightDetails.Children.Add(CategoryVisual.Caption(definition,15));
-                Line(definition.Info,"PopupMuted",12,5);
-                if(definition.Risk is {Length:>0} risk)Line("⚠ "+risk,"Warning",11.5,6);
-            }
+            RuleCopy.Category(HighlightDetails,group.Key);
             bool multiple=group.Count()>1;
             var sharedCredit=group.Select(m=>m.Creator?.Id).Distinct().Count()==1;
             bool first=true;
             foreach(var match in group)
             {
                 if(!first)Divider();
-                var heading=Line("Rule: "+match.Label,"PopupText",13,first?12:0);
+                RuleCopy.Text(HighlightDetails,match,first);
                 first=false;
-                heading.FontWeight=FontWeights.SemiBold;
-                var reason=RuleText.HighlightCopy(match).Reason;
-                if(reason!=match.Label)
-                {
-                    var main=Line("","PopupText",12,4);
-                    RuleLinks.Render(main,reason);
-                    if(!string.IsNullOrWhiteSpace(match.Hint) && !match.Hint.StartsWith(reason,StringComparison.Ordinal))
-                        main.ToolTip=match.Hint;
-                }
                 ShowMatchValues(match);
                 if(multiple)CompareLink(match);
-                if(!sharedCredit)Credit(match.Creator);
+                if(!sharedCredit)RuleCopy.Credit(HighlightDetails,match.Creator);
             }
-            var guides=StrategyGuide.ForDisplay(group);
-            if(guides.Length>0)
-            {
-                Line(group.Key=="s-tier-tablet"?"This tablet may be used in the following farming strategies":"Related guides",
-                    "PopupText",12,11).FontWeight=FontWeights.SemiBold;
-                foreach(var entry in guides)
-                    Line("","Gold",11.5,5).Inlines.Add(BrowserLinks.Create("▶ "+entry.Label+" ↗",
-                        new ExternalLink(LinkKind.Guide,entry.Url),ItemPresentation.Ink("Gold")));
-            }
+            RuleCopy.Guides(HighlightDetails,group.Key,StrategyGuide.ForDisplay(group));
             if(!multiple)CompareLink(group.First());
-            if(sharedCredit)Credit(group.First().Creator);
+            if(sharedCredit)RuleCopy.Credit(HighlightDetails,group.First().Creator);
         }
         if(_highlightWarning is {} warning)Line(warning,"Warning",12,HighlightDetails.Children.Count==0?0:10);
     }
