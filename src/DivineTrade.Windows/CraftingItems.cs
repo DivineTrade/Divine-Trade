@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 using System;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using DivineTrade.Core;
 using System.Windows;
 using System.Windows.Controls;
@@ -82,18 +84,7 @@ internal static class CraftingItems
         {
             var price=new TextBlock {Foreground=Brushes.Wheat,TextWrapping=TextWrapping.Wrap};
             body.Children.Add(price);
-            tip.Opened+=async (_,_)=>{
-                price.Text="\nChecking cached price…";
-                var result=await market.Client.CachedPriceAsync(term.Name,market.League);
-                if(!tip.IsOpen)return;
-                if(result==null)
-                {
-                    price.Text="\nClick the item to check poe.ninja · "+market.League;
-                    return;
-                }
-                var (amount,id)=result.Quote(result.UnitPrice,market.Currency);
-                price.Text=$"\n≈ {amount:G4} {id} each · poe.ninja\n{market.League} · {result.RetrievedAt.ToLocalTime():g}";
-            };
+            tip.Tag=price;
         }
         else if(market!=null && term.Icon!=null)
             body.Children.Add(new TextBlock {Text="\nNo poe.ninja listing",Foreground=Brushes.Silver});
@@ -119,6 +110,66 @@ internal static class CraftingItems
             1.5,TextDecorationUnit.Pixel,TextDecorationUnit.Pixel)
     };
 
+    // Inline images follow both the recipe expander and the selected editor step.
+    private static void BindPrice(FrameworkElement icon,Run quote,TextBlock detail,CraftTerm term,Market market)
+    {
+        CancellationTokenSource? visible=null;
+        icon.Loaded+=(_,_)=>Update();
+        icon.IsVisibleChanged+=(_,_)=>Update();
+        icon.Unloaded+=(_,_)=>Stop();
+
+        void Stop()
+        {
+            var pending=visible;
+            visible=null;
+            pending?.Cancel();
+            pending?.Dispose();
+        }
+
+        async void Update()
+        {
+            if(!icon.IsLoaded || !icon.IsVisible){Stop();return;}
+            if(visible!=null)return;
+            visible=new CancellationTokenSource();
+            var token=visible.Token;
+            try
+            {
+                // IsVisibleChanged can run inside WPF text layout. Do not edit
+                // the Run until that layout pass has returned to the dispatcher.
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.Background);
+                if(token.IsCancellationRequested || !icon.IsLoaded || !icon.IsVisible)return;
+                quote.Text="";
+                detail.Text="\nChecking poe.ninja · "+market.League;
+                var result=await market.Client.CachedPriceAsync(term.Name,market.League);
+                if(result==null)
+                {
+                    // Ignore short-lived previews while editing. The client serializes
+                    // category refreshes and rechecks the cache after acquiring its gate.
+                    await Task.Delay(450,token);
+                    result=await market.Client.CraftPriceAsync(term.Name,market.League,token);
+                }
+                if(token.IsCancellationRequested)return;
+                if(result==null)
+                {
+                    detail.Text="\nPrice unavailable · "+market.League;
+                    return;
+                }
+                var (amount,id)=result.Quote(result.UnitPrice,market.Currency);
+                quote.Text=$" (≈ {amount:G4} {id})";
+                detail.Text=$"\n≈ {amount:G4} {id} each · poe.ninja\n{market.League} · {result.RetrievedAt.ToLocalTime():g}";
+            }
+            catch(OperationCanceledException) when(token.IsCancellationRequested) { }
+            catch(ObjectDisposedException) { }
+            catch(Exception ex) when(ex is not OutOfMemoryException)
+            {
+                // An optional quote must not take down the editor or inspector.
+                System.Diagnostics.Trace.TraceWarning("Craft price unavailable: "+ex.GetType().Name);
+                if(!token.IsCancellationRequested && detail.Dispatcher.CheckAccess())
+                    detail.Text="\nPrice unavailable";
+            }
+        }
+    }
+
     internal static void Append(TextBlock block,string text,Market? market=null)
     {
         int start=0;
@@ -138,24 +189,7 @@ internal static class CraftingItems
             {
                 var quote=new Run {Foreground=Brushes.Wheat};
                 block.Inlines.Add(quote);
-                label.Cursor=System.Windows.Input.Cursors.Hand;
-                bool loading=false;
-                label.MouseLeftButtonUp+=async (_,e)=>{
-                    e.Handled=true;
-                    if(loading)return;
-                    loading=true;
-                    ((ToolTip)label.ToolTip).IsOpen=false;
-                    quote.Text=" (checking…)";
-                    try
-                    {
-                        var result=await market.Client.CraftPriceAsync(term.Name,market.League);
-                        if(result==null){quote.Text=" (no price available)";return;}
-                        var (amount,id)=result.Quote(result.UnitPrice,market.Currency);
-                        quote.Text=$" (≈ {amount:G4} {id})";
-                    }
-                    catch(ObjectDisposedException){quote.Text="";}
-                    finally { loading=false; }
-                };
+                BindPrice(icon,quote,(TextBlock)((ToolTip)label.ToolTip).Tag,term,market);
             }
             start=i+length;
         }

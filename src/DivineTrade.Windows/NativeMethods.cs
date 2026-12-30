@@ -125,6 +125,26 @@ internal static class NativeMethods
     [DllImport("user32.dll")] private static extern uint GetDpiForWindow(IntPtr window);
     [DllImport("user32.dll", EntryPoint = "GetWindowLongW")] private static extern int GetWindowLong(IntPtr window, int index);
     [DllImport("user32.dll", EntryPoint = "SetWindowLongW", SetLastError = true)] private static extern int SetWindowLong(IntPtr window, int index, int value);
+    internal static void RaiseDialog(IntPtr window)
+    {
+        // Raise the ordinary window in the z-order without resizing or moving it.
+        const uint noSize=0x0001, noMove=0x0002, noActivate=0x0010, noOwnerZOrder=0x0200;
+        SetWindowPos(window,IntPtr.Zero,0,0,0,0,noSize|noMove|noActivate|noOwnerZOrder);
+    }
+    [DllImport("user32.dll")] [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool FlashWindowEx(ref FlashInfo info);
+    [StructLayout(LayoutKind.Sequential)] private struct FlashInfo
+    {
+        public uint Size;
+        public IntPtr Window;
+        public uint Flags,Count,Timeout;
+    }
+    internal static void FlashDialog(IntPtr window)
+    {
+        const uint tray=2;
+        var info=new FlashInfo {Size=(uint)Marshal.SizeOf<FlashInfo>(),Window=window,Flags=tray,Count=3};
+        FlashWindowEx(ref info);
+    }
     internal static bool MakePassiveOverlay(IntPtr window)
     {
         const int exStyle = -20;

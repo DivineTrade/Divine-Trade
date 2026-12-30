@@ -31,9 +31,9 @@ share artwork. Crafting/sources.json records the upstream WebP for each stem.
 
 The exchange overview for Conquerors of Wraeclast supplied the item names,
 market categories and assets.poe.ninja URLs. Additional items use PoE2DB
-artwork (db- prefix). No prices are bundled. Hover reads only the current
-league cache. Clicking a priced material requests its public category
-through the existing poe.ninja client if a fresh snapshot is unavailable.
+artwork (db- prefix). No prices are bundled. Visible materials show prices from the current
+league cache. Missing or expired categories load through the shared poe.ninja
+client after a short delay. Hovering alone never sends another request.
 
 Path of Exile 2 artwork belongs to Grinding Gear Games. The code licence
 does not grant rights to the artwork. Check distribution permissions before

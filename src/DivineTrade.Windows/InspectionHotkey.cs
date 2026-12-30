@@ -171,8 +171,13 @@ internal sealed class InspectionHotkey : IDisposable
         if(message==NativeMethods.WmHotkey && wParam.ToInt32()==RulesId && _rulesRegistered)
         {
             handled=true;
-            if(_game.IsGameWindow(NativeMethods.GetForegroundWindow()))
-                _source.Dispatcher.BeginInvoke(new Action(()=>RulesRequested?.Invoke()));
+            var origin=NativeMethods.GetForegroundWindow();
+            if(_game.IsGameWindow(origin))
+                _source.Dispatcher.BeginInvoke(DispatcherPriority.Input,new Action(()=>{
+                    // Do not open the editor for a queued hotkey after switching apps.
+                    if(!_disposed && NativeMethods.GetForegroundWindow()==origin)
+                        RulesRequested?.Invoke();
+                }));
             return IntPtr.Zero;
         }
         if (message == NativeMethods.WmHotkey && (wParam.ToInt32() is HideoutId or ExitId))

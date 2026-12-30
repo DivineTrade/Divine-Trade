@@ -94,7 +94,7 @@ internal sealed partial class CommunityRulesWindow : Window
         SourceInitialized+=(_,_)=>FitMonitor();
         LocationChanged+=(_,_)=>{if(IsLoaded)FitMonitor();};
         DpiChanged+=(_,_)=>Dispatcher.InvokeAsync(FitMonitor);
-        DialogLayout.Apply(this);
+        DialogLayout.Apply(this,activateOnLoad:false);
         ShowInTaskbar=true; ResizeMode=ResizeMode.CanResize;
         var root=new DockPanel {Margin=DialogLayout.Inset,HorizontalAlignment=HorizontalAlignment.Stretch};
 

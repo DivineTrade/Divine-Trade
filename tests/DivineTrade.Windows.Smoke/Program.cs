@@ -43,6 +43,7 @@ internal static class Program
             card.Children.Clear();
             RuleCopy.Text(card,example);
             Check(!card.Children.OfType<Expander>().Single().IsExpanded,"Overlay recipe should start collapsed.");
+            CheckCraftPreview();
             foreach (var filename in new[]{"DivineTrade.png","DivineTrade.ico","VaalGamba.png","OrbOfChance.png"})
             {
                 var uri=new Uri("pack://application:,,,/DivineTrade;component/Assets/"+filename);
@@ -71,19 +72,45 @@ internal static class Program
             using var pricing=new TradePricingClient(Path.Combine(profile,"budget.json"));
             var pack=new HighlightRuleStore(Path.Combine(AppContext.BaseDirectory,"data","community-rules.json"),Path.Combine(profile,"personal.json"));
             var rules=new CommunityRulesWindow(pack,GameCatalogs.Default,pricing,new PriceCheckSettings("Standard"),new RuleActivity(Path.Combine(profile,"activity.jsonl")));
+            DialogLayout.RequestForeground(rules);
             rules.Show();
+            Check(rules.ShowActivated && !rules.Topmost,"Rules must be an ordinary activating dialog.");
+            rules.WindowState=WindowState.Minimized;
+            DialogLayout.RequestForeground(rules);
+            Check(rules.WindowState==WindowState.Normal && !rules.Topmost,"Reopen must restore Rules without pinning.");
+            var focusProbe=new Window {Title="Focus probe",Topmost=true,Width=180,Height=100,ShowActivated=true};
+            focusProbe.Show();
+            DialogLayout.ActivateOnce(focusProbe);
+            var probeHandle=new System.Windows.Interop.WindowInteropHelper(focusProbe).Handle;
+            var rulesHandle=new System.Windows.Interop.WindowInteropHelper(rules).Handle;
+            // Windows can deny foreground activation in unattended test sessions.
+            // If this test owns foreground, verify an explicit Rules recall takes it.
+            if(NativeMethods.GetForegroundWindow()==probeHandle &&
+                !NativeMethods.IsKeyDown(NativeMethods.VkControl) && !NativeMethods.IsKeyDown(NativeMethods.VkMenu))
+            {
+                DialogLayout.RequestForeground(rules,fromGame:true);
+                Check(rules.Topmost,"Rules must rise above a topmost game.");
+                Check(NativeMethods.GetForegroundWindow()==rulesHandle,"Rules recall did not take focus.");
+                focusProbe.Activate();
+                Check(!rules.Topmost,"Rules must release the topmost band on deactivation.");
+                Console.WriteLine("PASS WPF: Rules recall over topmost game and release on switch.");
+            }
+            focusProbe.Close();
+
             void ClickRuleButton(string caption)
             {
                 rules.UpdateLayout();
                 var button=Descendants(rules).OfType<Button>().First(b=>b.IsVisible &&
                     (b.Content as string==caption || b.Content is StackPanel p && p.Children.OfType<TextBlock>().Any(t=>t.Text==caption)));
                 button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                rules.UpdateLayout();
             }
             ClickRuleButton("All rules");
             foreach(var caption in new[]{"Edit","Price Check","Duplicate","Share…","+ New rule"})
                 Check(Descendants(rules).OfType<Button>().Count(b=>b.IsVisible && Equals(b.Content,caption))==1,"Missing or duplicate browser action "+caption);
-            var ruleRow=Descendants(rules).OfType<Button>().First(b=>b.IsVisible &&
-                b.Content is TextBlock && b.ToolTip is string hint && hint.Contains(" matches · "));
+            var ruleRow=Descendants(rules).OfType<Button>().FirstOrDefault(b=>b.IsVisible &&
+                System.Windows.Automation.AutomationProperties.GetAutomationId(b).StartsWith("RuleRow.",StringComparison.Ordinal))
+                ?? throw new InvalidOperationException("All rules opened but no visible rule row was rendered.");
             ruleRow.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             rules.UpdateLayout();
             Check(Descendants(rules).OfType<Button>().Any(b=>b.IsVisible && Equals(b.Content,"Edit")),"Single click should stay in the rule browser.");
@@ -270,6 +297,52 @@ internal static class Program
             catch(IOException) { }
             catch(UnauthorizedAccessException) { }
         }
+    }
+
+    private sealed class RecipeMarket : System.Net.Http.HttpMessageHandler
+    {
+        protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(
+            System.Net.Http.HttpRequestMessage request,CancellationToken token)
+        {
+            const string sample="""{"core":{"primary":"divine"},"items":[{"name":"Ancient Rib","id":"rib"}],"lines":[{"id":"rib","primaryValue":2}]}""";
+            return Task.FromResult(new System.Net.Http.HttpResponseMessage {Content=new System.Net.Http.StringContent(sample)});
+        }
+    }
+
+    private static void CheckCraftPreview()
+    {
+        using var client=new PoeNinjaReferenceClient(new RecipeMarket(),TimeProvider.System);
+        Check(client.CraftPriceAsync("Ancient Rib","Standard").GetAwaiter().GetResult()?.UnitPrice==2m,"Recipe cache priming failed.");
+        var card=new StackPanel();
+        var example=new HighlightMatch("craft","Warlord Cuirass","",[])
+        {
+            Category="crafting-base",
+            Reason="Armour || 1. Greater Essence of Insulation. | 2. Sinistral Necromancy + Ancient Rib. | 3. Abyssal Echoes. | 4. Greater Exaltation + Greater Exalted Orb or Perfect Exalted Orb. | 5. Incurable Hide. | 6. Armourer’s Scrap."
+        };
+        var host=new Window {Content=card,Width=640,Height=550,ShowActivated=false};
+        try
+        {
+            host.Show();
+            for(int i=0;i<2;i++)
+            {
+                card.Children.Clear();
+                RuleCopy.Text(card,example,market:new(client,"Standard","Divine"),preview:true);
+                host.UpdateLayout();
+            }
+            var frame=new System.Windows.Threading.DispatcherFrame();
+            var timer=new System.Windows.Threading.DispatcherTimer {Interval=TimeSpan.FromMilliseconds(30)};
+            bool quoted=false;
+            var until=Environment.TickCount64+4000;
+            timer.Tick+=(_,_)=>{
+                quoted=Descendants(card).OfType<TextBlock>().Any(t=>t.Text.Contains("≈ 2 divine"));
+                if(quoted || Environment.TickCount64>=until){timer.Stop();frame.Continue=false;}
+            };
+            timer.Start();
+            System.Windows.Threading.Dispatcher.PushFrame(frame);
+            Check(quoted,"Missing cached Ancient Rib price on Warlord preview.");
+            Console.WriteLine("PASS WPF: Warlord preview redraw and automatic cached price.");
+        }
+        finally { host.Close(); }
     }
 
     private static void SetExpanded(CheckBox toggle,bool expanded)

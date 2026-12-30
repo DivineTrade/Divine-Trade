@@ -265,6 +265,7 @@ internal sealed partial class CommunityRulesWindow
                     buttons.Add((open,r));
                     open.Content=Label(string.IsNullOrWhiteSpace(String(r["title"]))?"Untitled rule":String(r["title"]),13);
                     open.HorizontalContentAlignment=HorizontalAlignment.Stretch;
+                    System.Windows.Automation.AutomationProperties.SetAutomationId(open,"RuleRow."+id);
                     open.ToolTip=$"{_activity.Hits(id)} matches · "+LastCheck(r);
 
                     line.Children.Add(open);rows.Children.Add(line);

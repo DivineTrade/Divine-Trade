@@ -46,6 +46,7 @@ public partial class MainWindow : Window
     private InspectionHotkey? _hotkey;
     private CaptureTiming? _pendingFrame;
     private bool _exiting, _chatSettingsOpen, _priceSettingsOpen, _highlightEditorOpen;
+    private CommunityRulesWindow? _ruleEditor;
     private PriceCheckSettings _priceSettings = new("");
     private string? _priceSettingsWarning;
     private OverlayController? _overlay;
@@ -289,15 +290,23 @@ public partial class MainWindow : Window
 
     private void OpenRuleEditor(SearchRuleSeed? seed)
     {
-        if (_highlightEditorOpen || _exiting) return;
+        if (_exiting) return;
+        if (_highlightEditorOpen)
+        {
+            if (_ruleEditor is { } existing) DialogLayout.RequestForeground(existing, _gameSettings?.IsGameForeground()==true);
+            return;
+        }
         _highlightEditorOpen = true;
         try
         {
+            bool fromGame = Topmost || _gameSettings?.IsGameForeground()==true;
             // Do not hand focus back to the game before opening the editor.
             _hotkey?.CancelCapture();
             CancelPendingAutoSearch();
             if (_overlay is not null) _overlay.Hide(false); else Hide();
             var dialog = new CommunityRulesWindow(_highlightStore, _gameCatalogs, _pricing, _priceSettings,_ruleActivity,seed,_communityUpdates,_tradeMappings,_economy);
+            _ruleEditor = dialog;
+            DialogLayout.RequestForeground(dialog, fromGame || _gameSettings?.IsGameForeground()==true);
             if (dialog.ShowDialog() == true && dialog.SavedMessage is { } message)
             {
                 Status.Text = message;
@@ -306,7 +315,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidDataException or ArgumentException or InvalidOperationException or NotSupportedException)
         { MessageBox.Show(ex.Message, "DivineTrade · Community rules", MessageBoxButton.OK, MessageBoxImage.Warning); }
-        finally { _highlightEditorOpen = false; }
+        finally { _ruleEditor = null; _highlightEditorOpen = false; }
     }
     private void OpenRawSettings()
     {

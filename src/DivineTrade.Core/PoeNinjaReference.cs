@@ -191,14 +191,18 @@ public static class EconomyTargets
 }
 
 // One app-wide request cache. No credentials, startup fetch, polling or
-// automatic retries; bounded requests only while the matching item is inspected.
+// automatic retries. Visible crafting materials share the same league snapshots.
 public sealed class PoeNinjaReferenceClient : IDisposable
 {
     private readonly HttpClient _http;
     private readonly TimeProvider _clock;
     private readonly SemaphoreSlim _gate = new(1,1);
+    private static readonly TimeSpan MinimumLifetime = TimeSpan.FromHours(6);
+    private static TimeSpan CacheLifetime(TimeSpan requested) =>
+        requested < MinimumLifetime ? MinimumLifetime : requested;
+
     private sealed record Cached(string Json, DateTimeOffset At, DateTimeOffset Until, EntityTagHeaderValue? Etag);
-    private readonly Dictionary<string,Cached> _cache = new(StringComparer.Ordinal);
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string,Cached> _cache = new(StringComparer.Ordinal);
     private DateTimeOffset _nextRequest;
     private DateTimeOffset _pausedUntil;
     public PoeNinjaReferenceClient() : this(new HttpClientHandler
@@ -217,7 +221,7 @@ public sealed class PoeNinjaReferenceClient : IDisposable
     // Hover never queues behind a live trade request or refreshes a snapshot.
     public async Task<EconomyReference?> CachedPriceAsync(string name,string league)
     {
-        if(!TradeLeagueOptions.IsValidName(league) || !_gate.Wait(0))return null;
+        if(!TradeLeagueOptions.IsValidName(league))return null;
         try
         {
             var category=EconomyTargets.Classify("",name);
@@ -231,7 +235,6 @@ public sealed class PoeNinjaReferenceClient : IDisposable
             }).ConfigureAwait(false);
         }
         catch(Exception ex) when(ex is JsonException or InvalidOperationException or ArgumentException or IOException){return null;}
-        finally { _gate.Release(); }
     }
 
     public async Task<EconomyReference?> FindAsync(ParsedItem item, string league, CancellationToken token = default)
@@ -294,7 +297,8 @@ public sealed class PoeNinjaReferenceClient : IDisposable
             using var doc = JsonDocument.Parse(entry.Json);
             if (Property(doc.RootElement,"lines").ValueKind != JsonValueKind.Array) return null;
             EntityTagHeaderValue.TryParse(entry.Tag,out var tag);
-            return new(entry.Json,entry.At,entry.Until,tag);
+            // Apply the same minimum to snapshots written by earlier versions.
+            return new(entry.Json,entry.At,entry.At + CacheLifetime(entry.Until-entry.At),tag);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) { return null; }
     }
@@ -333,8 +337,7 @@ public sealed class PoeNinjaReferenceClient : IDisposable
         if (existing?.Etag is { } etag) request.Headers.IfNoneMatch.Add(etag);
         using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, token).ConfigureAwait(false);
         now = _clock.GetUtcNow();
-        var lifetime = response.Headers.CacheControl?.MaxAge ?? TimeSpan.Zero;
-        if (lifetime < TimeSpan.FromHours(1)) lifetime = TimeSpan.FromHours(1);
+        var lifetime = CacheLifetime(response.Headers.CacheControl?.MaxAge ?? TimeSpan.Zero);
         if (response.StatusCode == HttpStatusCode.NotModified && existing is not null)
         {
             var refreshed = existing with { At = now, Until = now + lifetime };
@@ -362,7 +365,7 @@ public sealed class PoeNinjaReferenceClient : IDisposable
         using var document = JsonDocument.Parse(json);
         if (document.RootElement.ValueKind != JsonValueKind.Object || !document.RootElement.TryGetProperty("lines", out var lines) ||
             lines.ValueKind != JsonValueKind.Array) return null;
-        if (_cache.Count >= 48) _cache.Remove(_cache.MinBy(kv => kv.Value.At).Key);
+        if (_cache.Count >= 48) _cache.TryRemove(_cache.MinBy(kv => kv.Value.At).Key,out _);
         var cached = new Cached(json, now, now + lifetime, response.Headers.ETag);
         _cache[path] = cached; SaveSnapshot(path,cached);
         return cached;
